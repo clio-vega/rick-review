@@ -1,0 +1,3 @@
+sign +1: {('rhombus', 'degenerate'): 12, ('square', 'preserved'): 12, ('rhombus', 'preserved'): 12}  z1/z0 = e^{+30 deg i}
+sign -1: {('rhombus', 'degenerate'): 12, ('rhombus', 'preserved'): 12, ('square', 'preserved'): 12}  z1/z0 = e^{-30 deg i}
+w6 - (1+w3) = 1.5700924586837752e-16
