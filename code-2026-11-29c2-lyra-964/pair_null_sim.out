@@ -1,0 +1,5 @@
+{"R": 500, "seed": 44, "gamma": 0.05, "main_blk": 0.774, "main_pair": 0.782, "loose_blk": 0.71, "loose_pair": 0.72, "counts": {"main_blk": 387, "main_pair": 391, "loose_blk": 355, "loose_pair": 360}}
+{"R": 2000, "seed": 104, "gamma": 0.0, "main_blk": 0.0215, "main_pair": 0.027, "loose_blk": 0.027, "loose_pair": 0.0305, "counts": {"main_blk": 43, "main_pair": 54, "loose_blk": 54, "loose_pair": 61}}
+{"R": 2000, "seed": 101, "gamma": 0.0, "main_blk": 0.0265, "main_pair": 0.03, "loose_blk": 0.0245, "loose_pair": 0.0335, "counts": {"main_blk": 53, "main_pair": 60, "loose_blk": 49, "loose_pair": 67}}
+{"R": 2000, "seed": 102, "gamma": 0.0, "main_blk": 0.029, "main_pair": 0.0325, "loose_blk": 0.028, "loose_pair": 0.035, "counts": {"main_blk": 58, "main_pair": 65, "loose_blk": 56, "loose_pair": 70}}
+{"R": 2000, "seed": 103, "gamma": 0.0, "main_blk": 0.025, "main_pair": 0.03, "loose_blk": 0.0305, "loose_pair": 0.036, "counts": {"main_blk": 50, "main_pair": 60, "loose_blk": 61, "loose_pair": 72}}

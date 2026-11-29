@@ -1,0 +1,8 @@
+min X_a+X_b (delta=0): -1 attained at [(0, 1, 1, 0), (1, 0, 0, 1)]
+joint (X_a,X_b) = (-1,-1) occurs: False
+theta=(0.476,0.524) delta=2.834e-04 E[S]=+0.00e+00 P(min atom)=9.539e-02 1+lam*min=+0.0e+00
+theta=(0.100,0.300) delta=5.000e-03 E[S]=+3.47e-18 P(min atom)=3.725e-02 1+lam*min=+0.0e+00
+theta=(0.000,1.000) delta=1.250e-01 E[S]=+0.00e+00 P(min atom)=3.305e-02 1+lam*min=+0.0e+00
+theta=(0.450,0.470) delta=5.000e-05 E[S]=+0.00e+00 P(min atom)=8.912e-02 1+lam*min=+0.0e+00
+max E[S] over cases: 3.469446951953614e-18
+random (A_L) scan, max E[S]: -4.346e-12

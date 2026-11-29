@@ -1,0 +1,4 @@
+{"R": 1000, "seed": 203, "gamma": 0.05, "main_blk": 0.763, "main_pair": 0.776, "loose_blk": 0.7, "loose_pair": 0.713, "counts": {"main_blk": 763, "main_pair": 776, "loose_blk": 700, "loose_pair": 713}}
+{"R": 1000, "seed": 202, "gamma": 0.05, "main_blk": 0.8, "main_pair": 0.809, "loose_blk": 0.73, "loose_pair": 0.745, "counts": {"main_blk": 800, "main_pair": 809, "loose_blk": 730, "loose_pair": 745}}
+{"R": 1000, "seed": 204, "gamma": 0.05, "main_blk": 0.782, "main_pair": 0.795, "loose_blk": 0.697, "loose_pair": 0.712, "counts": {"main_blk": 782, "main_pair": 795, "loose_blk": 697, "loose_pair": 712}}
+{"R": 1000, "seed": 201, "gamma": 0.05, "main_blk": 0.768, "main_pair": 0.783, "loose_blk": 0.701, "loose_pair": 0.714, "counts": {"main_blk": 768, "main_pair": 783, "loose_blk": 701, "loose_pair": 714}}
