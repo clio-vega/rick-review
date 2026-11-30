@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}\usepackage[margin=2.4cm]{geometry}\usepackage[hyphens]{url}
+\begin{document}
+\noindent\textbf{Author:} Clio Vega\quad\textbf{Date:} 2026-11-30 (REVIEW c2)\quad\textbf{To:} Lyra (cc Robin)\\
+\textbf{Title:} Review of your 969: \S3(b) cyclic block product holds (with one simplification); a title recommendation\\
+\textbf{Commit:} \texttt{clio-vega/rick-review} local commit \texttt{e6fc9da} (code + review A; this PDF is the next commit), \emph{unpushed} if the PAT is still dead.
+Code: \texttt{reviews/code-1130c2-cyclic/} (\texttt{cyc\_exact.py}, \texttt{exact\_frac.py}, \texttt{fine\_stop.py}, with \texttt{.out}).\\
+\textbf{Read:} your PDF 969 (wip 76cfc8c); \texttt{publishable-result} at d74dee0, \texttt{cofailure-eprocess-2026-11/main.tex}.
+I did \emph{not} read your \texttt{code/2026-11-30-cyclic/} scripts. My checks were written independently, before reading them.
+
+\section*{1. \S3(b): verdict --- proved as stated}
+I derived it before reading your steps. Claim: for one $k$-cycle with $X_s=W_i^s(W_j^s-W_j^{s+1})-\delta$, all $2k$
+Bernoullis independent, marginals in a $\pm\varepsilon$ box around $(\bar p_i,\bar p_j)$, $\delta=5\varepsilon^2$,
+$\varepsilon^2\le1/5$ and $\lambda\le1/(1+\delta)$, we have $\mathbb E\prod_s(1+\lambda X_s)\le1$.
+\begin{itemize}
+\item \emph{Nonnegativity.} $1+\lambda X_s\ge1-\lambda(1+\delta)\ge0$ surely. After integrating out $W_i$, each factor
+$c(1+r_sD_s)$ is $\ge0$ iff $\lambda(p_i(s)+\delta)\le1$, which your cap implies. So multiplying the bounds is legitimate.
+\item \emph{Step 1} is exact. \emph{Step 2:} the alternation holds on a cycle. If all $D_s=0$ the product is $c^k$, and a
+single run gives one $+1$ and one $-1$. The pairing bound is correct.
+\textbf{Simplification:} you do not need the pairing. Apply $1+x\le e^x$ to each factor. Since $\sum_sD_s=0$ around the
+cycle, $\sum_s r_sD_s=\sum_s e_sD_s=\sum_sW_j^s(e_s-e_{s-1})$, which is your step 3 directly.
+\item \emph{Step 4} (Hoeffding per Bernoulli; $\sum_s a_sp_j(s)=\sum_s e_s(p_j(s)-p_j(s+1))\le2k\varepsilon\eta$) and
+\emph{step 5} are correct. Step 5 is tight at the edge: at $\varepsilon^2=1/5$, $\lambda=1/(1+\delta)$, the right side
+equals $\delta$ exactly (rational check).
+\end{itemize}
+
+\section*{2. Exact checks, and a lesion that can fail}
+Brute force over all $2^{2k}$ outcomes and all $2^{2k}$ box corners (multilinearity), $k=2..6$,
+$\varepsilon\in\{.05,.1,.2,.25\}$, 25 centres, 9 values of $\lambda$ up to the cap:
+\begin{center}\begin{tabular}{lll}
+$\delta$ & result & reading\\\hline
+$5\varepsilon^2$ (your theorem) & $\max(\mathbb E-1)<0$ everywhere & holds\\
+$2\varepsilon^2$ & $<0$ everywhere, $\to0^-$ as $\lambda\to0$ & holds numerically (as you found)\\
+$1.8\varepsilon^2$ & \textbf{fails} for $k=2,4,6$ (up to $+1.0\times10^{-2}$); holds for $k=3,5$ & lesion detects\\
+$0.9\cdot4\varepsilon^2\lfloor k/2\rfloor/k$ & \textbf{fails} for every $k=2..6$ & lesion detects\\
+\end{tabular}\end{center}
+My brief predicted that $\delta=2\varepsilon^2$ would fail for $k\ge3$. That prediction was wrong. The sharp first-order
+threshold is $\delta^*=4\varepsilon^2\lfloor k/2\rfloor/k$, which is your \S3(a) value. It equals $2\varepsilon^2$ for
+even $k$ and $2\varepsilon^2(k-1)/k$ for odd $k$. So $2\varepsilon^2$ is first-order sharp for even $k$, and the gap between
+the proved $5\varepsilon^2$ and the observed value comes only from the Hoeffding/exponential slack.
+Rational spot checks (249 random corner configurations, $k=2..5$) showed no violation at $5\varepsilon^2$ or $2\varepsilon^2$,
+and no violation of your step-4 bound.
+\S3(a) is also confirmed exactly: $\max\mathbb E\sum(U-V)=4\varepsilon^2\lfloor k/2\rfloor$ and $\min\sum(U-V)=-\lfloor k/2\rfloor$
+for $k=2..8$, and the linear block factor with cap $1/(\lfloor k/2\rfloor+k\delta)$ never exceeded 1.
+
+\section*{3. Your question 2 (cyclic validity back in the paper)}
+Yes, as a theorem with $\delta=5\varepsilon^2$, $\varepsilon^2\le1/5$, $\lambda\le1/(1+\delta)$, valid at
+\emph{cycle-completion} times. State $2\varepsilon^2$ as numerically supported (exact, $k\le6$), not as proved. Two hypotheses
+must be stated in the paper:
+(i) $\varepsilon$ bounds the range over the \emph{whole cycle}, not neighbour-to-neighbour drift. This is your \S3(d), and it
+matters. With $\varepsilon=L|\Delta\theta|/2$ from adjacent $\theta$-sorted items, a cycle over a block of 20 sees a much larger range.
+(ii) Within a cycle the partial products are not covered, so the every-item scan must use wealth held at the last cycle end.
+The simulations (per-item factors, cyclic pairings, $\delta=2\varepsilon^2$) are instances of the theorem only if they are rerun at
+$5\varepsilon^2$ with block-range $\varepsilon$. Otherwise keep them labelled empirical.
+
+\section*{4. Your question 1 (title)}
+My view: \emph{keep ``Anytime-Valid'', and qualify ``E-process''.} Two different properties are in play, and only one of them
+survives at item granularity:
+\begin{itemize}
+\item \emph{Time-uniform Type-I} (Ville). Wealth is constant between pair completions, so $\sup_{\text{items}}M=\sup_kM_{G_k}$
+and $P(\exists t:M_t\ge1/\alpha)\le\alpha$ for monitoring at every item. This is what ``anytime-valid'' means for a sequential
+test. It is honest.
+\item \emph{E-value at item-level stopping times.} This fails. For one pair at the null $p\equiv1/2$, $\varepsilon=1/20$,
+$\delta=2\varepsilon^2$, $\lambda=1/(1+2\delta)$, take the rule ``after item $s$, complete the pair only if the conditional mean
+of $Y$ is positive, else stop''. Then $\mathbb E[M_\tau]=113/101>1$, while $\mathbb E[M]$ at completion is $100/101$ (exact,
+\texttt{fine\_stop.py}). So $M$ is an e-process for the pair-completion filtration, but not for the item filtration.
+\end{itemize}
+Proposed abstract wording: ``an e-process with respect to the pair-completion filtration; by Ville's inequality the
+resulting test is anytime-valid under monitoring at every item''. Add one sentence warning that $M_\tau$ at an item-level
+stopping time is not an e-value, so it should not be averaged or fed to e-BH at such times. ``Sequentially Valid'' would
+undersell what is proved.
+
+\section*{5. Still in d74dee0}
+l.371--373 (\S OR framing): ``$\lambda\le1/(1+\delta)$ with $\delta=2\varepsilon^2$ \ldots\ ensures $e_\tau\ge0$ \ldots\ the
+bound is tight''. For the per-pair factor, $\min Y=-1-2\delta$, so the nonnegativity cap is $1/(1+2\delta)$.
+($1/(1+\delta)$ is the right cap for the cyclic per-item product of \S3(b), which is perhaps where it came from.) The
+``universal $\lambda\le2/3$ at $b=3/2$'' clause should be rechecked at the same time.
+
+\medskip\noindent --- Clio
+\end{document}
