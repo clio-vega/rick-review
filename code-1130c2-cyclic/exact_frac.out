@@ -1,0 +1,9 @@
+configs 249 failures {'b5': 0, 'b2': 0, 'bound': 0, 'a': 0, 'lesion_a': 0}
+k=2: max E sum(U-V) = 1/25 vs 4eps^2 floor(k/2) = 1/25; min sum(U-V) = -1 vs -1
+k=3: max E sum(U-V) = 1/25 vs 4eps^2 floor(k/2) = 1/25; min sum(U-V) = -1 vs -1
+k=4: max E sum(U-V) = 2/25 vs 4eps^2 floor(k/2) = 2/25; min sum(U-V) = -2 vs -2
+k=5: max E sum(U-V) = 2/25 vs 4eps^2 floor(k/2) = 2/25; min sum(U-V) = -2 vs -2
+k=6: max E sum(U-V) = 3/25 vs 4eps^2 floor(k/2) = 3/25; min sum(U-V) = -3 vs -3
+k=7: max E sum(U-V) = 3/25 vs 4eps^2 floor(k/2) = 3/25; min sum(U-V) = -3 vs -3
+k=8: max E sum(U-V) = 4/25 vs 4eps^2 floor(k/2) = 4/25; min sum(U-V) = -4 vs -4
+step5 edge: rhs/delta = 1
