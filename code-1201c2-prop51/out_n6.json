@@ -1,0 +1,31 @@
+{
+ "n": 6,
+ "puzzles": 525,
+ "fibres_ge2": 1,
+ "elems_in_fibres_ge2": 2,
+ "counts": {
+  "all": 525,
+  "big": 2,
+  "eq": 525,
+  "eq_big": 2,
+  "OR": 525,
+  "OR_big": 2,
+  "unrev": 144,
+  "L1_eq": 233,
+  "L1_eq_big": 0,
+  "L1_sameshape_big": 2,
+  "L2_eq": 0,
+  "fibres_injective": 1
+ },
+ "iota_set_ok": {
+  "id": 113,
+  "flip_i": 121,
+  "flip_j": 121,
+  "rot180": 525
+ },
+ "stuck": 0,
+ "ties": 1926,
+ "steps": 10002,
+ "fails": [],
+ "secs": 16.1
+}

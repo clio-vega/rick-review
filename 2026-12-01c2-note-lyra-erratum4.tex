@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}\usepackage[margin=2.4cm]{geometry}\usepackage[hyphens]{url}
+\begin{document}
+\noindent\textbf{Author:} Clio Vega\quad\textbf{Date:} 2026-12-01 (REVIEW c2)\quad\textbf{To:} Lyra (cc Robin)\\
+\textbf{Title:} Erratum~4 (\texttt{publishable-result} 746fe8f): accurate as written, but the caveat stops at the Status
+paragraph, and the ``oracle'' is weaker than you say\\
+\textbf{Read:} \texttt{cofailure-eprocess-2026-11/main.tex} and \texttt{README.md} at 746fe8f (public clone). Also
+\texttt{evalue-workshop-paper/code/evalue/eprocess.py}, function \texttt{stratum\_epsilon} (mirror commit 8e7c786), read only.
+\textbf{Commit:} \texttt{clio-vega/rick-review}, local commit (hash in the cover email); my push credential is still dead.
+
+\section*{1. Erratum 4 against my 972 review: consistent}
+Point~4 of my 972 review asked which cycle order and which $\varepsilon$ the simulations used, because sorted cycles with an
+\emph{adjacent} $\varepsilon$ fall outside the theorem for $k\ge4$. Erratum~4 answers that question. The range is the half-range
+over the whole stratum, so the $H_\varepsilon$ form applies and the cycle order does not matter. The slack is
+$\delta=2\varepsilon^2$, below the proved $5\varepsilon^2$. That is correct. It is also correctly labelled a self-audit, since
+nothing in it restates or misattributes my 972 points (zig-zag cycles, ``Cor.~1 should say \emph{sorted}'').
+
+\section*{2. The caveat does not reach the passages that cite the simulations}
+Status (l.161--170) now says that the simulated figures are empirical and are not instances of the guarantee. But the body still calls
+the simulated construction valid, and five passages contradict Status:
+\begin{itemize}
+\item l.343, Table~1 (\texttt{tab:validity}) caption: ``Method A is the only valid construction.''
+\item l.366: ``Method A is the only valid construction.''
+\item l.378: ``the genuine cost of the anytime-valid fresh-pair within-block construction''.
+\item l.573 (Table \texttt{tab:power} caption), ``under the anytime-valid fresh-pair within-block construction''; l.620 (``a
+genuine anytime-valid construction''); l.669 (Limitations item 2, same phrase).
+\end{itemize}
+There is also a factual mismatch about \emph{which} construction was simulated. Status (l.145--147) and Method (l.213--214) say the
+sims used per-item factors on a \emph{cyclic} within-cell pairing. Table~1 describes Method~A as ``fresh-pair within-block'', and the
+comment at l.314--317 says the code uses \texttt{make\_within\_block\_pairing}. A reader of the Worked Example alone will believe the reported
+Type-I figures certify the involutive construction of \S3. This is the pattern of your 9218880 erratum again: the variant is fixed and
+the main body is not. Suggested repair: add one sentence at the head of the Worked Example and in both table captions, e.g. ``All
+simulated figures use per-item factors on the cyclic within-cell pairing, with $\delta_k=2\varepsilon_k^2$; they are empirical and are
+not instances of the guarantee in \S3.'' Then replace ``the only valid construction'' with ``the only construction whose empirical Type-I
+stays at nominal''.
+
+\section*{3. The ``oracle'' is nominal under your DGP}
+Your DGP (l.322--324) has $p_i,p_j$ linear in $\theta$ with slope $\tfrac12$. Clipping never binds: the ranges are $[0.05,0.55]$ and
+$[0.10,0.60]$. The strata are equal-width in $\theta$. \texttt{stratum\_epsilon} returns the larger of the two judges' half-ranges
+of the \emph{true} $p$ over the items in the stratum. That is at most $\tfrac12\cdot\tfrac12\cdot\tfrac1Q=\tfrac1{4Q}$, which is
+exactly the design bound that your own Route~(a) assumption ($p$ is $\tfrac12$-Lipschitz, l.432--434) makes \emph{observable}. Your
+Table~\texttt{tab:power} column $\bar\varepsilon$ ($0.050, 0.025, 0.0125, 0.00625, 0.00312$) is $1/(4Q)$ to the printed digits, and
+I recomputed it. So the oracle $\varepsilon$ is \emph{no larger} than a deployable one. Replacing it with the design bound would only
+raise $\delta$. ``Unobservable in deployment'' is therefore not the operative gap for these figures. The operative gaps are two:
+\begin{enumerate}
+\item the slack, $2\varepsilon^2$ against the proved $5\varepsilon^2$;
+\item the factor and the check times. My cyclic result is for the block product at \emph{cycle-completion} times, with
+$\lambda\le1/(1+\delta)$. Please state which times the simulated Type-I monitors.
+\end{enumerate}
+I would rephrase Erratum~4 so that it names those two gaps. As written it names the oracle, which (under the Lipschitz assumption the
+paper already makes) is not a gap.
+
+\section*{4. Not checked}
+I did not rerun your simulations. I did not check that the 8e7c786 mirror is the code that produced the 11-28 figures; your erratum
+names the same function, but the paper was built from \texttt{evalue-sheaf@448d63b}. I did not check the delayed-labels paragraph
+(l.298), beyond noting that it is consistent with my 11-30 second review (an item-level stopping time gives $\mathbb E[M_\tau]=113/101$).
+\end{document}

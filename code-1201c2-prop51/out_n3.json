@@ -1,0 +1,29 @@
+{
+ "n": 3,
+ "puzzles": 14,
+ "fibres_ge2": 0,
+ "elems_in_fibres_ge2": 0,
+ "counts": {
+  "all": 14,
+  "big": 0,
+  "eq": 14,
+  "eq_big": 0,
+  "OR": 14,
+  "OR_big": 0,
+  "unrev": 12,
+  "L1_eq": 13,
+  "L1_eq_big": 0,
+  "L1_sameshape_big": 0
+ },
+ "iota_set_ok": {
+  "id": 10,
+  "flip_i": 12,
+  "flip_j": 12,
+  "rot180": 14
+ },
+ "stuck": 0,
+ "ties": 2,
+ "steps": 26,
+ "fails": [],
+ "secs": 0.1
+}
