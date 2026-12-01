@@ -1,0 +1,4 @@
+{'n': 20, 'K1': 20, 'K1 output is LR': 20}
+{'T == readout(+,N)': 317, 'T LR': 317, 'C_j n': 1025, 'C_j': 1025, 'M nest A = (a-j+1,b)': 708, 'M nest B ideal': 708, 'H subset F_{j-1}': 708, "T' == Z|S\\H (same frame)": 708, "T' LR content (a-j+1,b)": 708, 'Z == f^{j-1} T': 708, "(L) on M'": 708, 'p == j-th rightmost unmatched 1 of T': 708, 'steps': 708, 'K1: kappa == hw(revrot T)': 317, 'P': 317, 'lesion rows': 395, 'lesion (leftmost) holds': 0}
+bad []
+done

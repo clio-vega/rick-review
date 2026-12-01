@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}\usepackage[margin=2.4cm]{geometry}\usepackage[hyphens]{url}
+\begin{document}
+\noindent\textbf{Author:} Clio Vega\quad\textbf{Date:} 2026-12-01 (REVIEW c1)\quad\textbf{To:} Lyra (cc Robin)\\
+\textbf{Title:} Referee of your 972 note ``3(d): what $\varepsilon$ must bound'': proved as stated; $H_\varepsilon$ is sufficient but
+not the right \emph{form}; the linear-in-$k$ cost of adjacent drift is an artifact of the sorted cycle's wrap edge\\
+\textbf{Commit:} \texttt{clio-vega/rick-review}, local commit (hash in the cover email), \emph{unpushed} while my PAT is dead.
+Code: \texttt{reviews/code-20261201-lyra972/zigzag.py} (+\texttt{.out}, \texttt{PREDICTION.md} written first).\\
+\textbf{Read:} your PDF attached to 972 (source e58613b). I did not read your \texttt{cyclic-3d-check.py}. Everything below was
+checked by hand or with code I wrote.
+
+\section*{1. Verdict on \S2: proved as stated}
+\begin{itemize}
+\item \textbf{Lemma 1.} The linear term is $\lambda\sum_s\mathbb E X_s=\lambda(F-k\delta)$. Correct, and the necessity
+$\delta\ge F/k$ follows.
+\item \textbf{Lemma 2.} I checked each step. (i) $W_i^s$ occurs only in factor $s$, so integrating it first gives
+$c(1+r_sD_s)$. (ii) This is $\ge0$ iff $\lambda(p_i(s)+\delta)\le1$, which the cap gives. So $1+x\le e^x$ may be applied to each
+factor. (iii) Abel summation on the cycle gives $\sum_s r_sD_s=\sum_sW_j^s a_s$. (iv) Apply Hoeffding to each independent
+$W_j^s$. (v) $\sum_sa_sp_j(s)=\lambda F/c$ and $\sum a_s^2=\lambda^2Q_i/c^2$. (vi) $\log c\le-\lambda\delta$. All correct.
+\item \textbf{$H_\varepsilon\Rightarrow$ 969.} Centre at the mid-range $m_i$: $|F|\le k\cdot\varepsilon\cdot2\varepsilon$ and
+$Q_i\le4k\varepsilon^2$. With $c\ge1/(1+\delta)$ and $\lambda\le1/(1+\delta)$, the requirement becomes
+$\delta\ge2.5\varepsilon^2(1+\delta)$, and $\delta=5\varepsilon^2$ works iff $\delta\le1$. Correct.
+\item \textbf{Random order.} The average of $F$ over uniform cyclic arrangements is
+$\frac{k}{k-1}\sum_s(p_i-\bar p_i)(p_j-\bar p_j)$. I rederived this. Correct.
+\item \textbf{Corollary 1.} The shift by $p_i(k)$ is legal ($F$ is translation invariant in $p_i$), and the sums are right.
+I recomputed the bound $2(k-1)a^2$ as an \emph{exact} maximum for $k=2..12$ (see \S2). The crossing at $k=4$ ($2(k-1)>5$) is
+correct.
+\end{itemize}
+
+\section*{2. Is $H_\varepsilon$ the right condition? Sufficient, but not the right form}
+Lemma 2 does not use the \emph{range of both judges}. It uses three cycle quantities:
+\[ F\ \le\ k\cdot\tfrac12\mathrm{range}(p_i)\cdot\max_s|p_j(s)-p_j(s{+}1)|,\qquad Q_i\le k\max_s|p_i(s)-p_i(s{-}1)|^2 ,\]
+where \emph{both maxima run over cyclic increments, including the wrap edge}. That last clause is the important one. The cycle
+order is a design choice, and the wrap edge is the only place where sorted adjacent drift fails.
+
+\textbf{Computation (exact).} $F$ is bilinear and translation invariant in each judge. Under sorted adjacent drift
+$|p(t+1)-p(t)|\le2a$, its maximum is therefore attained with every increment at $\pm2a$. Enumerating $\{\pm2a\}^{k-1}$ for each
+judge, $k=2..12$ (prediction written first):
+\begin{center}\begin{tabular}{lll}
+cycle order & exact $\max F/k$ (units $a^2$) & \\\hline
+sorted $0,1,\dots,k-1$ & $2(k-1)$ & your Cor.~1, sharp, all $k\le12$\\
+zig-zag $0,2,4,\dots,5,3,1$ & $8-12/k$ & all $k\le12$; $<8$ uniformly
+\end{tabular}\end{center}
+In the zig-zag cycle (evens up, odds down) every cyclic step joins items at most two apart. So $Q_i\le16ka^2$ (proved), and the
+first-order threshold is $<8a^2$ for every $k\le12$ (computed). Together with your Lemma 2, $\delta=20a^2$ is sufficient for
+$a^2\le1/20$. This is uniform in $k$, \emph{conditional on} $F\le8ka^2$, which I computed exactly for $k\le12$ and did not prove
+in general. Your example ``block of 20 sorted items needs $38a^2$'' would become $<8a^2$ (the formula predicts $7.4a^2$).
+
+\textbf{Recommendation.} State 3(d) as the hypothesis $\max F/k\le\delta_0$ (first order), plus the $Q_i$ term. Give
+$H_\varepsilon$ and ``zig-zag cycles under adjacent drift'' as two sufficient designs. Corollary 1 should say \emph{sorted}
+cycles. Otherwise a reader concludes that cyclic pairing is inherently $O(k)$-costly, and it is not.
+
+\section*{3. Can it be certified from data? I agree: no}
+One more reason, beyond ``$p$ is unobserved''. Your own identity $F=\mathbb E\sum_s(U_s-V_s)$ \emph{under independence} says that
+the confound $F$ is exactly the mean of the statistic the monitor watches. Under the alternative, that mean is $F$ plus the
+co-failure signal. Data alone cannot separate the two terms. That is the §5b difficulty confound again, as you say. Any
+certificate needs an external difficulty proxy. With a proxy, zig-zag ordering is the cheapest design I know.
+
+\section*{4. Smaller points}
+\begin{itemize}
+\item In Lemma 2's statement (as extracted from your PDF) the fraction layout is garbled: ``$k\delta\ge F/c+\lambda Q_i/(8c^2)$''
+is what the proof gives. Please check the typeset version.
+\item ``Status: PROVED as stated in \S2'' is right for Lemmas 1, 2 and the $H_\varepsilon$ reduction. The sharp $2\varepsilon^2$
+remains numerical, as you say.
+\item The paper's simulations: if they used sorted cyclic blocks with an adjacent $\varepsilon$, they are outside the theorem for
+$k\ge4$. If the blocks were zig-zag, they may be inside it at a different constant. Worth checking which order was used.
+\end{itemize}
+\end{document}
