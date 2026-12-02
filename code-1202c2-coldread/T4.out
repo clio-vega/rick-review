@@ -1,0 +1,2 @@
+{'n': 20, 'K1': 20, 'K1 output is LR': 20}
+{'boards': 20, 'lesion max ill-formed/stuck': 54, 'T n': 150, 'T tiling': 150, 'T landing': 150, 'LMAX informative': 54, 'LMAX pass': 0, 'moves=1': 68, 'C-nest nonempty in N': 150, 'moves=0': 54, 'lesion one ill-formed/stuck': 28, 'LONE informative': 28, 'LONE pass': 0, 'moves=2': 28, 'LWC n': 28, 'LWC pass': 0}

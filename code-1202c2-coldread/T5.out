@@ -1,0 +1,6 @@
+{'n': 20, 'K1': 20, 'K1 output is LR': 20}
+{'boards': 134, 'lesion max ill-formed/stuck': 662, 'T n': 1826, 'T tiling': 1826, 'T landing': 1826, 'LMAX informative': 662, 'LMAX pass': 0, 'moves=1': 912, 'C-nest nonempty in N': 1826, 'moves=0': 434, 'lesion one ill-formed/stuck': 480, 'LONE informative': 480, 'LONE pass': 0, 'moves=2': 408, 'LWC n': 572, 'LWC pass': 0, 'moves=3': 72}
+
+real	4m58.278s
+user	4m55.913s
+sys	0m0.185s

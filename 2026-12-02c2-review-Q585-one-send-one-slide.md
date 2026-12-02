@@ -166,3 +166,28 @@ F1 (Purbhoo's Note to Thm 2). Trust fields are unchanged.
 
 ## 7. Size-6 (INV/RIG) result
 (filled in when `R6.out` completed; see below)
+
+## 8. Item 2: cold read of `H1-K1-L-Sw-contest-gap` (Lemma `lem:gap`, `proofs/2026-12-01c2-Q585-Sw-contested.tex` l.83–97)
+
+**Claim in one sentence.** Assume (L⁺) holds at a two-row mosaic N. If N is contested (τ_y = τ_{x₁}), then the last unmatched 1 of
+T_N, q₀, differs from the last unmatched 1 of the word with the top 2 at t deleted, q₁.
+
+**Line by line.**
+1. Lemma ins: U(w) = U(w′) ∖ {u*}, where u* is the first element of U(w′) after t. Re-inserting an open bracket at t pairs it
+   with the first unmatched close bracket to its right. ✓
+2. "y lands on t, so the tops land on D = (x_A∖{t}) ∪ {q}". This uses (L⁺) at N (order-B set = x_A ⊔ {q}) and (D) prefix
+   dependence. The readout of N_y starts with the tops, and its landing region is S∖{t}. ✓
+3. "The word of T_{N_y} is w′ with the 1 at q changed to 2". This needs q ∈ U(w) ⊆ U(w′), so q is a 1-cell of S∖{t}. ✓
+4. Deleting the unmatched 1 at q from w′ changes no other pair. A 2 re-inserted at q is matched iff U(w′) has an element after q.
+   (T1) for N_y says it is matched. ✓
+5. q = max U(w) and U(w) = U(w′)∖{u*}, so the only element of U(w′) that can follow q is u*. Hence q₁ = max U(w′) = u* ≠ q. ✓
+
+**Check.** `code-1202c2-coldread/gapcore.py` brute-forces the word-level core over every {1,2}-word of length ≤ 12, every 2-position t,
+and q = max U(w) (`gapcore.out`):
+- Lemma ins holds in 31499/31499 cases.
+- Under the hypothesis "the 2 at q is matched in w′[q→2]", the conclusion max U(w′) ≠ q holds in 4458/4458.
+- **Lesion:** without that hypothesis, the conclusion fails in 27041/31499 cases, so the (T1)-supplied hypothesis is load-bearing.
+
+**Verdict.** Proved as stated. It is a conditional statement, with (L⁺) at N as a hypothesis, and the node already records it that way.
+The registry grade `proved` (self-graded 12-01 c2) is endorsed. The board-level inputs (D), (T1) and (L⁺) are cited premises with
+their own grades; I did not re-derive them. No condition.
