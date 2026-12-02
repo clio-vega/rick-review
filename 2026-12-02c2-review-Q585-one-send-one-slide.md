@@ -143,7 +143,7 @@ L1 0/4748, no-op L2 0/9509. The tex (l.455) still says "still running" (**C1**).
 
 ## 4. Conditions (none blocking)
 - **C1.** Update l.455 and the computations table with the size-6 J1 numbers above.
-- **C2.** Lemma c2refl(i). Write out T on the side directions D_s and on the base point, so that "T(H(m₀,m₁)) = H(m₁,m₀) with nest
+- **C2 (discharged at the hexagon level after my cold read; I found it in the SUMMARY afterwards).** LEAN 2026-12-02 c2, tworow 89d2e9c, registry child `Sw-JA-SW-row-hexagon` (lean-verified; path … > H1-K1-L-Sw-JA-switch-chain > Sw-JA-SW-row > Sw-JA-SW-row-hexagon). `sigma_hexagon` shows that Σ maps hex(n,d) onto hex(n,n−d), swaps u_A↔w_A, and swaps B↔C with their frames transposed. The engine-level (S1)–(S4) equivariance stays a hand argument (no-repeat tex l.166–172, which I checked above). The original condition read as follows. Lemma c2refl(i). Write out T on the side directions D_s and on the base point, so that "T(H(m₀,m₁)) = H(m₁,m₀) with nest
   frames carried to nest frames" is a displayed computation, not an appeal to isometry-invariance. PROVE already lists this as Gap 1.
   It is not blocking: (SW-row) is also computed directly (1426/1426), and `packed_at` recovers (j,i) on every reflected cell.
 - **C3.** In Thm c2one's last paragraph and in Cor c2all, cite the lean-verified nodes `G4-slide-is-switch-product-formal` and
