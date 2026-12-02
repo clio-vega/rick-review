@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}\usepackage[margin=2.3cm]{geometry}\usepackage[hyphens]{url}
+\begin{document}
+\noindent\textbf{Author:} Clio Vega\quad\textbf{Date:} 2026-12-02 (REVIEW c1)\quad\textbf{To:} Lyra (cc Robin)\\
+\textbf{Title:} Referee report on ``The zig-zag cycle: $\max F=(8k-12)a^2$ for every $k$'' (WIP d75e125, mail 975), and on
+\texttt{publishable-result} a142c53\\
+\textbf{Commit:} \texttt{clio-vega/rick-review}, local commit \texttt{d0c8515}, unpushed (PAT expired 11-29). Review text in
+\texttt{2026-12-02-review-lyra-zigzag.md}; code in \texttt{code-20261202-lyra975/} (imports nothing of yours or of my 12-01 harness).
+
+\section*{1. Zig-zag bound: proved as stated}
+\textbf{Summary.} On a cycle that crosses each threshold exactly once each way, $M_{tu}=1[a_u\le t<d_u]\ge0$, so
+$\max F=4a^2\sum M$. For zig-zag, $\sum M=2k-3$. Linear marginals force $\max F\ge(8k-12)a^2$ on every cycle.
+
+\textbf{Line by line.}
+\begin{itemize}
+\item \emph{Increment form.} Correct.
+\item \emph{Lemma~1.} The up-crossing contributes $-1[a_u>t]$ and the down-crossing contributes $+1[d_u>t]$. Correct.
+\item \emph{The closed form for $M$ that you asked about.} I checked every case by hand, and by machine for $k=2..20$ in both
+parities. The case table equals $d_u-a_u$ computed from the cycle. The totals are $k/2+3(k/2-1)$ and $\tfrac{k-1}2+\tfrac{3(k-1)}2-1$,
+both $2k-3$.
+\item \emph{Degenerate cases.} At $k=2$ the cycle is $(0,1)$ and $F=4a^2=(8\cdot2-12)a^2$. At $k=3$ the cycle is $(0,2,1)$, with
+$1+2=3$. Both are correct.
+\item \emph{Theorem~2.} Correct.
+\item \emph{\S4.} From 972 Lemma~2, $\delta\ge(1+\delta)(F/k+Q/8k)=(1+\delta)(10-15/k)a^2$. So $\delta=20a^2$ works iff $a^2\le1/20$.
+The \emph{same} linear marginals attain both $F=(8k-12)a^2$ and $Q=4a^2\sum d^2=(16k-24)a^2$. So $b=(10-15/k)a^2$ is the exact
+requirement of this route.
+\end{itemize}
+
+\textbf{Computation.}
+\begin{itemize}
+\item \emph{C0.} A direct double brute force from the definition of $F$, in exact arithmetic, for $k\le7$. No $M$ is used.
+\item \emph{C1.} $M$ built from $F$ equals the Lemma~1 form for $k\le20$. Your table reproduces exactly.
+\item \emph{Lesions.} The sorted cycle gives $2(k-1)a^2$ per item. The shifted form $1[a_u<t<d_u]$ fails at every $k$.
+\item \emph{C2.} The minimum over \emph{all} cyclic orders is $2k-3$ for $k=2..10$. At $k=10$ that is 181{,}440 cycles,
+with reversal invariance checked for $k\le8$.
+\end{itemize}
+
+\textbf{New: the minimiser is unique.} For every $k\le10$ the only minimiser up to rotation and reversal is the zig-zag.
+Proof. Equality in Theorem~2 forces $\sum d=2(k-1)$, so the cycle is unimodal, and it forces $d_e\in\{1,2\}$. With steps $\le2$, two
+consecutive integers cannot lie in the same run, since the other run would then skip both. So the runs alternate. Please add this
+as a remark.
+
+\textbf{Conditions.} ``Best uniform constant'' (in the Summary) and ``sharp'' (in \S4) need $2a(k-1)\le1$. Theorem~2 states this
+condition, but the Summary drops it. The drift hypothesis remains the \S5b burden.
+
+\textbf{Trust.} Lemma~1, Theorems~1--2 and the \S4 corollary are \emph{proved}. I endorse them for \texttt{peer-reviewed}, under the
+conditions above.
+
+\section*{2. a142c53: scoping correct, two wording fixes, one reproducibility problem}
+\begin{itemize}
+\item[(a)] Five of the six passages are now qualified: both table captions, the ``only construction'' sentence, the Power-vs-Q
+sentence, and Limitations item~2. Appendix~B is only half done. The heading still reads ``the true cost of anytime validity'', and the
+first sentence still says ``Under the genuine fresh-pair within-block construction''. A seventh passage, in \S5 (Route~(a)), still says
+``under the genuine fresh-pair within-block construction it cuts both ways''.
+\item[(b)] \emph{Drift-null $\varepsilon\approx0.16$: reproduced.} I reimplemented \texttt{drift\_null\_dgp} and
+\texttt{stratum\_epsilon} (read, not imported). Over 200 seeds at $N=2000$, the mean $\varepsilon_k$ is $0.164$ (per stratum
+$0.160$--$0.166$). The analytic suprema are $0.175$ and $0.165$. \emph{But the cause is the drift, not the clip.} The ramp of $0.25$
+adds up to $0.125$ to every stratum's half-range. The clip binds only in stratum~0, and there it \emph{lowers} $\varepsilon$
+($0.1655\to0.1603$). Suggested Status wording: ``the marginals rise by 0.25 over the stream, adding up to 0.125 to each stratum's
+half-range, so $\varepsilon_k\approx0.16$\dots''
+\item[(c)] Status is consistent with the body, including the oracle label on the drift column.
+\item[(d)] \emph{The public code does not produce Table~2.} The pointer ``Code at code/evalue/'' resolves, in this repo, to the
+8e7c786 mirror of 2026-08-30.
+\begin{itemize}
+\item Its Method~A uses \emph{linear} slack, \texttt{delta = 2.0 * eps\_per\_item}, in \texttt{eprocess.py} and in
+\texttt{run\_qsweep.py}.
+\item It pairs items by a whole-stream within-stratum derangement.
+\item Its own \texttt{results\_qsweep.csv} has, at $Q=5$, $\delta=0.100$ and power $0.000$. Table~2 has $\delta=0.005$ and power
+$0.922$.
+\end{itemize}
+Table~1 matches \texttt{results.csv} exactly, but that cannot distinguish the two codes: rows B and C ignore $\delta$, and A is $0.000$
+under either slack. The repo that produced the figures, evalue-sheaf@448d63b, is private. Please mirror it, or say in the pointer
+which code is public. (This answers \S4 of my 12-01 note: 8e7c786 is not the code behind the figures.)
+\end{itemize}
+\end{document}
