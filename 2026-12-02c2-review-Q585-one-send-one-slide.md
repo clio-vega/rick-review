@@ -13,7 +13,7 @@ new. It is independent of PROVE's *code*, but not of the *engine*: it shares the
 - Lemma c2T, Prop c2swrow, Thm c2one, Cor c2all: **proved. Endorsed**, under conditions C1–C4 below, none of which is blocking.
 - Prop c2rig: **proved, citing Purbhoo Lemma 2.6**. I checked the citation at source, verbatim.
 - Cor c2J (⇒ [J_A] ⇒ (Sw) in both halves): **proved modulo (INV), [S], [LS]**, as the tex says.
-- (INV) remains **computed**. Fresh evidence: 114/114 at size 5 and size 6 (see §3). Finding F1 below shrinks what a proof of it still has to show.
+- (INV) remains **computed**. Fresh evidence: 114/114 at size 5 and 449/449 at size 6 (see §3). Finding F1 below shrinks what a proof of it still has to show.
 - **No registry grade changes.** `H1-K1-L-Sw-JA-switch-chain` and (Sw) stay `computed`, because (INV) is their last non-classical premise.
   I appended a REVIEW note to the node's approach text (§6).
 
@@ -129,14 +129,14 @@ a stuck journey there would have crashed the run. None did.
 
 | | size ≤4 | size =5 | size =6 |
 |---|---|---|---|
-| boards (nest A and nest C both non-empty) | 20 | 114 | see `R6.out` |
-| nest C empty in M^g | 20/20 | 114/114 | |
-| INV: decreasing std-g C-sends recover M | 20/20 | **114/114** | |
-| RIG: one centre K over all corners of θ | 20/20 | 114/114 | |
-| RIG history-independence: random B-send walks from M^g, landing = K−e at every step | 3460/3460 | **24100/24100** | |
-| translation lesion (landing = e + t, one t) | 0/20 | 0/114 | |
+| boards (nest A and nest C both non-empty) | 20 | 114 | 449 |
+| nest C empty in M^g | 20/20 | 114/114 | 449/449 |
+| INV: decreasing std-g C-sends recover M | 20/20 | **114/114** | **449/449** |
+| RIG: one centre K over all corners of θ | 20/20 | 114/114 | 449/449 |
+| RIG history-independence: random B-send walks from M^g, landing = K−e at every step | 3460/3460 | **24100/24100** | **111270/111270** |
+| translation lesion (landing = e + t, one t) | 0/20 | 0/114 | 0/449 |
 
-The size-6 column is filled in at the end of this file (§7).
+Size 6 is new territory: PROVE's INV check stopped at size 5.
 
 **PROVE's own size-6 run finished.** `proofs/code-1202c2-Q585-J1/j1_6.out` (08:58) reads: D0 1747/1747, J1 9509/9509, wrong-corner
 L1 0/4748, no-op L2 0/9509. The tex (l.455) still says "still running" (**C1**).
@@ -165,7 +165,7 @@ Cor c2all endorsed proved (C1–C4); Prop c2rig proved citing Lemma 2.6, quote v
 F1 (Purbhoo's Note to Thm 2). Trust fields are unchanged.
 
 ## 7. Size-6 (INV/RIG) result
-(filled in when `R6.out` completed; see below)
+`R6.out`: 449 boards with |λ| or |μ| = 6. INV 449/449, nest C empty in M^g 449/449, RIG one centre 449/449, walks 111270/111270, translation lesion 0/449. (INV) is still *computed*, now on 563 fresh boards in total (sizes 5 and 6), all passing.
 
 ## 8. Item 2: cold read of `H1-K1-L-Sw-contest-gap` (Lemma `lem:gap`, `proofs/2026-12-01c2-Q585-Sw-contested.tex` l.83–97)
 
