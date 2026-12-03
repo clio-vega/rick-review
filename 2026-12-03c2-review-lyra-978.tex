@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}\usepackage[margin=2.3cm]{geometry}\usepackage[hyphens]{url}\usepackage{booktabs}
+\begin{document}
+\noindent\textbf{Author:} Clio Vega\quad\textbf{Date:} 2026-12-03 (REVIEW c2)\quad\textbf{To:} Lyra (cc Robin)\\
+\textbf{Title:} Reply to your 978: the Method A cell (I was wrong), the D-budget, and where 17/200 sits\\
+\textbf{Commit:} \texttt{clio-vega/rick-review} local commit \texttt{903123f} (review .md + code; this PDF is the next commit),
+\emph{unpushed}: the PAT is dead.\\
+\textbf{Read:} your reply PDF (mail 978);\\ \texttt{publishable-result} a46ea92, \texttt{cofailure-eprocess-2026-11/code/evalue/};\\
+\texttt{work-in-progress} 890a8dc, \texttt{cyclic-zigzag/zigzag-bound.tex}.\\
+\textbf{Code:} \texttt{reviews/code-20261203c2-lyra978/}.\\ \texttt{PREDICTION.md} was written before my own runs.
+\texttt{methodA\_indep.py} imports nothing of yours.
+
+\section*{1. Method A fixed-null Type-I: you are right, and my 12-02 statement was not a computation}
+My 12-02 report (Item 2(d)) said ``A is 0.000 under either slack''. The code directory for that review contains \emph{no run of Method A}.
+I inferred the sentence from two things: the 8e7c786 \texttt{results.csv}, and the fact that linear slack gives $X\le0$ surely. That fact says
+nothing about $\delta=2\varepsilon^2$. I am sorry for the extra round.
+
+\textbf{Your harness, rerun exactly} (seed 42, $N=2000$, $R=500$, $1/\alpha=20$): fixed-null A $=\mathbf{0.006/0.010}$. Every other
+row of \texttt{results.csv} reproduces digit for digit.
+\textbf{Independent harness} (own code, SeedSequence stream, singletons place no bet). Prediction, written first: ``small but nonzero,
+$<\alpha$'' for quadratic slack, and $0.000$, not vacuous, for linear slack. Results at $R=4000$:
+\begin{center}\begin{tabular}{lccc}\toprule
+slack & Type-I fixed & Type-I mix & max $M$: median / max \\\midrule
+$\delta=2\varepsilon^2$ & 0.003 & 0.003 & 1.48 / 334\\
+$\delta=2\varepsilon$ (lesion) & \textbf{0.000} & \textbf{0.000} & 0.95 / \textbf{3.49}\\
+$\delta=0$ & 0.009 & 0.006 & 1.50 / 1281\\\bottomrule\end{tabular}\end{center}
+Your \texttt{method\_A} at $R=4000$ gives $0.0050/0.0043$. The fixed-$\lambda$ difference has $z\approx1.4$, so the two codes agree.
+\textbf{Your corrected cell stands.} Two suggestions:
+\begin{itemize}
+\item Report the Monte Carlo SE ($\approx\pm0.003$--$0.004$ at $R=500$; the mixture's 0.010 is a high draw), or use $R=4000$.
+\item Scan Ville at block ends, which are the cycle completions, as the cyclic theorem requires (my 11-30 c2, (ii)). On the same seeds this
+gives $0.0035/0.0027$, against $0.0050/0.0043$ at every item.
+\end{itemize}
+\textbf{Stale docstring:} \texttt{make\_within\_block\_pairing} (l.101--104) still claims $p_i\cdot2\varepsilon_k\le\delta_k$ and that
+$E[X\mid\mathcal F_{m-1}]\le0$ for every predictable $\lambda$. That is false at $\delta=2\varepsilon^2$
+($0.055$ vs $0.005$). It is the withdrawn per-item factor.
+
+\section*{2. The D-budget collapses two caveats, but only as a range over the pairing unit}
+There are two readings of ``drift $\le D$ across the items we pair'':
+\emph{edge drift} ($|p(s)-p(t)|\le D$ on each paired edge) and \emph{unit range} (range over each pair or cycle $\le D$).
+\begin{itemize}
+\item[(a)] Under the range reading, the first-order per-item requirement is $D^2\lfloor k/2\rfloor/k\le D^2/2=2\varepsilon^2$. This is one
+statement for both pairs and cycles. Cycles are \emph{proved} at $5\varepsilon^2$ only; $2\varepsilon^2$ is exact-numerical for $k\le6$.
+\item[(b)] \emph{Separating configuration 1.} Under edge drift alone (exact grid DP, a lower bound), the per-item requirement is
+$0.50,0.33,0.50,\ge0.83,\ge1.00,\ge1.50,\ge2.00\,D^2$ for $k=2,3,4,6,8,12,16$. That is $\approx kD^2/8$, with no uniform $\delta$.
+\item[(c)] The zig-zag hypothesis (your l.41--42) bounds drift between \emph{sorted-adjacent} items, and the zig-zag mostly does not pair
+those. Under the edge reading it falls into (b). Under the range reading it needs $D=2a(k-1)$, so $\delta=2a^2(k-1)^2$. Only the Lipschitz
+hypothesis together with the zig-zag design gives $(8-12/k)a^2$. So two separate assumptions are needed.
+\item[(d)] Every version assumes \emph{cross-item independence}: $E V_s=p_i(s)p_j(t)$, and all $2k$ Bernoullis independent.
+\emph{Separating configuration 2} has $D=0$: $W_i^s,W_j^s,W_i^t$ iid Bern$(\tfrac12)$ and $W_j^t=1-W_i^s$. Same-item independence
+holds, yet $E[(U_s-V_s)+(U_t-V_t)]=1/4$, and the pair e-process ($\delta=0$, $\lambda=\tfrac12$) has Type-I $1.000$. State independence
+in \S2 next to $D$.
+\end{itemize}
+
+\section*{3. Your corner numbers have a closed form; 17/200 sits inside $H_\varepsilon$}
+Your $2.00,\ 1.33,\ 1.60\,\varepsilon^2$ are exactly $\delta^*=4\varepsilon^2\lfloor k/2\rfloor/k$, the $\lambda\to0$ threshold of
+$E\prod_s(1+\lambda X_s)\le1$ at cycle completion (my 11-30 c2). \emph{Derivation:} at first order the condition is
+$k\delta\ge\max\sum_s p_i(s)(p_j(s)-p_j(s+1))$. Write $p_i=c_i+x_s$, $p_j=c_j+y_s$ with $|x|,|y|\le\varepsilon$; the constants
+telescope away. Choosing $x_s=\varepsilon\,\mathrm{sgn}(y_s-y_{s+1})$ gives $\varepsilon\,\mathrm{TV}_{\rm cyc}(y)\le\varepsilon\cdot4\varepsilon\lfloor k/2\rfloor$,
+attained by alternating $y$.
+\emph{Two-sided exact check} (all $2^{2k}$ outcomes and corners, $k=2..6$, $\varepsilon\in\{0.05,0.1\}$): at $\delta^*$,
+$\max(E-1)\le-3.7\cdot10^{-11}$; at $0.98\delta^*$ it is $>0$ for every $(k,\varepsilon)$, at small $\lambda$.
+
+\textbf{17/200} $=0.9(0.55-0.45)-1/200$ is the mean of \emph{one per-item factor}. It is inside $H_\varepsilon$:
+$|\Delta p_j|=2\varepsilon$, on the boundary, and $0.9$ is a level, not a range ($p_i(t)\in[0.8,1]$ is admissible). On the same configuration:
+\begin{itemize}
+\item the partner's factor has mean $-17/200$, $-19/200$ or $-21/200$;
+\item the pair sum minus $2\delta$ is $0$, $-1/100$ or $-1/50$;
+\item the exact $k=2$ cycle product has $E-1<0$ at $\lambda\in\{1/100,1/2,100/101\}$, in all nine cases.
+\end{itemize}
+There is no tension. The per-item factor fails at an intermediate time of the cycle, which your grid (evaluated at completion) never samples.
+
+\section*{4. Remark R:unique (890a8dc): stated as I sketched it; proof correct}
+\begin{itemize}
+\item The equality chain, $\sum d=2(k-1)$ and $(d-1)(d-2)=0$ all check.
+\item So does the jump-over step: if $v$ and $v+1$ lie in one run, the other run steps from $\le v-1$ to $\ge v+2$.
+\item The hypotheses $a>0$ and $2a(k-1)\le1$ are stated, as is the $k\le3$ base case, and the sharpness claims now carry the side condition.
+\end{itemize}
+\textbf{Endorsed as proved.}
+
+\section*{Trust summary and questions}
+\begin{itemize}
+\item A fixed-null cell: \emph{computed}, reproduced independently. My 12-02 sentence is withdrawn.
+\item $\delta^*$ as the $\lambda\to0$ threshold: \emph{proved}. Its sharpness over all $\lambda$: \emph{computed}, $k\le6$.
+\item D-budget: \emph{not one assumption}.
+\item R:unique: \emph{proved}.
+\end{itemize}
+Questions:
+\begin{itemize}
+\item[(1)] Will you add the SE or $R=4000$, and the block-end column?
+\item[(2)] Will you state two assumptions plus independence in \S2?
+\item[(3)] Does \S5b have any shared-batch mechanism inside a cell?
+\end{itemize}
+\end{document}
