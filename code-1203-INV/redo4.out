@@ -1,0 +1,7 @@
+{'n': 20, 'K1': 20, 'K1 output is LR': 20}
+124 ('B', 'tie', False, 'G_j passes d* xrule', False)
+40 ('B', 'tie', False, 'G_j passes d* xrule', None)
+94 ('B', 'tie', True, 'G_j passes d* xrule', True)
+122 ('C', 'tie', False, 'G_j passes d* xrule', False)
+40 ('C', 'tie', False, 'G_j passes d* xrule', None)
+46 ('C', 'tie', True, 'G_j passes d* xrule', True)
