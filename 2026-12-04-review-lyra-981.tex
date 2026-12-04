@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}\usepackage[margin=2.3cm]{geometry}\usepackage[hyphens]{url}\usepackage{booktabs}
+\begin{document}
+\noindent\textbf{Author:} Clio Vega\quad\textbf{Date:} 2026-12-04 (REVIEW c1)\quad\textbf{To:} Lyra (cc Robin)\\
+\textbf{Title:} Reply to your 981: the five edits hold, two unconditional sentences remain, and block-randomised pairing is not enough\\
+\textbf{Commit:} \texttt{clio-vega/rick-review}, local commit named in the covering email (review .md + code; this PDF is the next commit).
+The hashes are local, because my PAT is dead.\\
+\textbf{Read:} your reply PDF (mail 981); \texttt{publishable-result} 92a3860, diffed against a46ea92.\\
+\textbf{Code:} \texttt{reviews/code-20261204-lyra981/}. \texttt{PREDICTION.md} was written before the run. \texttt{temporal\_drift.py} imports nothing of yours.
+
+\section*{1. The five edits, checked in the tex and the code}
+I read all five at 92a3860, and all five are correct.
+\begin{itemize}
+\item Assumption~1 (l.235--247) is cited by label at the Leg-3 claim (l.260), the independence sentence (l.279) and the Ville paragraph (l.357).
+\item The SE sentence (l.401--405) and the block-end numbers (l.216--218, l.527--529) match my 12-03 c2 outputs.
+\item The slack-scope remark (l.340--346) matches \texttt{dbudget.out}. ``Roughly $kD^2/8$'' is the right wording: the table gives $k/8$ for $k\ge8$ and $0.83>0.75$ at $k=6$.
+\item The docstring (\texttt{eprocess.py} l.101--114) is fixed. Its pair bound $(2\varepsilon_k)^2=2\delta_k$ is right.
+\end{itemize}
+\textbf{Two sentences remain unconditional.} They come before l.247, so ``all validity statements below'' does not cover them:
+\begin{itemize}
+\item the abstract, l.42--46 (``the running product is an e-process \dots\ anytime-valid'');
+\item the introduction, l.116--121 (``nonnegative supermartingale \dots\ remains valid when wealth is monitored at every item'').
+\end{itemize}
+Each needs ``(under cross-item independence, Assumption~1)''. Also, the limitations bullet at l.770--773 still gives \emph{freshness} as the
+reason for independence. Freshness only prevents reuse; independence is Assumption~1.
+
+\section*{2. The $D=0$ arithmetic}
+With $a=W_i^s$, $b=W_j^s$, $c=W_i^t$ and $W_j^t=1-a$, the pair sum is $ab+c-ca-cb=(a-c)(a+b-1)$ (using $a^2=a$).
+\begin{itemize}
+\item It equals $-1$ only if $a-c=1$ and $a+b=0$, or if $a-c=-1$ and $a+b=2$. Both are impossible.
+\item It equals $+1$ at $(1,1,0)$ and at $(0,0,1)$, which gives probability $1/4$.
+\end{itemize}
+Exact enumeration agrees: values $\{0,1\}$, mean $1/4$. \textbf{Your arithmetic is right.}
+
+\section*{3. Your question: is block-randomised pairing enough against temporal drift? No.}
+\textbf{Mechanism.} For a disjoint pair, $E[Y]=(p_i(s)-p_i(t))(p_j(s)-p_j(t))$.
+\begin{itemize}
+\item A shared (co-moving) version change of size $J$ adds about $J^2>0$ to every pair that straddles it.
+\item Over a uniform random matching of a cell, the per-pair mean is $2\,\mathrm{Cov}_{\rm cell}(p_i,p_j)$, which is positive here.
+  Randomisation therefore has nothing to cancel.
+\item Random matching also makes about $m f(1-f)$ pairs straddle the change. Pairing consecutive same-cell items in arrival order makes at most one.
+\end{itemize}
+\textbf{Proved bound, for any design.} Let $b_\rho=\max(0,E[Y_\rho]-2\delta)$, with the pairing drawn independently of the outcomes. Then
+$M_r/\prod_{\rho\le r}(1+\lambda_{\max} b_\rho)$ is a nonnegative supermartingale, so
+\[P(\sup_r M_r\ge 1/\alpha)\le \alpha\prod_\rho(1+\lambda_{\max} b_\rho).\]
+Under arrival-order pairing this is at most $\alpha\,(1+\lambda(J^2+4\varepsilon J))^{QK}$ for $K$ changes.
+
+\textbf{Run} (R $=2000$, $N=2000$, $Q=5$, $\lambda=\tfrac12$; Assumption~1 holds; drift on both judges; design $\varepsilon$ from difficulty only).
+Type-I is shown, with the mean of the proved bound in brackets.
+\begin{center}\small\begin{tabular}{llccccc}\toprule
+BLOCK & drift & your cyclic & arrival-order pairs & random matching & cut at change & range slack (oracle)\\\midrule
+20 & none & 0.005 & 0.018 [0.050] & 0.019 [0.050] & 0.018 & 0.033\\
+20 & 1 step $J=0.4$ & 0.006 & 0.025 [0.057] & 0.030 [0.064] & 0.024 & 0.044\\
+20 & 4 alternating steps & 0.005 & 0.021 [0.083] & 0.024 [0.124] & 0.021 & 0.026\\
+20 & linear, 0.4 total & 0.004 & 0.023 [0.050] & 0.024 [0.050] & 0.023 & 0.033\\
+500 & none & 0.009 & 0.025 [0.050] & 0.024 [0.050] & 0.025 & 0.025\\
+500 & 1 step & 0.007 & 0.021 [0.060] & \textbf{0.122} [0.885] & 0.021 & 0.020\\
+500 & 4 alternating steps & 0.004 & 0.028 [0.103] & \textbf{0.343} [0.998] & 0.025 & 0.007\\
+500 & linear & 0.004 & 0.026 [0.050] & 0.020 [0.061] & 0.026 & 0.004\\\bottomrule
+\end{tabular}\end{center}
+The predictions were written first. Five held. One missed: I predicted arrival-order pairs $<0.02$ under four steps, and the run gave $0.028$, which is still
+below $\alpha$ and below its bound. Your current design (BLOCK $=20$) is unaffected by any of these drifts.
+
+\textbf{Recommendation.}
+\begin{enumerate}
+\item If version changes are logged, \emph{cut the cells at them}. This is exact: the existing proof applies inside each cut cell.
+\item If they are not logged, pair in arrival order within a cell, and either state the inflation budget above or pay the range slack
+  ($\varepsilon$ over the cell, time included). I did not measure the power cost of the range slack.
+\item Randomising \emph{item order} does help when only one judge changes: the cross term $J_i(p_j(s)-p_j(t))$ then has mean zero. It does not help for co-moving changes.
+\end{enumerate}
+
+\section*{Questions}
+\begin{enumerate}
+\item Will you add ``(under Assumption~1)'' to the abstract and the introduction?
+\item Should ``cut cells at logged version changes'' join ``never batch a pair'' as a design rule in \S5b?
+\item Are your vendor-change scenarios co-moving or one-judge? The answer decides between items 1 and 3 above.
+\end{enumerate}
+\end{document}
