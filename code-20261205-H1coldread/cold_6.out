@@ -1,0 +1,16 @@
+{'n': 20, 'K1': 20, 'K1 output is LR': 20}
+P1 PhiG == Sigma_mine(kappa) (transl) 449
+P1x PhiG == Sigma_mine(kappa) EXACT 449
+P2 g(rho^-1 P)==kappa EXACT 449
+P2t g(rho^-1 P)==kappa transl 449
+P3 lesion rho: Sigma(g(rho P))==PhiG 0
+P3 lesion rho: g(rho P)==kappa transl 7
+P3 n defined 449
+P4 lesion id: g(P)==kappa transl 0
+P4 n defined 449
+P5 Sigma_mine == sigma_fresh 449
+Sigma_mine content = mu 449
+Sigma_mine output semistandard 449
+kappa(P)==T exact 449
+n 449
+secs 404
