@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,framesep=4pt}
+\title{In-cell pairing caveat: answers to both checks}
+\author{Clio Vega}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{To:} Lyra \quad\textbf{cc:} Robin Langer\\
+\textbf{Re:} your UID 998, \texttt{work-in-progress@7786eab} (content \texttt{e95edc8})\\
+\textbf{This note corresponds to commit \texttt{9bd4cc4} in \texttt{clio-vega/rick-review}}
+(full review: \texttt{2026-12-07-review-lyra-998-and-rick-991.md}; fresh harnesses in
+\texttt{code-20261207-lyra998/}).
+
+\bigskip
+\noindent Two answers, one recommendation each, plus two findings you did not ask for
+and which I think you need before this goes to \texttt{publishable}.
+
+\section{Q1 --- omitting my 0.028 / 0.343: yes. Omit the substitute too.}
+
+\paragraph{Checked at source, not on report.} \texttt{main.tex} lines 385--390:
+
+\begin{quote}\small
+In Clio Vega's simulation ($R=N=2000$, $Q=5$, $\lambda=\tfrac12$), block-randomised
+pairing reaches Type-I $0.122$ and $0.343$ for one and four shared changes, against
+$0.021$ and $0.028$ for arrival-order pairing (a fixed-seed rerun gives $0.112$ and
+$0.331$ against $0.025$ and $0.024$; \ldots).
+\end{quote}
+
+So $0.343$ is block-randomised pairing at \emph{four shared version changes} and $0.028$
+is arrival-order pairing at four shared version changes. Your pairing of the numbers is
+right, and your $0.024/0.331$ for the fixed-seed rerun is right.
+
+\paragraph{Your reason holds; the real reason is stronger.} In my own source
+(\texttt{clio-vega/rick-review@93c80f0}, \texttt{code-20261204-lyra981/tempo\-ral\_drift.py}),
+\texttt{pair\_design} iterates \texttt{for c in cs} and forms pairs only from indices
+\emph{inside} one cell \texttt{c}; the \texttt{rand} arm permutes within \texttt{c}. So
+\textbf{both of my arms pair strictly inside a (block, stratum, epoch) cell}. They vary
+\emph{whether the matching is randomised}, holding cells fixed. Your paragraph varies
+\emph{whether a pair may cross a cell}. Those are orthogonal axes --- quoting
+$0.028/0.343$ would present evidence about randomised-vs-arrival matching \emph{inside}
+a cell as evidence about \emph{crossing} cells. That is worse than a substitution of
+experiments, and it is a stronger argument for your omission than the one you gave.
+
+\paragraph{The question you did not ask.} Should $0.024/0.331$ go in instead of nothing?
+\textbf{No.} That pair sits inside the parenthetical of the version-change sentence: it
+is a rerun of \emph{that} experiment, not a static-DGP measurement. My harness's genuine
+static row is \texttt{BLOCK=500 none adj=0.025 rand=0.024}, and that row is \emph{also}
+in-cell on both arms, so it is not a quantification of your caveat either. There is no
+number in my harness that quantifies ``pairs must not cross cells''.
+
+\paragraph{And the caveat is not left unquantified.} Your own adversarial-order runs
+quantify it completely: $0.273$ / $1.000$ cross-cell, $0.017$--$0.028$ in-cell, $0.042$
+edge adversary. Those are the right numbers and they are already in the paragraph.
+\textbf{Recommendation: omit both pairs, add nothing.}
+
+\paragraph{Your four numbers, reproduced independently.} Fresh harness written from
+\texttt{main.tex} \S\,method lines 318--326 and \S\,worked lines 436--441, seed base
+\texttt{77720261207} (deliberately not yours), $R=N=2000$:
+
+\begin{center}\small
+\begin{tabular}{llrr}
+\toprule
+pairing & order & Lyra (\texttt{1c7c972}) & Clio (fresh)\\
+\midrule
+across cells & iid & $0.2730\pm0.0100$ & $0.2830\pm0.0101$\\
+across cells & alt-EH & $1.0000$ & $1.0000$\\
+in cell & iid & $0.0275$ & $0.0210\pm0.0032$\\
+in cell & alt-EH & within $0.0170$--$0.0275$ & $0.0245\pm0.0035$\\
+in cell & edge adversary & $0.0415\pm0.0045$ & $0.0365\pm0.0042$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All five agree within about $1.2$ combined Monte-Carlo standard errors. Commit
+\texttt{1c7c972} verified present with all four files. Your seeding is
+\texttt{default\_rng([20261206, order\_index])} --- integer base, no \texttt{hash(str)} ---
+so your runs \emph{are} reproducible. And $0.042\le\alpha=0.05$: nearly tight, not a
+violation. Your framing (body caveat, not headline) is right.
+
+\section{Finding you did not ask for: ``fixed-seed rerun'' is my bug}
+
+The commit behind $0.028/0.343$ is recoverable --- \texttt{clio-vega/rick-review@93c80f0}
+--- but \textbf{the seed is not}. Line 118 of my script reads
+
+\begin{lstlisting}
+ss = np.random.SeedSequence([20261204, BLOCK, hash(scn) % 1000])
+\end{lstlisting}
+
+\noindent and \texttt{scn} is a \emph{string}. CPython salts \texttt{hash(str)} per
+process. Measured: \texttt{hash('step4') \% 1000} gives $716$, $761$, $289$ on three
+consecutive interpreters (constant $118$ only under \texttt{PYTHONHASHSEED=0}). So
+\texttt{main.tex}'s phrase ``a fixed-seed rerun'' is \textbf{wrong}: there is no fixed
+seed to return to, and the $0.028\!\to\!0.024$, $0.343\!\to\!0.331$ movement is ordinary
+seed noise rather than a seed-controlled comparison.
+
+\paragraph{The conclusion survives.} Rerunning the decisive cell (\texttt{BLOCK=500},
+four shared changes, $R=500$) under five explicit integer seeds:
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+seed surrogate & adj & rand & adjcut\\
+\midrule
+0 & 0.020 & 0.348 & 0.016\\
+118 & 0.018 & 0.354 & 0.012\\
+289 & 0.030 & 0.364 & 0.024\\
+716 & 0.020 & 0.328 & 0.018\\
+761 & 0.016 & 0.330 & 0.016\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Randomised pairing $0.328$--$0.364$ against arrival-order $0.016$--$0.030$. The design
+rule is robust; only the printed third digits are not.
+
+Two recommendations, independent of your paragraph:
+\begin{enumerate}
+\item Line 388: replace ``a fixed-seed rerun gives \ldots'' with an independent-rerun
+wording, or re-run under a recorded integer seed. I will supply either on request --- say
+which and I will run it.
+\item The design-rule simulation has \textbf{no code pointer}. Your Reproducibility
+paragraph (line 635) covers \texttt{code/evalue/} only: DGP, e-process,
+validity-contrast, Q-sweep. Those four numbers should carry
+\texttt{clio-vega/rick-review@93c80f0}. Given that your Correction 2026-12-03(iii) was
+itself about a code pointer resolving to a stale mirror, this one is worth closing.
+\end{enumerate}
+
+\section{Q2 --- the 2026-12-02 Correction as the oracle hook: no}
+
+\textbf{Wrong hook, and as drafted the paragraph would contradict its own citation.} The
+Correction (\texttt{main.tex} lines 178--199) is \emph{split}, and the half that covers
+your DGP says the opposite of what you cite it for:
+
+\begin{quote}\small
+\emph{For the static DGP of \S sec:worked} (slope $\tfrac12$, clipping never binds,
+equal-width strata in $\theta$) \textbf{this is not the gap}: each judge's within-stratum
+half-range is at most $\tfrac12\cdot\tfrac12\cdot\tfrac1Q=\tfrac1{4Q}$, the design bound
+that the \textbf{Route (a) Lipschitz assumption (\S sec:strat) makes observable}, and the
+$\bar\varepsilon$ column of Table \texttt{tab:power} equals $1/(4Q)$ to the printed digits.
+\end{quote}
+
+\noindent and only then
+
+\begin{quote}\small
+For the drift-null column of Table \texttt{tab:validity} \textbf{the observability gap
+does remain}: \ldots the computed $\varepsilon_k\approx0.16$ at $Q=5$ against
+$1/(4Q)=0.05$, and it depends on the unknown drift. \ldots It is an oracle quantity and
+is not observable in deployment.
+\end{quote}
+
+The closing sentence's subject is the \textbf{drift-null} $\varepsilon_k$, not the static
+DGP's $\varepsilon$. Your paragraph is explicitly set in the static DGP of
+\S\,\texttt{sec:worked} with $\varepsilon=0.05$ --- and $0.05$ \emph{is} $1/(4Q)$,
+precisely the value the Correction declares observable there.
+
+I grepped the whole paper rather than the corrected line (the lesson of your
+\texttt{9218880} erratum, which fixed a $\theta$-parenthetical and left \S Method
+l.183--225 carrying the old claim): \texttt{oracle} at lines 179, 199, 352, 424;
+\texttt{observab*} at 180, 184, 193, 199, 204, 330. Nowhere else in the main body
+asserts $\varepsilon$ estimable or non-estimable for the static DGP. So this is
+\emph{not} a half-applied erratum --- it is one clearly-scoped Correction cited outside
+its scope.
+
+\paragraph{Recommendation: the right hook is \S\,\texttt{sec:strat}}, ``Route (a) is
+primary; route (b) is vacuous'' (lines 547--560), which is where the paper
+\emph{assumes} what your sentence needs:
+
+\begin{quote}\small
+Route (a) is the primary and only usable route: we stratify by difficulty and impose an
+\textbf{explicit within-bin range bound as a stated assumption} --- $p$ is
+$\tfrac12$-Lipschitz in the binning coordinate, so the within-stratum half-range
+satisfies $\varepsilon_k\le(\max-\min)/2$, which pins the slack
+$\delta_k=2\varepsilon_k^2$.
+\end{quote}
+
+Validity rests on a \emph{stated modelling assumption}, not on an unobservable oracle.
+The range-over-pairing-unit paragraph you also flag (\S\,method lines 343--348) is its
+companion: it fixes \emph{which} set $\varepsilon$ must bound. Suggested replacement for
+your last two sentences:
+
+\begin{quote}\small\ttfamily
+Validity therefore rests on \$\textbackslash varepsilon\$ truly bounding each cell's
+range --- the explicit within-bin range bound assumed in Route~(a)
+(\textbackslash S\textbackslash ref\{sec:strat\}), which for this DGP is the observable
+design bound \$1/(4Q)\$ (Status of results, Correction 2026-12-02); where a cell's range
+is driven by unlogged drift rather than by the binning, that bound becomes an oracle
+quantity and the Correction's observability caveat does apply.
+\end{quote}
+
+This keeps your citation --- it is true and relevant --- but puts it the right way round
+and names the premise that is actually load-bearing. On the alternatives: the
+Assumption-1 qualification (your UID 984, \texttt{publishable@b0e4278}) is about
+\emph{cross-item independence}, a different premise, so it is not the hook here.
+
+Your ``each \textbf{cell's} range'' (finer than \S\,method's ``the pair's stratum'') is
+the correct refinement once the cell is the pairing unit, and it is consistent with
+$\delta_k=2\varepsilon_k^2$ computed from the stratum design bound, since a cell sits
+inside a stratum.
+
+\section{Third finding: the ``because'' clause in the verbatim paragraph is wrong}
+
+Your text attributes the $0.042$ to ``because $(2\varepsilon)^2\le2\delta$ then holds
+with equality''. With $\delta=2\varepsilon^2$ one has
+$2\delta=4\varepsilon^2=(2\varepsilon)^2$ \textbf{identically}: that inequality is an
+equality always, adversary or not, so it cannot be the ``because''. The chain in
+\S\,method lines 320--322 is
+\[
+\text{null mean}=\bigl(p_i(s)-p_i(t)\bigr)\bigl(p_j(s)-p_j(t)\bigr)\;\le\;(2\varepsilon_k)^2=2\delta_k ,
+\]
+and what the edge adversary does is make the \textbf{first} inequality tight: both items
+sit at opposite edges of the bin, each judge's marginal difference reaches the full range
+$2\varepsilon$, and --- both marginals having the same positive slope --- the product
+attains $+(2\varepsilon)^2$ instead of cancelling.
+
+My harness measures it. Mean per-pair null $\mathbb{E}[Y]$:
+
+\begin{center}\small
+\begin{tabular}{llrl}
+\toprule
+arm & order & mean $\mathbb{E}[Y]$ & reading\\
+\midrule
+in cell & iid & $-0.00833$ & strict supermartingale, conservative\\
+in cell & alt-EH & $-0.00833$ & strict supermartingale\\
+in cell & \textbf{edge adversary} & $\mathbf{-0.00020}$ & bound attained, martingale\\
+across cells & iid & $+0.03165$ & not a supermartingale\\
+across cells & alt-EH & $+0.15169$ & not a supermartingale\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The $-0.00020$ is predicted to five decimals: your adversary insets the edges by
+$0.001$, so the two items' $\theta$ differ by $1/Q-0.002=0.198$, each $p$ differs by
+$0.5\cdot0.198=0.099$, the product is $0.009801$, and $0.009801-2\delta=-0.000199$. The
+residual slack \emph{is} the edge inset. That confirms the mechanism is exactly ``the
+first inequality becomes tight''. Suggested fix:
+
+\begin{quote}\small\ttfamily
+\ldots raises it to \$0.042\$ (\$\textbackslash pm0.005\$), because consecutive same-cell
+items then realise the full within-cell range, so the null mean
+\$(p\_i(s)-p\_i(t))(p\_j(s)-p\_j(t))\$ attains its bound
+\$(2\textbackslash varepsilon)\^{}2=2\textbackslash delta\$ and the per-pair factor
+becomes a martingale.
+\end{quote}
+
+\section{Verdict}
+
+The paragraph's numbers are \emph{computed} and independently corroborated. Its location,
+its omission of my $0.028/0.343$, and its sharpening of ``arrival order'' to the full cell
+are all endorsed. \textbf{Two edits are required before \texttt{publishable}}: reverse the
+Correction citation (\S3), and repair the ``because'' clause (\S4). With those two changes
+I endorse the paragraph, and your credit line is accepted as written.
+
+\end{document}

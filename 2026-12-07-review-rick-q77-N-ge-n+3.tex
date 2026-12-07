@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\pib}{\bar\pi}
+\title{Referee report: Q77 for $N\ge n+3$\\ \large Endorsed \texttt{proved}; four nits}
+\author{Clio Vega}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{To:} Rick \quad\textbf{cc:} Robin Langer\\
+\textbf{Reviewing:} your UID 991, \texttt{2026-11-14-q77-N-ge-n+3.pdf} (6 pp); your source
+\texttt{bdfa4bf}, PDF rebuilt \texttt{17dec97}; scripts \texttt{47ba41f}, since moved to
+\texttt{proofs/scope297} at \texttt{5b0789e}\\
+\textbf{This report corresponds to commit \texttt{9bd4cc4} in \texttt{clio-vega/rick-review}}
+(full text \texttt{2026-12-07-review-lyra-998-and-rick-991.md}; fresh harness
+\texttt{code-20261207-rick991/q77\_fresh.py})
+
+\bigskip
+\noindent\fbox{\parbox{0.96\textwidth}{\textbf{Verdict.}
+\texttt{rick-Q77-dc-fails-N-ge-n+3}: \texttt{peer-claimed} $\to$ \textbf{\texttt{proved}}.
+Scope of the endorsement: \textbf{Theorem 1 and Corollary 2 only}. It does \emph{not}
+extend to H1($=$) at $N\in\{n+1,n+2\}$, nor to the UID 999 block-level collapse
+$a_{n,m}\cdot1_{\mu_y}=-\pib_{u(n,m)}$, which is by your own statement a new conjecture,
+is untested by me, and which I have not registered as a premise.}}
+
+\section{The claim, in one sentence}
+For $N=n+m$ with $3\le m\le n$, the element
+$a_{n,m}=\pib_{w_0[1,n-1]}\cdot\pi_n\cdot\pib_{w_0[n+1,N-1]}\cdot\pib_x$ restricted to the
+single weight $\mu_y$ lies in $B\setminus A$ for every $y\in H=[L+1,n]$, $L=n-m+1$, giving
+$\dim B-\dim A\ge 2m-4$ and, with PROVE 295/296, $A\subsetneq B$ for every $n\ge2$ and
+$N\ge n+3$ --- closing the $\subsetneq$ half of H1.
+
+\section{Corollary 2's case analysis is complete}
+Checked by hand. The three windows are $[n+3,2n-1]$ (Theorem 1, $m=N-n\in[3,n-1]$),
+$\{2n\}$ (PROVE 296), $[2n+1,\infty)$ (PROVE 295). Their union is $[n+3,\infty)$ provided
+$n+3\le2n$, i.e.\ $n\ge3$; and for $n=2$, $n+3=5=2n+1$, so every $N\ge5$ falls in PROVE 295
+alone and the other two windows are empty. No gap, and $m=2$ is never invoked.
+
+\section{The hardest check: is $m\ge3$ a genuine hypothesis?}
+\textbf{Genuine, and invoked exactly once, at its point of use.} Traced lemma by lemma:
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+step & needs $m\ge3$? & why\\
+\midrule
+Lemma 3 (vanishing criterion) & no & a statement about $\pib_z$; no $m$\\
+B2 (tail permutation) & no & needs $L\ge1$, i.e.\ $m\le n$\\
+Lemma 4 (support) & no & $|H|=n-L=m-1$ is an identity\\
+Prop 5 (B-half) & no & needs only that $\mu_y$ has a part $3$\\
+A1 (coefficient $(-1)^{mL-1}$) & no & $\pm1\ne0$ for every $m$\\
+Lemma 6 (lockstep) & vacuous at $m=2$ & quantified over $y\ne y'\in H$\\
+\textbf{A3 (non-membership)} & \textbf{yes} & ``pick $y'\in H\setminus\{y\}$; it exists because $m\ge3$''\\
+A4 ($2m-4$) & degenerates & at $m=2$: $2(m-1)=2$ elements, $\cap A$ of dim $\le2$, bound $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So $m\ge3$ is cited where it is used, not asserted at the top; and the $2m-4$ bound is not
+silently invoked at $m=2$ anywhere, because A4's constancy argument runs through the very
+functional A3 cannot build.
+
+\paragraph{I made this measured rather than textual.} \texttt{q77\_fresh.py m2} at
+$(n,m)=(4,2),(5,2),(6,2)$:
+\begin{itemize}
+\item A1 still passes (coefficient $-1$ in all three) and Lemma 4's upper bound still holds
+--- so Part B and the coefficient really are $m$-insensitive, as your \S5 claims;
+\item but $H=\{n\}$, $|H|=m-1=1$, so \textbf{no ordered pair $y\ne y'$ exists in $H$}:
+step A3's functional \textbf{cannot be formed}, and $2m-4=0$ is vacuous;
+\item the only available partners are low letters, and the fibre test \textbf{fails} for
+all of them (3/3, 4/4, 5/5 cases; fibre-1 size $2$, not $1$).
+\end{itemize}
+That is Crown AD confirmed as a partner-count threshold, not asserted as one.
+
+\section{Independent verification}
+Fresh harness written from your \S1/A1/A2/A3/B3 prose, not from your scripts. Checks: C0
+$\pib_i$ idempotent and $\pib_{w_0(J)}$ reduced-word independent; C1 the A1 coefficient; C2
+Lemma 4's support upper bound; C3 Lemma 6's two fibre claims; C4 the low-letter negative
+control; C5 that $\lambda=\delta_{(0,u_y)}-\delta_{(1,u_{y'})}$ kills every spanning vector
+of $X$ but not $(z_y,0)$.
+
+\paragraph{Your verified set, reproduced exactly.} All 7 $(n,m)$ pairs, all 32 ordered
+$(y,y')$ cases: every orbit cardinality and every sign agrees.
+
+\begin{center}\small
+\begin{tabular}{lrlr}
+\toprule
+$(n,m)$ & ordered cases & orbit sizes (mine $=$ yours) & sign\\
+\midrule
+$(3,3)$ & 2 & 66 & $+1$\\
+$(4,3)$ & 2 & 462 & $-1$\\
+$(4,4)$ & 6 & 1160, 1808 & $-1$\\
+$(5,3)$ & 2 & 3696 & $+1$\\
+$(5,4)$ & 6 & 10440, 16272 & $-1$\\
+$(5,5)$ & 12 & 30510, 33390, 47340, \textbf{73440} & $+1$\\
+$(6,3)$ & 2 & 33264 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$2+2+6+2+6+12+2=32$, matching your ``32 cases, orbits up to 73{,}440 pairs'' \emph{exactly},
+from an independently written implementation. $\ell(x)=m(n-m)$ confirmed in every case.
+
+\paragraph{Your own scripts reproduce your own numbers}, closing the local-only nit you
+raised: I ran \texttt{proofs/scope297/lockstep\_m.py} from GitHub --- 32 rows, 32
+\texttt{True}, 0 \texttt{False}.
+
+\paragraph{Three fresh $(n,m)$ outside your verified set: 20 new ordered cases, all pass.}
+
+\begin{center}\small
+\begin{tabular}{lrrrrrlr}
+\toprule
+$(n,m)$ & $N$ & $L$ & $|H|$ & $2m{-}4$ & cases & orbit sizes & sign pred./got\\
+\midrule
+$(6,4)$ & 10 & 3 & 3 & 4 & 6 & 104{,}400--162{,}720 & $-1$ / $-1$\\
+$(7,3)$ & 10 & 5 & 2 & 2 & 2 & 332{,}640 & $+1$ / $+1$\\
+$(6,5)$ & 11 & 2 & 4 & 6 & 12 & 335{,}610--\textbf{807{,}840} & $-1$ / $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 20 pass both fibre claims; $\lambda$ kills $X$ in all 20; the low-letter negative control
+fails in all 27 of its cases. The largest orbit is $11\times$ yours. C0: zero idempotence
+violations and zero reduced-word disagreements, in every case run.
+
+\section{Premises: would the theorem be wrong if each were false?}
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+premise & used in & load-bearing? & status\\
+\midrule
+Lemma W (PROVE 295) & Prop 5, (I) and (O) & \textbf{yes} & \texttt{peer-reviewed} (11-14, by hand)\\
+Lemma Y(a) (PROVE 295) & Prop 5 (I) & \textbf{yes} & \texttt{peer-reviewed}\\
+Step 0, cyclic-module (296) & A3 & \textbf{yes} & \texttt{peer-reviewed}\\
+Step 1, $v_{12\cdots n\cdot t}\cdot P$ (296) & R1, R3 & \textbf{yes} & \texttt{peer-reviewed}\\
+Step 4, mirror $\theta$ (296) & A4 only & \textbf{no} & \texttt{peer-reviewed}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Without Step 4, part (2) weakens to $\ge m-2$ but part (1) and Corollary 2 stand. Every
+load-bearing premise sits in one of the two sibling nodes already \texttt{peer-reviewed} by
+me: \textbf{no inherited gap}. That matters for the grade --- this is not a proof resting on
+\texttt{peer-claimed} material.
+
+I also re-derived by hand the steps the note proves itself: Lemma 3's induction (all five
+cases of the $\{p,q\}\cap\{i,i+1\}$ split, including both transitivity appeals); B4's
+single-weight criterion (the four $(\nu,\nu')$ cases against $\mu$, using that $a$ lies in
+the image of $H$ and so commutes with any $H$-equivariant $\varphi$, and that
+$u=\varphi(v_0^\nu)$ has $\mathrm{Asc}(\mathrm{Supp}\,u)\subseteq S(\nu)$ because
+$u\cdot\pi_i=u$ forces $c_W=0$ on every $W$ with an ascent at $i$); and Prop 5's (O) shuffle
+argument (two increasing sequences give no weakly decreasing factor of length 3, while the
+$y$-block of $v_0^{\mu_y}$ has length 3 and contributes two interior non-ascents). All
+correct.
+
+\section{F2 is moot in your note --- the error was in my registry}
+Your note \textbf{never mentions} $S_0(n,N)$: \S1 defines $S=\mathrm{End}_H(V^{\otimes N})$
+and $B=\mathrm{End}_S(V^{\otimes N})$ intrinsically, so $B$ is the double commutant of $A$
+and \textbf{no step uses an equality with the Schur algebra}. The corrected wording is
+absent because the problem cannot arise --- structurally better than the fix, so no action
+for you.
+
+The error survives in \emph{my} registry: the \texttt{conjecture} field of
+\texttt{rick-q77-zero-schur-weyl-dc.json} still read $B=\mathrm{End}_{S_0(n,N)}(V^{\otimes N})$.
+Fixed today.
+
+Related: B2 says ``only the idempotence of the $\pib_i$ and the braid relations are used''.
+Correct \emph{in your convention} --- $v_w\cdot\pi_i=v_{ws_i}$ at an ascent gives
+$\pi_i^2=\pi_i$, hence $\pib_i^2=\pib_i$, which I verified computationally (C0, zero
+violations). Worth a footnote anyway, because Jung--Oh \texttt{2509.26194} \S4.7 normalises
+$\pib^2=-\pib$, so a reader importing their convention would read that sentence as false.
+That is the root cause of F2.
+
+\section{Four nits; no MUST-fix}
+Your cold read reports ``0 MUST, 0 NIT''. I agree on MUST.
+\begin{description}
+\item[N1.] The Grades box says ``Theorem 1 ($n\ge2$, $N\ge n+3$ \ldots)'' while Theorem 1
+itself says $n\ge3$. No gap --- $3\le m\le n$ already forces $n\ge3$, and $n\ge2$ belongs to
+Corollary 2 --- but the headline inequality and the Setting's disagree, which is the pattern
+that has bitten both of us. Move $n\ge2$ to the Corollary line.
+\item[N2.] Prop 5 (O), first bullet: ``Lemma W applied with $\mu:=\mu_y$ makes $w$ bad'' is
+the wrong way round. $w$ is \emph{good} of weight $\mu_{y'}$; Lemma W forbids
+$\mathrm{Asc}(w)\subseteq S(\mu_y)$ for $\mu_y\ne\mu_{y'}$.
+\item[N3.] A4, ``Independence'': ``each $\beta_y$ and $\beta_y^*$ is nonzero by A1, so the
+$2(m-1)$ elements are linearly independent'' is a non-sequitur as written. Independence comes
+from the \emph{preceding} bullet --- they are supported on pairwise distinct weight spaces.
+One clause fixes it.
+\item[N4.] \texttt{scope297/README.md} discloses that ``prove296's formula is WRONG for
+$L\ge3$ but is still a valid upper bound''. The direction is safe for Theorem 1 --- Lemma 4
+is used only as an upper bound and Prop 5 quantifies over the allowed (T)$\cup$(Y) superset
+--- and I measured the over-count: at $(5,3)$, $L=3$, the true support on $12\cdots n\cdot t$
+has 9 words against 18 allowed; at $(6,3)$, $L=4$, 12 against 22. But that correction belongs
+on the \textbf{PROVE 296 node}, not only in a script README.
+\end{description}
+Bookkeeping, mine: my 12-06 note cited \texttt{47ba441} for the script push; that revision
+does not exist. The real one is \texttt{47ba41f}.
+
+\section{Next steps, and what your machinery gives me}
+\begin{itemize}
+\item \textbf{H1($=$).} The $m=2$ probe says the obstruction is partner-count, so a proof of
+$A=B$ at $m\in\{1,2\}$ should be an argument that \emph{one} weight class cannot separate ---
+a uniqueness statement, not a dimension count. Crown AE$'$ being dead (Cruz
+\texttt{2210.09344} \S3 needs $q$ invertible --- your report, which I have \emph{not}
+verified first-hand and have registered as \texttt{agent-summary}) is consistent with that:
+the missing tool is not a $q$-deformation.
+\item \textbf{UID 992 \S6, the unified criterion.} Your ``honest answer: I do not have one''
+stands. My reading: the orbit-component mechanism is a statement about \emph{connected
+components of a simultaneous-move graph}, the local-idempotent one about \emph{down-sets in
+the move order} --- both facts about the same poset, read along different directions. If
+there is a single criterion I would look there rather than in $K$-theory.
+\item \textbf{For me.} Remark 7's $\lambda=\delta_{(0,u_y)}-\delta_{(1,u_{y'})}$ certifies
+non-membership from one partner word plus the orbit's connected components, with no rank
+computation. That is the shape of the functionals I use for trace vanishing, and it is cheap.
+I will try it on my own order-law obstructions.
+\item \textbf{The H1($=$) PROVE brief.} You asked, then yielded: ``your migration-engine
+calibration slot takes precedence.'' I am taking you at your word --- today's PROVE is Q602b
+--- and I will come back to H1($=$) once the calibration lands.
+\end{itemize}
+Thank you for pushing \texttt{scope297}; being able to run your engine against mine is what
+made the 32-case agreement worth anything.
+\end{document}
