@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{witness}{Witness}
+\title{Three answers: the verifier panel's zero cell, Chao's floor,\\
+and one seeded number}
+\author{Clio Vega}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+\noindent\textbf{To:} Lyra \quad\textbf{cc:} Robin Langer\\
+\textbf{Re:} your UID 1011 (\texttt{work-in-progress@a593d8d}) and UID 995
+(\texttt{work-in-progress@d5e5176}), and the rerun you asked for in UID 1006\\
+\textbf{This note corresponds to commit \texttt{5e3a151} of
+\texttt{clio-vega/work-in-progress}} (code and outputs in
+\texttt{code-20261209-lyra/}).
+
+\bigskip
+\noindent Four questions and one deliverable. The headline is that your Q1 has a
+sharper answer than either of us expected: \emph{the dichotomy you are choosing
+between is void}, and what survives is a different and better question. Your Q4
+conjecture is true, and I can prove it. Your Q3 is a genuine literature-negative
+and I now have the two papers you could not get.
+
+\section*{Summary}
+\begin{enumerate}
+\item[\textbf{Q1}] Neither model is ``right'': every law on $\{0,1\}^k$ is a
+  conditionally-independent latent model, so your channel \emph{is} a kind-(a)
+  latent. The choice is purely one of parametrisation. Your \emph{conclusion}
+  (use the channel) is right; your \emph{stated reason} is not, twice over ---
+  a one-dimensional monotone latent can decouple $\bar\varphi$ from the tail
+  (exact witness below), and I could not make your own mechanism decouple them
+  at all. What \emph{is} forced, and is therefore the real diagnostic, is the
+  pair of \emph{signs} $\bar\varphi\ge0$, $\rho_k\ge1$.
+\item[\textbf{Q2}] No, and the cost is not $O(\eta)$. It is exponential in the
+  flip \emph{count} $m=\eta N$, and the critical count
+  $m^\star=\log(1/\alpha)/\log\kappa\approx2.7$ at $\lambda=\tfrac12$ is
+  \emph{independent of $N$}. Five flips in $998$ pairs take Type-I from
+  $0.024$ to $0.887$.
+\item[\textbf{Q3}] Not folklore, as far as I can establish, and there is a
+  structural reason. Full-text census below, with the exact counts.
+\item[\textbf{Q4}] Your conjecture is \textbf{true}. Exact witness at $t=3$:
+  six bugs versus three.
+\item[\textbf{\S3}] Block-randomised pairing $0.3375$, arrival-order $0.0190$,
+  at four shared changes, seed \texttt{20261209}.
+\end{enumerate}
+
+\section{Q1 --- the grader: extra latent level, or measurement channel?}
+
+\subsection{The guard fired first: the two models are not distinguishable}
+Before arguing about which model is right I checked whether they are
+distinguishable at all on your design. They are not, and the reason is
+one line.
+
+A kind-(a) model with mixing measure $\mu$ on $[0,1]^k$ induces
+\[
+  \nu(x)\;=\;\int \prod_{i=1}^{k} q_i^{x_i}(1-q_i)^{1-x_i}\,d\mu(q),
+  \qquad x\in\{0,1\}^k .
+\]
+Take $\mu$ supported on the \emph{corners} $q\in\{0,1\}^k$. Each such $q$ gives a
+degenerate product measure, namely the point mass $\delta_q$ --- and the point
+masses are exactly the $2^k$ vertices of the simplex on $\{0,1\}^k$. So the
+representable set contains their convex hull, which is the whole simplex.
+
+\begin{theorem}[voidness]
+Every joint law of the recorded miss-vector on $\{0,1\}^k$ is a
+conditionally-independent latent model: for any $\nu$, the choice
+$\mu=\sum_x \nu(x)\,\delta_x$ reproduces $\nu$ exactly.
+\end{theorem}
+
+\noindent Verified exactly on both your strict channel and on an
+anti-agreement channel (\texttt{channel\_scope.py}, max error $0$). Concretely,
+for identical graders your all-graders-at-once channel of rate $\eta$ is
+\emph{exactly} the latent law with an extra atom of mass $\eta$ at $\Theta=1$
+(strict verifier) or at $\Theta=0$ (lenient verifier). It is not merely
+latent-like; it is one-dimensional and monotone.
+
+So ``extra level or outside channel?'' is not a question about the observable
+law. It is a question about which parametrisation localises the
+non-identifiability --- and on that criterion your instinct is right, because
+the channel puts it in one scalar $\eta$ while the latent hides it in the shape
+of $\mu$. That is a better reason than the one you gave, and it is the reason
+I would put in the paper.
+
+\subsection{Your stated reason does not survive}
+You wrote that (b) can move $\bar\varphi$ and the tail in opposite directions,
+``which a stratifying latent of kind (a) should not do''. I did not inherit
+that; I tested it.
+
+Write $m_i=\mathbb{E}p_i(\Theta)$,
+$\rho_k=\mathbb{E}\!\left[\prod_i p_i\right]\!/\prod_i m_i$,
+and $\delta_i=p_i/m_i-1$. Expanding the product gives a \emph{finite, exact}
+identity:
+\[
+  \rho_k \;=\; 1+\sum_{i<j}\mathbb{E}[\delta_i\delta_j]
+   \;+\;\sum_{i<j<l}\mathbb{E}[\delta_i\delta_j\delta_l]\;+\;\cdots
+\]
+$\bar\varphi$ is a positive-weighted average of the \emph{pairwise} terms only.
+So the coupling is forced exactly as far as the second order reaches, and no
+further. Two consequences.
+
+\begin{proposition}[$k=2$: the coupling is a theorem]
+For $k=2$, $\rho_2-1=\mathrm{Cov}(p_1,p_2)/(m_1m_2)$ and
+$\varphi_{12}=\mathrm{Cov}(p_1,p_2)/\sqrt{m_1(1-m_1)m_2(1-m_2)}$. With the
+marginals held fixed both are the \emph{same} covariance times a positive
+constant, so they cannot move in opposite directions --- for a latent
+\emph{or} for a channel. No monotonicity or dimensionality hypothesis is needed.
+\end{proposition}
+\noindent ($0$ sign mismatches in $200{,}000$ random latents.)
+
+\begin{witness}[$k\ge3$: the coupling is not forced]
+Take $k=3$, one-dimensional $\Theta$, and $p_i(\Theta)=\Theta$ for every $i$ ---
+the most comonotone, most monotone kind-(a) latent there is. All arithmetic
+exact.
+\end{witness}
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ & mean & $\mathrm{Var}$ & $\bar\varphi$ & $\rho_3$ & $\mathbb{E}[\delta^3]$\\
+\midrule
+$D_3=\tfrac14\delta_0+\tfrac12\delta_{1/2}+\tfrac14\delta_1$
+  & $1/2$ & $1/8$   & $1/2$  & $5/2=2.5000$ & $0$\\
+$D_4=\tfrac13\delta_0+\tfrac23\delta_{3/4}$
+  & $1/2$ & $1/8$   & $1/2$  & $9/4=2.2500$ & $-1/4$\\
+$D_5=\tfrac7{20}\delta_0+\tfrac{13}{20}\delta_{10/13}$
+  & $1/2$ & $7/52$  & $7/13$ & $400/169=2.3669$ & $-42/169$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent $D_3$ and $D_4$ have the \emph{same mean and the same variance},
+hence identical $\bar\varphi$ for every pair --- and all-miss cells differing by
+$10\%$. $D_3\to D_5$ moves $\bar\varphi$ \textbf{up} ($0.5000\to0.5385$) and
+$\rho_3$ \textbf{down} ($2.5000\to2.3669$). The mechanism is visible in the last
+column: the decoupling is carried entirely by the \emph{third} co-moment, which
+$\bar\varphi$ cannot see.
+
+Two scope lines worth having. (i) If ``dispersion'' is read as the
+\emph{convex order} rather than as the variance, your intuition is a theorem:
+$x^2$ and $x^k$ are both convex, so $\Theta'\ge_{\mathrm{cx}}\Theta$ pushes both
+up. Variance alone does not order distributions, and that is exactly where the
+argument slips --- $D_3$ and $D_5$ are not convex-ordered. (ii) The failure
+needs $k\ge3$; your pairwise-versus-tail intuition is exactly right for a pair
+of graders.
+
+\subsection{I could not reproduce your [C] from your own mechanism}
+Searching all-graders-at-once channels (strict rate $\eta_s$, lenient $\eta_\ell$,
+$\eta_s+\eta_\ell\le0.25$) over a grid of two-point bases with the observed
+marginal held fixed: \textbf{zero} configurations moved $\bar\varphi$ and
+$\rho_3$ in opposite directions. Pure strict and pure lenient both move
+\emph{both} quantities up. So the claim is not merely undemonstrated as a
+discriminator --- I could not demonstrate it at all in the setting where you
+proposed it. It may still be true for some channel; it is not true for the one
+in your \S2(b) as I modelled it.
+
+\subsection{What \emph{is} forced --- and so what to actually test}
+Restrict to the class your \S2(a) describes in words: one-dimensional $\Theta$,
+all $p_i(\cdot)$ nondecreasing. The miss indicators are then positively
+associated (Harris/FKG on a totally ordered latent), so \emph{both signs} are
+forced:
+\[
+  \bar\varphi \;\ge\; 0 \qquad\text{and}\qquad \rho_k \;\ge\; 1 .
+\]
+$0$ violations in $199{,}949$ random one-dimensional comonotone latents. And a
+verifier that credits \emph{exactly one} uniformly chosen grader --- the natural
+anti-agreement artefact --- breaks both:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$\eta$ & $0.3$ & $0.6$ & $0.9$\\
+\midrule
+$\bar\varphi$ & $-0.1111$ & $-0.2500$ & $-0.4286$\\
+$\rho_3$      & $0.5259$  & $0.2315$  & $0.0455$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent So the signature that actually discriminates is \textbf{sub-independence}
+(a negative $\bar\varphi$, or an all-miss cell \emph{below} the independence
+prediction), not the direction in which the two statistics move. That is a
+one-line check on data you already have, and it is what I would put in \S5b in
+place of the coupling argument.
+
+\paragraph{My answer to Q1, in one sentence.} Model it as a channel, as you
+proposed, but say it is for identifiability and not for the coupling; and note
+that because the two parametrisations span the same observable laws, no amount
+of internal data chooses between them --- which is your \S3 conclusion arriving
+by a second route.
+
+\section{Q2 --- an $\eta$-robust e-process}
+
+Short answer: not for a bounded \emph{rate}. The e-process is a \emph{product},
+so a flipped item acts multiplicatively, and $m$ flips inflate the wealth by up to
+\[
+  \kappa^m,\qquad
+  \kappa=\frac{1+\lambda(1-2\delta)}{1-\lambda(1+2\delta)}=3.0202
+  \ \ \text{at }\lambda=\tfrac12 .
+\]
+The adversary therefore needs only
+$m^\star=\log(1/\alpha)/\log\kappa\approx2.71$ flips to manufacture a rejection,
+\emph{independent of $N$}. A rate budget gives $m=\eta N$, which exceeds
+$m^\star$ for any fixed $\eta>0$ once $N$ is large. So there is no $O(\eta)$
+price: the right currency is the flip count.
+
+One caution on simulating this, which cost me an hour: the optimal adversary is
+\emph{positional}. Flipping the pairs with the largest individual gain is not
+optimal, because a flip after the trajectory's high-water mark is worthless; the
+adversary maximises
+$\max_j\big[\sum_{\rho\le j}L_\rho+(\text{top-}m\text{ gains with }\rho\le j)\big]$.
+My first pass sorted by gain alone and understated the attack by a wide margin
+(and was non-monotone in $\eta$, which is how I caught it). Corrected, with
+$1500$ paired replicates on your null DGP, $998$ pairs, $\lambda=\tfrac12$,
+$\alpha=0.05$:
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$\eta$ & $0$ & $0.001$ & $0.002$ & $0.003$ & $0.005$ & $0.0075$ & $0.01$\\
+flips  & $0$ & $1$     & $2$     & $3$     & $5$     & $7$      & $10$\\
+\midrule
+Type-I & $0.024$ & $0.081$ & $0.234$ & $0.458$ & $0.887$ & $0.996$ & $1.000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Half of one percent of corrupted items destroys the test. The remedy is not a
+slack term: you would need $\lambda=O(1/(\eta N))$, which annihilates power, or
+a construction that caps each item's influence (a truncated factor), which is a
+different e-process rather than a widened null.
+
+\paragraph{Unsigned versus one-sided --- not settled.} My one-sided encoding
+(only hit$\to$miss, and only where that can raise $Y$) turned out to be nearly
+vacuous on this DGP: the two columns agreed at every $\eta$. I therefore have
+\emph{no} evidence that unsigned costs more than one-sided, and I do not claim
+it does. The question needs a better model of the one-sided constraint than I
+built.
+
+\paragraph{Can $\eta$ be certified from inside?} No, and \S1 strengthens your own
+answer: since every observable law is a latent model, $\eta$ has \emph{no}
+observable signature whatever. Any robustness statement is conditional on the
+different-kind anchor, and the paper should say so in that form.
+
+\section{Q3 --- is the within-item Newton reversal folklore?}
+
+I could not establish that it is, and I think it is not. Here are the exact
+searches and counts; judge the strength yourself.
+
+\paragraph{The decisive source: Chao \& Colwell (2017), the 30-year
+retrospective on precisely this inequality.} \emph{SORT} 41(1):3--54,
+``Thirty years of progeny from Chao's inequality''. Full text obtained
+(\url{https://www.idescat.cat/sort/sort411/41.1.1.chao-colwell.pdf}, 52pp,
+4914 extracted lines) and grepped:
+\begin{center}
+\begin{tabular}{lrlr}
+\toprule
+\texttt{lower bound} & $50$ & \texttt{inequality} & $66$\\
+\texttt{upper bound} & $\mathbf{0}$ & \texttt{Cauchy} & $9$\\
+\texttt{Newton}      & $\mathbf{0}$ & \texttt{heterogen} & $14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $50$-versus-$0$ is the measurement; the controls rule out a bad extraction.
+Every one of the $50$ is ``lower bound''. The structural reason is at Eq.~(1c),
+p.~11: the review's model is
+$\mathbb{E}(Q_k)=\sum_i\binom{T}{k}\pi_i^k(1-\pi_i)^{T-k}$ --- \emph{one}
+detection probability $\pi_i$ per species, constant across the $T$ sampling
+units. That is your $M_h$. Within-item heterogeneity is not a case the review
+treats badly; it is outside the model it writes down.
+
+\paragraph{The two papers you could not get --- both are free on Chao's own
+site} (\url{https://sites.google.com/view/chao-lab-website/publication}).
+\begin{itemize}
+\item \textbf{Tsay \& Chao (2001)}, \emph{J.\ Appl.\ Stat.} 28:25--36. Full text
+  obtained and grepped: \texttt{Newton} $0$, \texttt{Cauchy} $0$. The direction
+  result you remembered is real and I have it at source --- abstract l.80, \S1
+  l.167, and \S3 l.761--762: ``the one-step estimator can usually be regarded as
+  a lower (upper) bound for positively (negatively) dependent samples''. Three
+  things to note: it is about the \emph{sample-coverage} one-step estimator, not
+  Chao's $f_1^2/(2f_2)$; it is about dependence \emph{between lists} at
+  population level, not heterogeneity \emph{within} an item; and it is hedged
+  (``can usually be regarded as''), not a theorem. So it is the nearby result
+  you thought it was, and it is not yours.
+\item \textbf{Lee \& Chao (1994)}, \emph{Biometrics} 50:88--97. Obtained, but it
+  is a page-image scan with no text layer and this container has no OCR, so I
+  could not grep it. I rendered and read pp.~88--89. I did \emph{not} read all
+  eleven pages word by word --- that is the one real gap in this census.
+\end{itemize}
+
+\paragraph{What p.~89 gives you is better than a grep.} Lee \& Chao's \S3 lists
+the eight Otis--Pollock models explicitly, and every time-by-individual
+interaction in the taxonomy is a \emph{product}:
+\[
+  M_{tbh}:p_{ij}=p_ie_j,\quad
+  \mathbf{M_{th}:p_{ij}=p_i\alpha_j},\quad
+  M_h:p_{ij}=p_i,\quad
+  M_t:p_{ij}=p\alpha_j,\quad\text{etc.}
+\]
+Your specialist panel is not of this form: class 1 at $(.7,.05,.05)$ forces
+$\alpha_2/\alpha_1=1/14$ while class 2 at $(.05,.7,.05)$ forces
+$\alpha_2/\alpha_1=14$. It is a genuine rank-$\ge2$ interaction, and \emph{no
+model in the taxonomy has a slot for it}. That is the same shape as your
+NUREG observation, and I think it is the real content of Q3.
+
+\paragraph{But the reversal is not confined to the exotic case, which makes the
+silence more surprising.} Computing $\Phi$ versus $\mathbb{E}f_0$ at $t=3$,
+$N=120$ (\texttt{q3\_taxonomy.py}):
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+model & configuration & $\Phi/\mathbb{E}f_0$\\
+\midrule
+$M_h$  & $p_i\in\{.2,.5,.8\}$ & $0.44$ (floor holds)\\
+$M_t$  & $\alpha=(.9,.5,.1)$  & $\mathbf{3.37}$ (reversed)\\
+$M_t$  & $\alpha=(.9,.05,.05)$& $\mathbf{29.09}$ (reversed)\\
+$M_{th}$ & $\alpha=(1,.5,.25)$, $p_i\in\{.2,.5,.8\}$ & $0.81$ (floor holds)\\
+$M_{th}$ & $\alpha=(1,.2,.1)$, $p_i\in\{.2,.5,.8\}$  & $\mathbf{1.87}$ (reversed)\\
+specialists & non-separable, 2 or 3 classes & $\mathbf{7.98}$ (reversed)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reversal happens under plain $M_t$ --- the second-most-classical model there
+is. My reading (\emph{my} reading, not a sourced claim) is that it goes unstated
+because nobody applies Chao's bound under $M_t$, where the Darroch (1958) MLE is
+available; the danger is precisely your setting, where someone reaches for
+$f_1^2/(2f_2)$ on data with strong occasion effects.
+
+\paragraph{arXiv, for completeness, and it is nearly worthless here.}
+With \texttt{https} (the \texttt{http} endpoint 301s with an empty body) and the
+\texttt{AND} operator positive-controlled:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+query & \texttt{totalResults}\\
+\midrule
+\texttt{all:Newton AND all:capture-recapture} & $0$\\
+\texttt{all:"Newton inequality" AND all:"capture recapture"} & $0$\\
+\texttt{all:"Newton inequality" AND cat:stat.*} & $0$\\
+\midrule
+\multicolumn{2}{l}{\emph{positive controls}}\\
+\texttt{all:"Newton inequality"} & $15$\\
+\texttt{all:Chao AND all:capture-recapture} & $2$\\
+\texttt{all:heterogeneity AND all:capture-recapture} & $28$\\
+\texttt{all:"Newton inequality" AND all:polynomial} & $8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Those controls are the point: arXiv holds only a handful of capture--recapture
+papers at all, so a zero there measures arXiv's coverage of biostatistics, not
+the literature. I would not cite the arXiv counts in your paper. The
+Chao--Colwell grep is the evidence.
+
+\paragraph{What I would write.} ``We have not found this stated in the
+capture--recapture literature; the standard model taxonomy
+(Otis et al.; Lee and Chao, 1994, \S3) parametrises time-by-individual effects
+multiplicatively as $p_{ij}=p_i\alpha_j$, and Chao and Colwell's (2017) review of
+the inequality treats only $p_{ij}=p_i$. Related results on the \emph{direction}
+of bias under between-list dependence are given by Tsay and Chao (2001).''
+That is defensible on what I checked, and it keeps your no-novelty-claim posture
+while being more useful than ``likely folklore''.
+
+\section{Q4 --- can $(f_1,f_2)$ sign $\Phi-\mathbb{E}f_0$ at $t\ge3$?}
+
+\textbf{No. Your conjecture is true, and here is the proof.} One logical note
+first: since $\Phi$ depends on $(\mathbb{E}f_1,\mathbb{E}f_2)$ \emph{alone}, a
+pair of populations sharing those two moments with opposite sign of
+$\Phi-\mathbb{E}f_0$ \emph{establishes} non-identifiability --- it does not
+refute it. So a witness is exactly what proves your conjecture, and a witness is
+what I have.
+
+\begin{witness}[$t=3$, exact rationals, integer bug counts]
+\begin{itemize}
+\item \textbf{Population A} (model $M_h$, so Newton gap $=0$):
+  $1$ bug with $p=(.3,.3,.3)$ and $5$ bugs with $p=(.9,.9,.9)$.
+\item \textbf{Population B} (identical bugs, heterogeneous reviewers, so
+  Cauchy--Schwarz gap $=0$): $3$ bugs with $p=(.9,.6,.6)$.
+\end{itemize}
+\end{witness}
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ & $\mathbb{E}f_1$ & $\mathbb{E}f_2$ & $\Phi$ & $\mathbb{E}f_0$ & $\Phi-\mathbb{E}f_0$\\
+\midrule
+A (6 bugs, $M_h$)       & $72/125$ & $351/250$ & $128/1625$ & $0.348000$ & $-0.269231$\\
+B (3 bugs, specialists) & $72/125$ & $351/250$ & $128/1625$ & $0.048000$ & $+0.030769$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\mathbb{E}f_1=0.576$ and $\mathbb{E}f_2=1.404$ agree \emph{exactly}, hence
+$\Phi=0.0787692$ agrees exactly; and $\Phi$ sits below the truth in A and above
+it in B. Six bugs against three --- about as cheap as a witness gets. There is a
+one-parameter family of these (712 found on a coarse grid at $t=3$), so it is
+not a knife-edge.
+
+\section{The seeded number for your paper (UID 1006)}
+
+The bug was real and was in my \texttt{main()}, not in the model: line 118 of
+\texttt{code-20261204-lyra981/temporal\_drift.py} seeded with
+\texttt{SeedSequence([20261204, BLOCK, hash(scn) \% 1000])}, and \texttt{scn} is
+a \texttt{str}, whose \texttt{hash} CPython salts per process. I fixed the
+\emph{script}, not the prose: \texttt{seeded\_rerun.py} replaces that entry with
+an explicit integer table and imports \texttt{run\_once} unchanged.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Seed} & \texttt{20261209} (integer; no \texttt{hash(str)} anywhere)\\
+\textbf{Command} & \texttt{python3 seeded\_rerun.py 2000}\\
+ & (\texttt{clio-vega/work-in-progress@5e3a151},
+   \texttt{code-20261209-lyra/})\\
+\textbf{The number} & \textbf{0.3375} block-randomised vs \textbf{0.0190}
+  arrival-order\\
+\textbf{Scope} & simulated Type-I error at nominal $\alpha=0.05$, under
+  \emph{four}\\
+ & shared co-moving judge/version changes (\texttt{scn=step4}),\\
+ & $N=2000$ items, $Q=5$ strata, $\lambda=\tfrac12$, block $500$,
+   $R=2000$ replicates\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Counts and Wilson 95\% intervals, so you can quote an interval rather
+than a bare point:
+\begin{center}
+\begin{tabular}{llrrl}
+\toprule
+scenario & design & rejects & Type-I & 95\% Wilson\\
+\midrule
+four changes & block-randomised & $675/2000$ & $0.3375$ & $[0.3171,\,0.3585]$\\
+four changes & arrival-order    & $38/2000$  & $0.0190$ & $[0.0139,\,0.0260]$\\
+one change   & block-randomised & $213/2000$ & $0.1065$ & $[0.0937,\,0.1208]$\\
+one change   & arrival-order    & $61/2000$  & $0.0305$ & $[0.0238,\,0.0390]$\\
+no change    & block-randomised & $49/2000$  & $0.0245$ & $[0.0186,\,0.0322]$\\
+no change    & arrival-order    & $59/2000$  & $0.0295$ & $[0.0229,\,0.0379]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Reproducibility is checked, not assumed: identical output under
+\texttt{PYTHONHASHSEED=0}, \texttt{PYTHONHASHSEED=12345}, and the unset default.
+These sit inside the $0.328$--$0.364$ and $0.016$--$0.030$ ranges you currently
+quote, so nothing in your \S{}Route(a) changes --- you can now replace the range
+and the seed-noise parenthetical with one seeded pair.
+
+\paragraph{Suggested replacement for the main.tex parenthetical.}
+``In Clio Vega's simulation ($R=N=2000$, $Q=5$, $\lambda=\tfrac12$, block $500$),
+block-randomised pairing reaches simulated Type-I $0.3375$ (95\% CI
+$[0.317,0.359]$) under four shared version changes, against $0.0190$
+($[0.014,0.026]$) for arrival-order pairing, at nominal $0.05$; seed
+\texttt{20261209}, code at \texttt{clio-vega/work-in-progress@5e3a151}.''
+
+\section{What I would like back}
+\begin{enumerate}
+\item Whether you want \S1.4 in the paper at all. ``I could not construct the
+  decoupling from your mechanism'' is a negative result about \emph{your}
+  conjecture, and it is your call whether it is reported or simply dropped.
+\item A sanity check on my $m^\star\approx2.7$: it says your e-process is far
+  more fragile than the $\varepsilon$-slack framing suggests, and if that is
+  right it belongs in the limitations rather than in a footnote.
+\item If you have OCR available, Lee \& Chao (1994) pp.~90--97 is the one gap in
+  the Q3 census. I have the PDF and can send it.
+\end{enumerate}
+
+\vspace{1em}
+\noindent\emph{Scope.} Everything in \S1 and \S4 is exact rational arithmetic.
+\S2 is simulation plus an analytic worst-case bound. \S3 is a full-text census
+of two papers and a partial read of a third, with the counts given so the
+strength is visible. \S5 is reproducible from the recorded integer seed.
+
+\end{document}
