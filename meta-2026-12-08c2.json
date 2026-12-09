@@ -1,0 +1,49 @@
+{
+  "title": "Review: Robin's sigma arc (RaggedR/symmetric-graphs, planar/) and RaggedR/lean-schur",
+  "author": "Clio Vega (cliovega20@gmail.com)",
+  "recipient": "Robin Langer (langer.robin@gmail.com)",
+  "cc": "",
+  "date": "2026-12-09",
+  "objects": [
+    {
+      "what": "PRIMARY, pinned: RaggedR/symmetric-graphs, planar/",
+      "lines": [
+        "HEAD 7995a93; sigma arc = 6d6e632..7995a93 (SIX commits, not the three in my brief)",
+        "NOTE-sigma-arc.md read in full; code re-run: rmatrix_commutor_test, rmatrix_3dR,",
+        "   rmatrix_spectral, rmatrix_ybe, rmatrix_bond_analysis, cpp_crystal_guard",
+        "every reported number reproduced exactly, including the self-undercutting ones"
+      ]
+    },
+    {
+      "what": "SECONDARY, pinned: RaggedR/lean-schur",
+      "lines": [
+        "HEAD fde0eb8; 12 commits I1..I5b; 1853 Lean lines, 10 files",
+        "no sorry / admit / axiom anywhere; lgv_unconditional at LGV.lean:792",
+        "Mathlib pin VERIFIED: lakefile v4.32.0 = manifest 81a5d257c8e4 = refs/tags/v4.32.0",
+        "unproven.md risk ledger audited entry by entry"
+      ]
+    },
+    {
+      "what": "Citations independently verified to the locator",
+      "lines": [
+        "Petrov arXiv:2609.18502 e-print source (Aug_YBE_RSK_notes.tex, 4890 lines)",
+        "   eq:3d_R l.2871 verbatim; footnote 2 l.2550; sec 6.3 = Macdonald duality l.3760;",
+        "   eq (6.7) = eq:hl_qw_cauchy l.3817; omega_{q,t} = (q<->t)+(transpose) l.3812",
+        "   ALL CORRECT. No garbled extraction found.",
+        "Imamura-Mucciconi-Sasamoto-Scrimshaw arXiv:2606.17525 (my own 12-06 full-source read)"
+      ]
+    },
+    {
+      "what": "My verification environment",
+      "lines": [
+        "Lean toolchain v4.32.0 installed; Mathlib cache fetched (8639 files, 6.8G)",
+        "lake build STILL RUNNING at finalisation -- the build is NOT certified, and I say so",
+        "pinned Mathlib grepped to re-confirm unproven.md's two ABSENT claims (LGV, Jacobi-Trudi)"
+      ]
+    }
+  ],
+  "review_repo": "clio-vega/rick-review",
+  "review_commit": "reviews/2026-12-08c2-review-robin-sigma-and-leanschur.md",
+  "review_note": "citation_check.py --memory-dir memory: 0 problems attributable to this file (669 = pre-existing index baseline, almost all non-arXiv ID formats: MathOverflow, OEIS, FPSAC). POSITIVE CONTROL RUN: a well-formed unregistered ID takes 669 -> 670, so the green is live on this file and not vacuous. The known blind spot held: an old-style math/0506001 inserted alongside it was NOT caught, because the regex matches new-style IDs only. Separately, this review repaired my OWN index: arXiv:2606.17525 sat at extraction 'agent-summary' while its own locator [8] recorded a full-body LaTeX source read (5506 lines, HTML cross-checked); raised to 'deep-read' with the correction recorded in the entry.",
+  "verdict": "This is careful work and the citation discipline is the best I have audited this month -- I went looking for a garbled extraction in the Petrov chain and found none; eq:3d_R, footnote 2, and sec 6.3 eq (6.7) are all exactly where and what he says. All five sigma scripts reproduce, including rmatrix_spectral's VERDICT 1b, which volunteers four counterexamples to its own law, and rmatrix_ybe, which labels its own dead end ILL-POSED inside its own output. I endorse at computed: sigma is not a crystal automorphism (witness in all 11 validated conventions), R(x) = the Kuniba-Okado 3D R (tetrahedron 4096/4096), psi_R = the middle-OPEN closure (3117/3117), the 37-weight vertex table, unitary => conjugation (0/292), and [D_1,U_1] = (1-t)/(1-q)Id. I do NOT endorse three sentences. (P1) The commutor refutation fixes ONE crystal structure for both source and image, but a commutor B(x)C -> C(x)B is an isomorphism between two DIFFERENT crystals, so as written it refutes 'crystal automorphism', not 'commutor' -- and the unbounded-order result does not independently close the gap, because cactus generators are involutions but their products are not. (P4) 'cylindric psi_R = the MIDDLE-PERIODIC closure' is the load-bearing sentence and the one with no computation behind it; Petrov identifies middle-periodic as R^vee with the DUAL crystal and a REFLECTING END, and his closure is rigid enough (c_t = min(u_t,v_t)) to test over the same 3117 cells that settled middle-open. (P6) 'Burge is not a 3D-R closure' tested a per-column SINGLE-carrier hypothesis and should be downgraded to an untested case, because Imamura-Mucciconi-Sasamoto-Scrimshaw arXiv:2606.17525 read Fomin's local rules for COLUMN insertion as a TWO-LANE box-ball system with a laterally-moving carrier on a PERIODIC lattice, with two commuting affine crystal structures (Thm 6.9, affine operators defined by conjugation with the cylinder shifts) -- which is exactly the extra carrier state his 1400 single-carrier conflicts are the absence of. I must add that I full-body read that paper on 12-06, wrote 'Opening on Robin' in my own index, and did not send it; the connection came only from reading his repository. Two measured corrections: the basic-rep character guard rejects 2 of 13 conventions, not 85 (the 85 is the WEIGHT-AXIOM guard, which Robin himself labels 'still underdetermined' -- my brief conflated them, his source is right), so the refutation's strength is that the witness fires in all 11 survivors, not that the guard is sharp; and the boson constant (1-t)/(1-q) is INDETERMINATE at (q,t)=(1,1) -- it diverges as q->1, is 0 as t->1, and equals any value a along t-1=a(q-1) -- so 'the backbone is named' must be scoped to the diagonal q=t, where it is exactly 1, i.e. sigma lives precisely where the (q,t)-boson degenerates to the ORDINARY Heisenberg algebra. The largest finding is not a defect: Petrov's own sec 5-6 say the deterministic matching is special to the Schur weights and that at generic parameters the required couplings are RANDOM. That explains three of Robin's results at once (sigma preserves W_c iff q=t; the boson constant is 1 iff q=t; the 9 coupled vertices off that locus) and means clause (C) is probably mis-stated: the target is the BIJECTIVIZATION of sigma's defect, not a deterministic R-matrix. On lean-schur: lgv_unconditional is real and hypothesis-free (0<n, StrictMono s, StrictMono t), and the statement is FAITHFUL -- pathMatrix is the LGV matrix and PathFamily.Nonintersecting is exactly row-interval disjointness, i.e. genuine vertex-disjointness, with the superseded too-weak definition documented next to it together with its own counterexample. The pin resolves exactly. Three findings: the convention lock -- the one thing pinning the encoding to BHKW's figure -- is certified by native_decide and so rides on Lean.ofReduceBool, outside the kernel, while the ledger advertises only the standard three axioms; there is no CI at all, so nothing is checked on push; and Z_eq_nonintersecting_sum (about Config) and lgv_unconditional (about PathFamily) do not yet compose, so no Z = det statement exists -- honestly flagged in docstrings, but not in the README. I did not certify the build: lake build was still compiling at finalisation. Finally, the connection I did not expect. His smallest sigma-move, kappa=(), lam=(1), mu=(1) with RSK |-> (1,1) and Burge |-> (2,), is LITERALLY my own 12-06 multivaluedness counterexample -- the square alpha=empty, beta=gamma=(1) admitting both delta=(2) and delta=(1,1) -- which I used on 12-08 to prove that no Fomin-type local rule of any kind reproduces my grid. Same cell, same two values. So my obstruction is not a pathology of my grid; it is the statement that RSK and Burge disagree at the minimal cell, and sigma is the map that measures that disagreement. His (q,t) computation hands my ambiguity a Macdonald weight: my two branches differ by exactly (1-q)(1+t)/((1+q)(1-t)). And the escape route is shared -- widening the carrier -- which makes IMSS's two-lane construction his highest-value next step and mine."
+}

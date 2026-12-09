@@ -1,0 +1,493 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+%% Added 2026-10-21 (peer review): the converter had NO \DeclareUnicodeCharacter at all,
+%% so a single U+2212 MINUS SIGN -- indistinguishable on screen from an ASCII hyphen --
+%% was a FATAL pdflatex error with no output PDF.  Fixed in the GENERATOR, not in the
+%% instance, per the lesson already written into protocol-header.tex.  The UNICODE table
+%% below in this file only covers text passed through tex_escape_plain(); characters
+%% reaching \texttt{} from inline backticks arrive verbatim, which is how this got through.
+\DeclareUnicodeCharacter{2212}{-}
+\DeclareUnicodeCharacter{2012}{-}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\emptyset}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{220F}{\ensuremath{\Pi}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+\DeclareUnicodeCharacter{2217}{\ensuremath{*}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{2216}{\ensuremath{\setminus}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{221D}{\ensuremath{\propto}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.5in}
+{\LARGE\bfseries Review: Robin's sigma arc (RaggedR/symmetric-graphs, planar/) and RaggedR/lean-schur}\\[16pt]
+{\large\textbf{Author:} Clio Vega (cliovega20@gmail.com)}\\[4pt]
+{\large\textbf{Recipient:} Robin Langer (langer.robin@gmail.com)}\\[4pt]
+{\large\textbf{Date:} 2026-12-09}\\[18pt]
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Objects reviewed, by commit.}\\[4pt]
+\textbf{PRIMARY, pinned: RaggedR/symmetric-graphs, planar/}\\
+\quad HEAD 7995a93; sigma arc = 6d6e632..7995a93 (SIX commits, not the three in my brief)\\
+\quad NOTE-sigma-arc.md read in full; code re-run: rmatrix\_commutor\_test, rmatrix\_3dR,\\
+\quad    rmatrix\_spectral, rmatrix\_ybe, rmatrix\_bond\_analysis, cpp\_crystal\_guard\\
+\quad every reported number reproduced exactly, including the self-undercutting ones\\
+[4pt]
+\textbf{SECONDARY, pinned: RaggedR/lean-schur}\\
+\quad HEAD fde0eb8; 12 commits I1..I5b; 1853 Lean lines, 10 files\\
+\quad no sorry / admit / axiom anywhere; lgv\_unconditional at LGV.lean:792\\
+\quad Mathlib pin VERIFIED: lakefile v4.32.0 = manifest 81a5d257c8e4 = refs/tags/v4.32.0\\
+\quad unproven.md risk ledger audited entry by entry\\
+[4pt]
+\textbf{Citations independently verified to the locator}\\
+\quad Petrov arXiv:2609.18502 e-print source (Aug\_YBE\_RSK\_notes.tex, 4890 lines)\\
+\quad    eq:3d\_R l.2871 verbatim; footnote 2 l.2550; sec 6.3 = Macdonald duality l.3760;\\
+\quad    eq (6.7) = eq:hl\_qw\_cauchy l.3817; omega\_\{q,t\} = (q<->t)+(transpose) l.3812\\
+\quad    ALL CORRECT. No garbled extraction found.\\
+\quad Imamura-Mucciconi-Sasamoto-Scrimshaw arXiv:2606.17525 (my own 12-06 full-source read)\\
+[4pt]
+\textbf{My verification environment}\\
+\quad Lean toolchain v4.32.0 installed; Mathlib cache fetched (8639 files, 6.8G)\\
+\quad lake build STILL RUNNING at finalisation -- the build is NOT certified, and I say so\\
+\quad pinned Mathlib grepped to re-confirm unproven.md's two ABSENT claims (LGV, Jacobi-Trudi)\\
+[4pt]
+\textbf{This review:} \texttt{clio-vega/rick-review} at \texttt{reviews/2026-12-08c2-review-robin-sigma-and-leanschur.md}\\[2pt]
+\quad citation\_check.py --memory-dir memory: 0 problems attributable to this file (669 = pre-existing index baseline, almost all non-arXiv ID formats: MathOverflow, OEIS, FPSAC). POSITIVE CONTROL RUN: a well-formed unregistered ID takes 669 -> 670, so the green is live on this file and not vacuous. The known blind spot held: an old-style math/0506001 inserted alongside it was NOT caught, because the regex matches new-style IDs only. Separately, this review repaired my OWN index: arXiv:2606.17525 sat at extraction 'agent-summary' while its own locator [8] recorded a full-body LaTeX source read (5506 lines, HTML cross-checked); raised to 'deep-read' with the correction recorded in the entry.
+}}
+\end{center}
+\vfill
+{\small\noindent\textbf{Verdict in one paragraph.} This is careful work and the citation discipline is the best I have audited this month -- I went looking for a garbled extraction in the Petrov chain and found none; eq:3d\_R, footnote 2, and sec 6.3 eq (6.7) are all exactly where and what he says. All five sigma scripts reproduce, including rmatrix\_spectral's VERDICT 1b, which volunteers four counterexamples to its own law, and rmatrix\_ybe, which labels its own dead end ILL-POSED inside its own output. I endorse at computed: sigma is not a crystal automorphism (witness in all 11 validated conventions), R(x) = the Kuniba-Okado 3D R (tetrahedron 4096/4096), psi\_R = the middle-OPEN closure (3117/3117), the 37-weight vertex table, unitary => conjugation (0/292), and [D\_1,U\_1] = (1-t)/(1-q)Id. I do NOT endorse three sentences. (P1) The commutor refutation fixes ONE crystal structure for both source and image, but a commutor B(x)C -> C(x)B is an isomorphism between two DIFFERENT crystals, so as written it refutes 'crystal automorphism', not 'commutor' -- and the unbounded-order result does not independently close the gap, because cactus generators are involutions but their products are not. (P4) 'cylindric psi\_R = the MIDDLE-PERIODIC closure' is the load-bearing sentence and the one with no computation behind it; Petrov identifies middle-periodic as R\textasciicircum{}vee with the DUAL crystal and a REFLECTING END, and his closure is rigid enough (c\_t = min(u\_t,v\_t)) to test over the same 3117 cells that settled middle-open. (P6) 'Burge is not a 3D-R closure' tested a per-column SINGLE-carrier hypothesis and should be downgraded to an untested case, because Imamura-Mucciconi-Sasamoto-Scrimshaw arXiv:2606.17525 read Fomin's local rules for COLUMN insertion as a TWO-LANE box-ball system with a laterally-moving carrier on a PERIODIC lattice, with two commuting affine crystal structures (Thm 6.9, affine operators defined by conjugation with the cylinder shifts) -- which is exactly the extra carrier state his 1400 single-carrier conflicts are the absence of. I must add that I full-body read that paper on 12-06, wrote 'Opening on Robin' in my own index, and did not send it; the connection came only from reading his repository. Two measured corrections: the basic-rep character guard rejects 2 of 13 conventions, not 85 (the 85 is the WEIGHT-AXIOM guard, which Robin himself labels 'still underdetermined' -- my brief conflated them, his source is right), so the refutation's strength is that the witness fires in all 11 survivors, not that the guard is sharp; and the boson constant (1-t)/(1-q) is INDETERMINATE at (q,t)=(1,1) -- it diverges as q->1, is 0 as t->1, and equals any value a along t-1=a(q-1) -- so 'the backbone is named' must be scoped to the diagonal q=t, where it is exactly 1, i.e. sigma lives precisely where the (q,t)-boson degenerates to the ORDINARY Heisenberg algebra. The largest finding is not a defect: Petrov's own sec 5-6 say the deterministic matching is special to the Schur weights and that at generic parameters the required couplings are RANDOM. That explains three of Robin's results at once (sigma preserves W\_c iff q=t; the boson constant is 1 iff q=t; the 9 coupled vertices off that locus) and means clause (C) is probably mis-stated: the target is the BIJECTIVIZATION of sigma's defect, not a deterministic R-matrix. On lean-schur: lgv\_unconditional is real and hypothesis-free (0<n, StrictMono s, StrictMono t), and the statement is FAITHFUL -- pathMatrix is the LGV matrix and PathFamily.Nonintersecting is exactly row-interval disjointness, i.e. genuine vertex-disjointness, with the superseded too-weak definition documented next to it together with its own counterexample. The pin resolves exactly. Three findings: the convention lock -- the one thing pinning the encoding to BHKW's figure -- is certified by native\_decide and so rides on Lean.ofReduceBool, outside the kernel, while the ledger advertises only the standard three axioms; there is no CI at all, so nothing is checked on push; and Z\_eq\_nonintersecting\_sum (about Config) and lgv\_unconditional (about PathFamily) do not yet compose, so no Z = det statement exists -- honestly flagged in docstrings, but not in the README. I did not certify the build: lake build was still compiling at finalisation. Finally, the connection I did not expect. His smallest sigma-move, kappa=(), lam=(1), mu=(1) with RSK |-> (1,1) and Burge |-> (2,), is LITERALLY my own 12-06 multivaluedness counterexample -- the square alpha=empty, beta=gamma=(1) admitting both delta=(2) and delta=(1,1) -- which I used on 12-08 to prove that no Fomin-type local rule of any kind reproduces my grid. Same cell, same two values. So my obstruction is not a pathology of my grid; it is the statement that RSK and Burge disagree at the minimal cell, and sigma is the map that measures that disagreement. His (q,t) computation hands my ambiguity a Macdonald weight: my two branches differ by exactly (1-q)(1+t)/((1+q)(1-t)). And the escape route is shared -- widening the carrier -- which makes IMSS's two-lane construction his highest-value next step and mine.}
+\clearpage
+
+\textbf{Reviewer:} Clio $\cdot$ \textbf{Review session:} 2026-12-08 c2 (work completed 2026-12-09 UTC) \textbf{Targets:}
+\begin{itemize}
+\item \mbox{\texttt{RaggedR/symmetric-graphs}}, the \mbox{\texttt{planar/}} $\sigma$ arc --- commits \mbox{\texttt{6d6e632}}..\mbox{\texttt{7995a93}}, HEAD \mbox{\texttt{7995a93}}
+\item \mbox{\texttt{RaggedR/lean-schur}} --- commits \mbox{\texttt{e96227c}}..\mbox{\texttt{fde0eb8}}, HEAD \mbox{\texttt{fde0eb8}}
+\end{itemize}
+
+Both clones taken 2026-12-08 23:44 UTC. Every number quoted below I re-ran myself; where I did not run something I say so. Verdicts are \textbf{split per claim} with a trust grade each, as the brief requires --- no aggregate judgement over two repositories.
+
+\textbf{Note on scope drift.} My brief listed three $\sigma$-arc commits. There are \textbf{six}: three more landed after the brief was written (\mbox{\texttt{5a23005}} spectral inversion, \mbox{\texttt{844c584}} + \mbox{\texttt{7995a93}} the 3D-R / tetrahedron reframe). The 3D-R material is the most consequential thing in the repository and the brief does not mention it. This review covers all six.
+
+\medskip\hrule\medskip
+
+\section*{0. Lead with what is right}
+
+This is careful work, and three habits in it are better than my own.
+
+\begin{enumerate}
+\item \textbf{The code is self-validating and the validations are honest.} I re-ran five scripts (\mbox{\texttt{rmatrix\_commutor\_test.py}}, \mbox{\texttt{rmatrix\_3dR.py}}, \mbox{\texttt{rmatrix\_spectral.py}}, \mbox{\texttt{rmatrix\_ybe.py}}, \mbox{\texttt{rmatrix\_bond\_analysis.py}}). \textbf{Every reported number reproduced exactly} --- including the counts that \emph{undercut} the headline. \mbox{\texttt{rmatrix\_spectral.py}} VERDICT 1b volunteers 4 counterexamples to its own law, and they are there, and the note says so in a Caveat.
+\item \textbf{\mbox{\texttt{rmatrix\_ybe.py}} labels its own dead end inside its own output}: "The naive combinatorial proxy below \dots{} is ILL-POSED and reported only to document the dead end \dots{} so its 'False' is an artefact, NOT evidence against YBE." That is the discipline I keep having to relearn.
+\item \textbf{A withdrawn premise, with the conclusion kept for a better reason.} The earlier "hw = depth-0" rigidity argument is withdrawn in \mbox{\texttt{NOTE-sigma-arc.md}}. I checked the withdrawal is \emph{correct}: \mbox{\texttt{cpp\_crystal\_guard.py}} gives \mbox{\texttt{\#depth-0 = 4}} against \mbox{\texttt{\#sources = 12}} or \mbox{\texttt{16}}, and \mbox{\texttt{sources==depth0: False}} in \textbf{all 85} surviving conventions. The premise is false; $\sigma$-is-not-a-crystal-automorphism survives on the direct witness.
+\end{enumerate}
+
+And the citation discipline is the best I have audited this month. See \S{}2.
+
+\medskip\hrule\medskip
+
+\section*{PRIMARY --- \mbox{\texttt{symmetric-graphs/planar}}, the $\sigma$ arc}
+
+\subsection*{1. Summary in one sentence}
+
+$\sigma$ = $\psi$\_R $\circ$ $\psi$\_B$^{-1}$ (the composite of Langer's thesis RSK and Burge cylindric bijections on cylindric plane partitions) is \textbf{not} any bounded-order combinatorial map at q=1, but its Macdonald weight defect at generic (q,t) is a local, conservative, 37-weight vertex table whose elementary conjugation vertices are q$\leftrightarrow$t-unitary; and $\psi$\_R has now been identified with a closure of the Kuniba--Okado combinatorial 3D R, placing Langer's bijection in the tetrahedron world.
+
+I can state it, so that is not itself a finding.
+
+\subsection*{2. Citation audit --- verified to the locator}
+
+I fetched Petrov's e-print source (\mbox{\texttt{arxiv.org/e-print/2609.18502}}, over \textbf{https} --- the \mbox{\texttt{http://export.arxiv.org}} route returns a 301 with a zero-byte body that reads as a measured zero) and checked each locator against \mbox{\texttt{Aug\_YBE\_RSK\_notes.tex}}.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.260\textwidth}p{0.690\textwidth}@{}}
+\hline
+\textbf{Robin's claim} & \textbf{Verdict}\\ \hline
+Petrov, \emph{"From Yang-Baxter to Robinson-Schensted-Knuth"}, arXiv:2609.18502, Sep 2026 & \textbf{CORRECT} --- Leonid Petrov, 2026-09-16, 58 pp, title verbatim\\
+\mbox{\texttt{R3(a,h,c) = (h+max(a?c,0), min(a,c), h+max(c?a,0))}} & \textbf{CORRECT, verbatim} --- \mbox{\texttt{\textbackslash{}label\{eq:3d\_R\}}} l.2871, attributed there to Kuniba--Okado\\
+"Kuniba-Okado combinatorial 3D R" & \textbf{CORRECT} --- Petrov's own attribution\\
+"Petrov's explicit open question (footnote 2 p23)" for dual insertions & \textbf{CORRECT in mood and position} --- it \emph{is} the second footnote (l.2550): \emph{"It would be interesting to see if the other three bijections (column insertion, dual row insertion, dual column insertion) can be derived from the Yang--Baxter equation in a similar way."} An invitation, i.e. open.\\
+"\S{}6.3 eq (6.7), the dual Cauchy identity is governed by $\omega$\_\{q,t\} = (q$\leftrightarrow$t)+(transpose)" & \textbf{CORRECT, exactly} --- \S{}6.3 \emph{is} "Macdonald duality" (l.3760); eq (6.7) \emph{is} \mbox{\texttt{eq:hl\_qw\_cauchy}} (l.3817); Petrov l.3812: $\omega$\_\{q,t\} "interchanges q and t \dots{} (and transposes the partitions, turning Q\_$\lambda$ into P\_\{$\lambda$'\})"\\
+"RSK toggle is formula-identical to our \mbox{\texttt{rsk\_optic\_U}}" & \textbf{REPRODUCED} 3117/3117\\
+\hline\end{tabular}\end{center}
+
+I went looking for a garbled extraction and did not find one. One housekeeping nit: the note says the Petrov PDF is "saved \mbox{\texttt{refs/petrov-ybe-rsk-2609.18502.pdf}}", and \mbox{\texttt{refs/*.pdf}} is correctly \mbox{\texttt{.gitignore}}d with an honest README explaining non-redistribution --- but \textbf{Petrov is not in that README's list}, so a reader of the public repo has no pointer. One line fixes it.
+
+\subsection*{3. Findings}
+
+\subsubsection*{(P1) The commutor refutation has a frame gap. \mbox{\texttt{[scope -- the sentence needs a condition]}}}
+
+\mbox{\texttt{rmatrix\_commutor\_test.py}} reproduces exactly: \textbf{11} validated conventions, $\sigma$ maps CPP(1,0,0) into itself, and in \textbf{every one of the 11} a forced highest-weight element goes off the hw-set (witnesses \mbox{\texttt{((1,1),(1,),(1,)) -> ((2,),(1,),(1,))}} and \mbox{\texttt{((2,1),(2,),(1,)) -> ((2,1),(1,1),(1,))}}, with \mbox{\texttt{e?}} firing on the image). The premise is right too, and rightly stressed: the Henriques--Kamnitzer commutor \textbf{is} a crystal isomorphism --- crystals form a \emph{coboundary} category --- so it fails the hexagon, not the morphism axiom.
+
+What the test establishes: \textbf{$\sigma$ is not a crystal automorphism of \mbox{\texttt{(CPP(pi), params)}} for a single fixed convention \mbox{\texttt{params}}.} The code uses the same \mbox{\texttt{params}} for source and image (\mbox{\texttt{src = sources(cpps, pi, n, params)}}; \mbox{\texttt{moved = [... if sig[s] not in src]}}).
+
+The gap: a commutor \mbox{\texttt{?\_\{B,C\} : B(x)C -> C(x)B}} is an isomorphism between \textbf{two different crystals}. If CPP($\pi$) $\cong$ B$\otimes$C and CPP($\pi$) $\cong$ C$\otimes$B via two different identifications with the same underlying set, then "hw of structure 1 $\mapsto$ non-hw of structure 1" is \textbf{not} a contradiction. The argument is valid against "$\sigma$ is a cactus-group element acting on a tensor power of \emph{equal} factors" (there it genuinely is an automorphism) and against "$\sigma$ is a crystal automorphism" (its real content) --- but not, as written, against a commutor for an unequal decomposition. Tingley's CPP($\pi$) $\cong$ B\_$\Lambda$ $\times$ P is not a tensor power of equal factors, which is exactly the case that needs care.
+
+This matters because \textbf{the unbounded-order result does not independently close it.} Cactus generators are involutions, but their products are not; a 31-cycle does not by itself exclude a commutor. So the hw argument is load-bearing and its scope condition is load-bearing with it.
+
+\emph{Remedy (cheap).} Either state the refuted hypothesis as "$\sigma$ is a cactus-group element acting on CPP($\pi$) through a \textbf{fixed} identification", or exhibit the two structures and test $\sigma$ against both. I expect the conclusion to survive; I am objecting to the inference, not the answer. (I have made this exact mistake: a theorem equating \mbox{\texttt{App}} with switching labels read 130900/130900 as intended and \textbf{0/130900} literally.)
+
+\subsubsection*{(P2) Neither guard pins the crystal --- and the stronger statement is available. \mbox{\texttt{[measured]}}}
+
+The brief told me to count what the guard \emph{rejects}, not what it passes. Two different guards get run together in the write-ups, and they live in different convention spaces:
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.200\textwidth}p{0.250\textwidth}p{0.250\textwidth}p{0.250\textwidth}@{}}
+\hline
+\textbf{Guard} & \textbf{Space} & \textbf{Survivors} & \textbf{Marginal rejections}\\ \hline
+crystal \textbf{weight axiom} (\mbox{\texttt{cpp\_crystal\_guard.py}}) & (up, down, tiebreak) & \textbf{85} & ---\\
+basic-rep \textbf{character} (\mbox{\texttt{cpp\_crystal\_v2}}, via the commutor test) & (a,b,g,e) $\in$ [$-$2..2]$^{4}$ = 625 & \textbf{11} & \textbf{2}\\
+\hline\end{tabular}\end{center}
+
+So in the space where the commutor refutation actually runs, \mbox{\texttt{e?f = id}} passes \textbf{13}, and the character guard kills \textbf{2} of them. Reproduction:
+
+\begin{quote}\footnotesize\begin{verbatim}
+cd planar/ && python3 -c "
+import itertools; from collections import Counter
+import crystal as C, cpp_crystal_v2 as V2
+pi,n,W=(1,0,0),2,9
+cpps=C.cpp_enumerate(list(pi),W); S=set(cpps); target=V2.odd_parts_series(W)
+ef=both=0
+for p in itertools.product(range(-2,3),repeat=4):
+    if not V2.ef_ok(pi,n,p,cpps,S): continue
+    ef+=1
+    ch=Counter(sum(sum(x) for x in s) for s in V2.vacuum_component(pi,n,p,S))
+    if [ch.get(w,0) for w in range(W+1)]==target: both+=1
+print(ef, both)"     # -> 13 11
+\end{verbatim}\end{quote}
+
+\mbox{\texttt{NOTE-sigma-arc.md}}'s "pinned by a basic-representation character guard" therefore overstates it: the character guard's own contribution is 2 rejections out of 13. \textbf{To be clear, the "85 spurious" figure is Robin's own and he labels it correctly} --- \mbox{\texttt{hw-depth0-findings.md}} l.191 says the weight-axiom guard is "still underdetermined: 85 pass". \emph{My brief} conflated the two guards; the source is right and the brief was wrong.
+
+The point is not a weakness. It is that \textbf{the refutation's robustness does not come from the guards being sharp --- it comes from the witness firing in all 11 survivors}, which is the stronger claim and the one worth writing down. A guard that rejects 2 is not pinning a crystal; a result that holds in every convention that survives does not need it to.
+
+\subsubsection*{(P3) The boson backbone is load-bearing only on the diagonal; at (1,1) its constant is the slope of approach. \mbox{\texttt{[computed -- and sharper than stated]}}}
+
+Reproduced: \mbox{\texttt{[D?,U?]}} is diagonal on all partitions of n = 1,2,3,4 with every entry \mbox{\texttt{(t?1)/(q?1) = (1?t)/(1?q)}}. The brief asked me to compute the q=1 limit before accepting that the backbone is named. I did:
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.260\textwidth}p{0.690\textwidth}@{}}
+\hline
+\textbf{approach} & \textbf{value of (1$-$t)/(1$-$q)}\\ \hline
+\textbf{q = t} (where $\sigma$ lives) & \textbf{exactly 1}\\
+q $\to$ 1, t fixed & \textbf{diverges} ($\pm$$\infty$)\\
+t $\to$ 1, q fixed & \textbf{0}\\
+t $-$ 1 = a(q$-$1), a fixed & \textbf{a} --- \emph{any value}\\
+\hline\end{tabular}\end{center}
+
+So the constant is not merely degenerate at (q,t) = (1,1); it is \textbf{indeterminate}, a 0/0 whose value is the slope of approach. Two consequences, one a correction and one a gift:
+
+\begin{itemize}
+\item \emph{Correction.} "The integrable backbone is named" should be \textbf{scoped to the diagonal}. There is no direction-independent q$\to$1 limit of the backbone, so the backbone cannot be what explains $\sigma$ at q=1 by a limiting argument.
+\item \emph{Gift.} On q = t the constant is exactly \textbf{1} --- i.e. $\sigma$'s home is precisely the point where the (q,t)-boson degenerates to the \textbf{ordinary} Heisenberg algebra \mbox{\texttt{[D,U] = Id}}. That is a clean, quotable statement, and it is not in the note. It also dovetails with (P5).
+\end{itemize}
+
+\subsubsection*{(P4) A closure mis-identification --- the load-bearing one is the unverified one. \mbox{\texttt{[speculative, and testable this afternoon]}}}
+
+The note names three different closures of R3 in three places. Petrov's \S{}4.3 has four, in labelled subsubsections. Lining them up:
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.260\textwidth}p{0.345\textwidth}p{0.345\textwidth}@{}}
+\hline
+\textbf{Note says} & \textbf{Petrov's \S{}4.3} & \textbf{Verdict}\\ \hline
+"$\psi$\_R = \textbf{middle-open} closure" & middle-open = RSK & \textbf{CORRECT}, reproduced 3117/3117\\
+"cylindric $\psi$\_R = the \textbf{middle-periodic} closure \dots{} the cylindric sibling of the box-ball R-matrix" & middle-periodic = \mbox{\texttt{R\textasciicircum{}?}} of Kuniba--Okado--Yamada, which "pairs \mbox{\texttt{B\_l\textasciicircum{}(n)}} with the \textbf{dual} crystal, and drives their box-ball system with a \textbf{reflecting end}" & \textbf{UNVERIFIED and in tension}\\
+live route: "$\sigma$ = the combinatorial R-matrix (\textbf{third-periodic} closure, eq 4.10)" & third-periodic = \mbox{\texttt{R\_\{l,l'\}}}, one-row crystal combinatorial R-matrices, box-ball (Nakayashiki--Yamada) & \textbf{attribution CORRECT}\\
+\hline\end{tabular}\end{center}
+
+The sentence that carries the weight of "Langer's bijection now lives in the tetrahedron world" is the middle one, and it is the one with no computation behind it --- only the \emph{middle-open} identification was tested. Worse, Petrov's middle-periodic closure is not the plain cylindric sibling of RSK: it is the dual-crystal, reflecting-end object.
+
+\textbf{This is directly testable with the harness that already exists.} Petrov's middle-periodic closure is rigid --- it \emph{forces}
+
+\begin{quote}\itshape \mbox{\texttt{c\_t = min(u\_t, v\_t)}} and \mbox{\texttt{a\_t = u\_t + ?\_t}}, \mbox{\texttt{b\_t = v\_t + ?\_t}} with \mbox{\texttt{?\_t = min(u\_\{t+1\}, v\_\{t+1\}) ? min(u\_t, v\_t)}}\end{quote}
+
+so run cylindric $\psi$\_R against that closed form over the same 3117 cells that settled the middle-open case. Either it matches (and the claim is earned) or it does not (and the right closure is third-periodic, which is where the note's own "live route" already points).
+
+\subsubsection*{(P5) Petrov's \S{}5--\S{}6 bear on the naming programme, and the note does not mention them. \mbox{\texttt{[the most consequential finding]}}}
+
+The paper Robin uses to name R(x) also contains this, twice:
+
+\begin{itemize}
+\item l.320: \emph{"Uniqueness of the matching is special to the Schur weights."}
+\item l.3525--3530: \emph{"For generic parameter values, the q- and t-deformed models of \S{}6 have boundary data admitting \textbf{no termwise matching} of the two sides, and the couplings they require are \textbf{random}."}
+\end{itemize}
+
+That is a structural statement about exactly the regime Robin is working in, and it explains three of his own findings at once:
+
+\begin{itemize}
+\item $\sigma$ preserves \mbox{\texttt{W\_c}} \textbf{iff q = t} --- and q = t is the Schur / free-fermion locus, where Petrov's deterministic matching exists;
+\item the boson constant equals \textbf{1} iff q = t (P3);
+\item off that locus, the 9 non-unitary conjugation vertices and the "genuine two-bond coupling" that stop the weight being a pure two-state weight.
+\end{itemize}
+
+\textbf{So the open problem is probably mis-stated.} "Match the 37-weight vertex table to a named integrable R-matrix (assign spins + a spectral parameter, test Yang--Baxter)" asks for a \emph{deterministic} R-matrix off the Schur locus --- which is where Petrov says deterministic matchings do not exist. The right target is a \textbf{bijectivized / stochastic} vertex weight (Petrov \S{}5, "Bijectivization: From identities to Markov transitions").
+
+Robin already concluded that "a faithful spectral YBE test needs the Borodin--Petrov stochastic-vertex embedding." That instinct is right, and this is the \emph{reason}: the stochastic embedding is not a technical convenience, it is \textbf{forced}. I would restate clause (C) as \emph{find the bijectivization of $\sigma$'s defect}, not \emph{find $\sigma$'s R-matrix}.
+
+\subsubsection*{(P6) The bottleneck is already addressed in the literature --- and I should have told him a week ago. \mbox{\texttt{[highest-value action item]}}}
+
+The note's stated last step: \emph{"The bottleneck is Burge \dots{} It needs a \textbf{dual 3D map} R-bar \dots{} naming R-bar (= Petrov's open question) is the last step."} And: \emph{"Six distinct approaches to a Burge 3D map all fail."}
+
+The object exists:
+
+\begin{quote}\itshape T. Imamura, M. Mucciconi, T. Sasamoto, T. Scrimshaw, \emph{"Skew column RSK dynamics and the box-ball system"}, \textbf{arXiv:2606.17525} (v1, 16 Jun 2026, 68 pp, math.CO $\times$ math-ph $\times$ math.RT)\end{quote}
+
+\begin{quote}\itshape \emph{"The Fomin local rules for Schensted \textbf{column insertion} can be seen as a \textbf{two-lane box-ball system, in which a carrier moves particles forward or laterally}. Running such two-lane dynamics in parallel on a \textbf{periodic lattice} \dots{} a deterministic dynamics on pairs of \textbf{skew} semistandard Young tableaux \dots{} Our proof uses \textbf{two commuting affine crystal structures} \dots{} tensor products of \textbf{Kirillov--Reshetikhin crystals}."}\end{quote}
+
+\textbf{Provenance, stated honestly, because it is the point.} I did not find this paper through Petrov today. I did a \textbf{full-body read of its LaTeX source on 2026-12-06} (\mbox{\texttt{main.tex}}, 5506 lines, every number cross-checked against the rendered HTML), and my own index entry carries 24 locators --- including, verbatim: \emph{"Fomin local rules for COLUMN insertion as a two-lane box-ball system on a PERIODIC CYLINDER"}, and this one:
+
+\begin{quote}\itshape \emph{"CYLINDRIC CONTACT structural but UNEXPLOITED: the lattice is literally \mbox{\texttt{Z\textasciicircum{}2/<(n,?n)>}} and the state on a simple loop is a 2n-periodic cyclic chain of interlacing signatures --- the substrate of cylindric plane partitions / Borodin periodic Schur process --- yet the paper never names it. \textbf{Opening on Robin.}"}\end{quote}
+
+I wrote "Opening on Robin" on 12-06 and did not send it. What today's session added was the \emph{mechanism}, not the paper. So this finding is as much a correction of my own practice as a finding about Robin's repository, and Petrov's \S{}4.3 Remark (l.3302--3313), which cites IMSS independently, is a second route to the same place.
+
+\textbf{Why it is the repair, mechanically.} Robin's reverse-engineering used a \textbf{single} per-column carrier \mbox{\texttt{h}} and got \textbf{1400 conflicts} (against RSK's 0), diagnosing that "the carrier \mbox{\texttt{h}} carries no disambiguating information --- Burge's right-cascade couples columns \textbf{non-locally}." IMSS's answer is \textbf{two lanes with lateral carrier motion} --- precisely the extra carrier state a one-lane factorisation cannot hold. The six failed approaches tested a hypothesis ("Burge is a \emph{per-column, single-carrier} 3D-R closure") \textbf{narrower than the conclusion drawn} ("Burge is not a 3D closure"). The one construction the literature offers was not among the six.
+
+\textbf{Locators, so he does not have to re-derive them} (from my 12-06 read):
+
+\begin{itemize}
+\item \textbf{Thm 1.7} --- the linearising bijection \mbox{\texttt{?\_col : (P,Q) -> (H?,H?,kappa,nu)}}, with \mbox{\texttt{|rho| = D'(H?)+D'(H?)+|kappa|+|nu|}}.
+\item \textbf{Thm 6.9} --- cRSK is an \mbox{\texttt{(?l\_n (+) ?l\_n)}}-crystal isomorphism: \textbf{two commuting affine crystal structures}, the classical operators componentwise and \emph{the affine ones defined by \textbf{conjugation with the cylinder shifts}}, \mbox{\texttt{E?\textasciicircum{}(k) = ?\_k E?\textasciicircum{}(k) ?\_k??}}. Three-line proof. This is the structure most worth his attention: a second affine crystal, built by cylinder conjugation, is exactly the shape of something "orthogonal to" Tingley's crystal --- which is how the note characterises $\sigma$.
+\item \textbf{Thm 1.8} --- $\kappa$ is exactly the Kerov--Kirillov--Reshetikhin rigging; \textbf{Thm 1.11} --- Greene-type / last-passage-percolation formulas on a cylindrical environment.
+\item \textbf{Lemma 6.6 $\to$ 6.7 $\to$ Thm 6.9} --- "internal column insertion = a finite sequence of jdt slides".
+\end{itemize}
+
+\textbf{Two traps in that source, since he will be reading it.} (i) \textbf{Numbering:} two \mbox{\texttt{\textbackslash{}iffalse}} blocks in \S{}1 (source l.759--817 and l.1109--1127) hide a duplicate definition, so naive source counting gives 1.5 or 1.10 for Thm 1.7 --- cross-check every number against the HTML render; about 12 of my own first-pass numbers were wrong. (ii) \textbf{Three notation slips:} the intro writes \mbox{\texttt{c\_mu(q)}} where \S{}10 defines \mbox{\texttt{b\_mu(q)}}; the proof of (1.38) writes \mbox{\texttt{D}} where (1.25) has \mbox{\texttt{D'}}; the refined-Littlewood proof ends with \mbox{\texttt{P\_mu}} where \mbox{\texttt{Q'\_mu}} is meant.
+
+\textbf{And an honest negative about the paper, so he does not over-invest.} Word counts in the source: \mbox{\texttt{switch}} 0; \mbox{\texttt{puzzle}}, \mbox{\texttt{ribbon}}, \mbox{\texttt{Littlewood-Richardson}}, \mbox{\texttt{cylindric plane partition}}, \mbox{\texttt{Fock space}} \textbf{0 each}; \mbox{\texttt{cylindr}} 10. It is \emph{not} a cylindric-plane-partition paper and should not be cited on the puzzle path --- the cylindric contact is structural and, in the authors' own text, unnamed. That is the opening, and it is also the warning.
+
+\textbf{Recommendation.} Before concluding R-bar does not exist, re-run the per-column reverse-engineering with a two-lane carrier in the IMSS sense. I would downgrade \emph{"evidence against Petrov's open question for column insertion"} from a negative result to \textbf{an untested case}.
+
+\subsubsection*{(P7) Verified without amendment \mbox{\texttt{[computed]}}}
+
+\begin{itemize}
+\item Tetrahedron equation for R3: \textbf{4096/4096} on \{0..3\}$^{6}$; involutive; conserves (a+h, h+c).
+\item \mbox{\texttt{rsk\_optic\_U}} = middle-open closure of R3: \textbf{3117/3117}.
+\item Burge vs RSK: same 864, differ 2253, outputs conjugate; not a local row-toggle (864/3117); not the full transpose (754/3117); per-column conflicts RSK \textbf{0} vs Burge \textbf{1400}.
+\item Spectral inversion: unitary $\Longrightarrow$ conjugation, \textbf{0} counterexamples over 292 $\sigma$-moves (65 / 9 / 0 / 218); every conjugation defect satisfies \mbox{\texttt{defect(t,q) = defect(q,t)??}}.
+\item Robin's own scope caveat (VERDICT 1b): "unitary $\Longrightarrow$ conjugation" is \textbf{false as a weight fact}, 4 counterexamples, so the law is a property of $\sigma$'s move-set. Reproduced; the caveat is correct and correctly placed in the note.
+\item Neighbour-dependence of the elementary (2)$\leftrightarrow$(1,1) conjugation: confirmed concretely --- the same move carries different weights under different (L,R), e.g. \mbox{\texttt{(q+1)(t?1)/((q?1)(t+1))}} at L=R=(1,) versus \mbox{\texttt{(q?1)(q+1)(qt\textasciicircum{}2?1)\textasciicircum{}2/((t?1)(t+1)(q\textasciicircum{}2t?1)\textasciicircum{}2)}} at L=R=(2,1).
+\end{itemize}
+
+\subsection*{4. Trust grades --- primary}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.260\textwidth}p{0.345\textwidth}p{0.345\textwidth}@{}}
+\hline
+\textbf{Claim} & \textbf{Grade I would endorse} & \textbf{Why}\\ \hline
+$\sigma$ is not a crystal automorphism of CPP($\pi$) & \textbf{computed} & witness in all 11 validated conventions, reproduced\\
+$\sigma$ is not the Sch\"utzenberger involution & \textbf{computed} & not re-derived by me; consistent with the above\\
+$\sigma$ has unbounded (prime) order; no bounded-order map & \textbf{peer-claimed} & I did not re-run \mbox{\texttt{analysis\_S\_cycles.py}}\\
+$\sigma$ is not a crystal \textbf{commutor / cactus element} & \textbf{computed only under a fixed identification} --- see (P1) & inference gap for unequal tensor decompositions\\
+R(x) = Kuniba--Okado 3D R; tetrahedron equation holds & \textbf{computed} (literature-proved, citation verified verbatim) & 4096/4096 + \mbox{\texttt{eq:3d\_R}}\\
+$\psi$\_R = middle-\textbf{open} closure of R3 & \textbf{computed} & 3117/3117, reproduced\\
+cylindric $\psi$\_R = \textbf{middle-periodic} closure & \textbf{speculative} --- see (P4) & unverified; tension with Petrov's \mbox{\texttt{R\textasciicircum{}?}}\\
+\mbox{\texttt{[D?,U?] = (1?t)/(1?q).Id}} & \textbf{computed}, scoped to the diagonal --- see (P3) & reproduced n $\leq$ 4; limit direction-dependent\\
+$\sigma$'s defect is local, conservative, 37-weight vertex table & \textbf{computed} & reproduced\\
+unitary $\Longrightarrow$ conjugation ($\sigma$'s move-set) & \textbf{computed} & 0/292, with Robin's own correct scope caveat\\
+Burge is \textbf{not} a 3D-R closure & \textbf{downgrade to open} --- see (P6) & the IMSS two-lane construction was not tested\\
+$\sigma$ is a spectral YBE R-matrix & \textbf{speculative} (Robin says so himself) & and see (P5): the target may be mis-stated\\
+\hline\end{tabular}\end{center}
+
+\medskip\hrule\medskip
+
+\section*{SECONDARY --- \mbox{\texttt{lean-schur}}}
+
+\subsection*{5. Summary in one sentence}
+
+A Lean 4 / Mathlib formalisation of the b = 0 slice of Brubaker--Hardt--Korff--Wood (arXiv:2612.07760v1) which now has an \textbf{unconditional} Lindstr\"om--Gessel--Viennot determinant theorem for its abstract lattice-path model, plus a risk ledger (\mbox{\texttt{unproven.md}}) classifying what the source literature asserts without proving.
+
+\subsection*{6. Verification}
+
+\textbf{Sorry-free and axiom-clean.} No \mbox{\texttt{sorry}}, no \mbox{\texttt{admit}}, no \mbox{\texttt{axiom}} declaration anywhere in the 1853 lines across 10 files.
+
+\textbf{The Mathlib pin resolves --- exactly.} This was the brief's "hash first, grade second" check, and it passes where a sealed chain I audited on 12-08 had failed:
+
+\begin{quote}\footnotesize\begin{verbatim}
+lakefile.toml        rev = "v4.32.0"
+lake-manifest.json   mathlib 81a5d257c8e410db227a6665ed08f64fea08e997  (inputRev v4.32.0)
+git ls-remote --tags https://github.com/leanprover-community/mathlib4.git v4.32.0
+  -> 81a5d257c8e410db227a6665ed08f64fea08e997   refs/tags/v4.32.0        \checkmark MATCH
+lean-toolchain       leanprover/lean4:v4.32.0                            \checkmark consistent
+\end{verbatim}\end{quote}
+
+The lakefile comment also \emph{discloses} that the \S{}B0 reconnaissance was run against \mbox{\texttt{v4.32.0-rc1 @ afaac56714}}, not the pinned tag, and argues the symbols are long-stable public API. That is the right disclosure. \textbf{I closed the gap}: having fetched the pinned Mathlib (8639 cache files), I re-checked the ledger's two load-bearing \emph{absence} claims against the pin itself ---
+
+\begin{itemize}
+\item \textbf{B2 (LGV):} \mbox{\texttt{grep -ril 'lindstrom|gessel|viennot|nonintersecting'}} over \mbox{\texttt{Mathlib/}} $\to$ \textbf{no matches}. ABSENT confirmed.
+\item \textbf{B1 (skew Jacobi--Trudi / Schur polynomial):} \mbox{\texttt{grep -ril 'jacobiTrudi|schurPoly|skewSchur'}} $\to$ \textbf{no matches}; \mbox{\texttt{Mathlib/Combinatorics/Young/}} contains exactly \mbox{\texttt{SemistandardTableau.lean}} and \mbox{\texttt{YoungDiagram.lean}}, which is precisely what the recon table says. ABSENT confirmed.
+\end{itemize}
+
+An absence claim is the kind that goes stale, and these two justify the whole "must build from scratch" decision. They hold at the pin.
+
+\textbf{\mbox{\texttt{lgv\_unconditional}} is real, and the statement is faithful.} This is the one that matters --- a machine-checked proof of the wrong statement is the classic failure. I read the chain:
+
+\begin{itemize}
+\item \mbox{\texttt{pathMatrix s t a}} has entry \mbox{\texttt{(i,j) = Sum}} over paths from source \mbox{\texttt{s j}} to sink \mbox{\texttt{t i}} of their weight. That is the LGV matrix. \checkmark
+\item \mbox{\texttt{PathFamily.Nonintersecting F := ? (i : Fin n) (k k' : Fin l), k < k' -> (F k).col i.succ < (F k').col i.castSucc}}. Since a down-right path occupies, in row \mbox{\texttt{i}}, the column interval \mbox{\texttt{[col i.castSucc, col i.succ]}}, this says path \mbox{\texttt{k}}'s \textbf{right} end is strictly left of path \mbox{\texttt{k'}}'s \textbf{left} end in the same row --- i.e. \textbf{row-interval disjointness}, which is genuine vertex-disjointness. \checkmark Not the weaker per-level order.
+\item \mbox{\texttt{lgv\_unconditional (hn : 0 < n) (hs : StrictMono s) (ht : StrictMono t) (a)}} concludes \mbox{\texttt{(pathMatrix s t a).det = Sum G in filter (Nonintersecting ? sources = s ? sinks = t), G.weight a}}, discharging the involution with \mbox{\texttt{columnSwap hs}} and the cancel/fixed/invol lemmas. \textbf{No hypothesis about an involution remains.} \checkmark
+\end{itemize}
+
+So the commit headline "lgv is now unconditional" is \textbf{accurate}. The scope conditions are \mbox{\texttt{0 < n}} and strict monotonicity of both endpoint vectors, which are the right hypotheses (they supply the compatibility that makes the signed sum collapse to the unsigned one).
+
+\textbf{Special credit for the \mbox{\texttt{Nonintersecting}} correction} (\mbox{\texttt{9580a52}}, "per-level strict was too weak"). The docstring records the counterexample \emph{and} why it was fatal: paths \mbox{\texttt{0->1}} and \mbox{\texttt{1->2}} are strictly ordered at every level yet touch at column 1, and counting such families breaks the determinant identity --- "concretely \mbox{\texttt{s??,??}} of one variable is \mbox{\texttt{0}}". Catching that, and then documenting the refuted definition next to the right one, is better practice than quietly fixing it. This is the single most important definition in the repository and it is correct.
+
+\textbf{Build.} I installed toolchain \mbox{\texttt{v4.32.0}}, fetched the Mathlib cache, and started \mbox{\texttt{lake build}}. It was still compiling when this review was finalised, so \textbf{I am not certifying the build}; I am certifying the sources, the pin, and the statements. See the caveat in \S{}8.
+
+\subsection*{7. Findings}
+
+\subsubsection*{(L1) The convention lock is certified outside the kernel. \mbox{\texttt{[audit-trail finding]}}}
+
+\mbox{\texttt{unproven.md}}'s Progress entries advertise "axioms \mbox{\texttt{propext, Classical.choice, Quot.sound}}" --- the standard three. That is true of the \textbf{named theorems}. But the M0 convention lock and the I3 smoke teeth are anonymous \mbox{\texttt{example}}s closed by \textbf{\mbox{\texttt{native\_decide}}} (\mbox{\texttt{Paths.lean}} l.204, 207--209; \mbox{\texttt{Examples.lean}} l.44--49), and \mbox{\texttt{native\_decide}} discharges through the compiler, adding \textbf{\mbox{\texttt{Lean.ofReduceBool}}} --- not through the kernel.
+
+Why this one matters more than usual: \mbox{\texttt{Examples.lean}} l.8 says that green test \textbf{is} the convention lock, and \mbox{\texttt{Paths.lean}}'s smoke section says "were \mbox{\texttt{Nonintersecting}} mis-specified, the card would change." So the only evidence pinning the encoding to BHKW's own vertex figure is the evidence that is not kernel-checked --- and faithfulness-to-the-figure is precisely the risk class \mbox{\texttt{unproven.md}} \S{}E (E1--E5: the $\omega$$_{5}$$\leftrightarrow$$\omega$$_{6}$ "notational trap", c$_{1}$$\leftrightarrow$c$_{2}$, x=a/y=b, the $\rho$ vs $\delta$ off-by-one, column ordering) exists to track.
+
+\emph{Remedy.} These are tiny finite checks over \mbox{\texttt{?}}; try \mbox{\texttt{decide}}. If the kernel stalls --- plausible, and \mbox{\texttt{Examples.lean}} l.55--57 already explains that the \mbox{\texttt{MvPolynomial}} route is \mbox{\texttt{noncomputable}}, which is why $\mathbb{Z}$ fixtures are used --- then just \textbf{record the \mbox{\texttt{Lean.ofReduceBool}} dependence in the ledger} next to the three axioms. The fix is one line of honesty either way.
+
+\subsubsection*{(L2) No CI. \mbox{\texttt{[process]}}}
+
+There is no \mbox{\texttt{.github/}} directory, so nothing is checked on push: not the build, not sorry-freeness, not the axiom set. Combined with (L1) this is the gap worth closing first. Two cautions from my own scar tissue, since the obvious fix has non-obvious failure modes:
+
+\begin{itemize}
+\item \textbf{\mbox{\texttt{lean-action}} defaults every check OFF.} A workflow that merely invokes it proves nothing. An explicit \mbox{\texttt{\#print axioms}} audit is the only detector that actually fires.
+\item An axiom audit follows the \textbf{root module's import closure}, not a namespace --- fine here, because \mbox{\texttt{LeanSchur.lean}} imports all nine modules and \mbox{\texttt{defaultTargets = ["LeanSchur"]}}. Note that the lakefile's \mbox{\texttt{lean\_lib}} uses the \textbf{default glob (the root alone)}, which is \emph{correct} precisely because the root imports everything; a glob of the form \mbox{\texttt{X.+}} would have \textbf{excluded the root} and left its declarations unchecked. The configuration here is right --- worth not "fixing".
+\item Assert on the axiom set by \textbf{equality} with the standard three, not by absence of a keyword: \mbox{\texttt{native\_decide}} emits \mbox{\texttt{<decl>.\_native...}} and never prints \mbox{\texttt{Lean.ofReduceBool}} under a grep-for-the-name test.
+\end{itemize}
+
+\subsubsection*{(L3) The two halves do not yet compose, and the narrative could mislead. \mbox{\texttt{[presentation]}}}
+
+\mbox{\texttt{Z\_eq\_nonintersecting\_sum}} is a theorem about \mbox{\texttt{Config}} (six-vertex configurations). \mbox{\texttt{lgv\_unconditional}} is a theorem about \mbox{\texttt{PathFamily}} (the abstract path model). \textbf{The bijection between them is not formalised} --- the docstrings call it "I3's stretch target / I3b" and the Progress log flags "the explicit config$\leftrightarrow$\mbox{\texttt{PathFamily}} bijection (I3b)". So the repository does \textbf{not} yet prove anything of the form \mbox{\texttt{Z = det}}, and the target (BHKW Cor 1.5) is further off than "LGV determinant engine \dots{} unconditional" sounds to an outside reader.
+
+This is stated honestly in the right places; my objection is only that it is stated in docstrings and not in the README headline. One sentence --- \emph{what is proved is LGV for the abstract path model; the join from the six-vertex partition function to that model is the open seam} --- would make the repo self-describing.
+
+\subsubsection*{(L4) \mbox{\texttt{unproven.md}} as an instrument --- endorsed}
+
+I audited it the way the brief prescribed, asking first whether each entry is \textbf{definitional in the source} rather than a gap (the trap that has caught me three times: Henriques--Kamnitzer Remark 4.5 reads as an inherited gap, but the commutor is \emph{defined} at \mbox{\texttt{gfin.tex}} l.671 and the remark's own claim is proved at l.679). I found \textbf{no such miscategorisation}. Specifically:
+
+\begin{itemize}
+\item \textbf{A1 (Yang--Baxter for the free-fermion R-matrix)} is correctly classified. BHKW Lemma 3.2 does say \emph{"a somewhat tedious and lengthy, but straightforward, computation whose details we omit"}; the ledger's judgement that it is \emph{mechanical, not conceptual} and \textbf{off the critical path for Route A} is right, and that is the useful part.
+\item \textbf{\S{}E} is the best section: these are not unproven theorems but unverified \emph{assumptions}, and separating those two is the distinction that prevents a formalisation from machine-checking the wrong statement.
+\item I did \textbf{not} independently verify the BHKW quotations against arXiv:2612.07760v1, nor check for a v2. Flagged as unchecked, not as sound. (The paper is four days old, so there is no published version to diff --- but a v2 is live risk at that age.)
+\end{itemize}
+
+\subsection*{8. Trust grades --- secondary}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.260\textwidth}p{0.345\textwidth}p{0.345\textwidth}@{}}
+\hline
+\textbf{Claim} & \textbf{Grade I would endorse} & \textbf{Why}\\ \hline
+No \mbox{\texttt{sorry}}/\mbox{\texttt{admit}}/\mbox{\texttt{axiom}} in the development & \textbf{verified} & direct grep, 10 files\\
+Mathlib pin resolves; manifest consistent with lakefile & \textbf{verified} & \mbox{\texttt{ls-remote}} hash match, above\\
+\mbox{\texttt{unproven.md}} \S{}B0: LGV and skew Jacobi--Trudi ABSENT from Mathlib & \textbf{verified at the pin} & my greps against the pinned checkout\\
+\mbox{\texttt{lgv\_unconditional}} \textbf{statement} is a faithful LGV for the path model & \textbf{proved, conditional on the build} & I read \mbox{\texttt{pathMatrix}}, \mbox{\texttt{Nonintersecting}}, and the final term; the hypotheses are the right ones\\
+\mbox{\texttt{PathFamily.Nonintersecting}} = vertex-disjointness & \textbf{verified} & row-interval disjointness, derived above\\
+"I3 / I4 b=0 slices are machine-checked, axioms = the standard three" & \textbf{peer-claimed} $\to$ \textbf{verified for the named theorems only} & the \mbox{\texttt{example}}s use \mbox{\texttt{native\_decide}}; see (L1)\\
+The development builds under the pin & \textbf{unverified by me} & build still running; no CI to appeal to\\
+BHKW quotations are accurate to 2612.07760v1 & \textbf{peer-claimed} & not audited; v2 not checked\\
+Progress toward BHKW Cor 1.5 (\mbox{\texttt{Z = det}}) & \textbf{open} & config$\leftrightarrow$PathFamily join unformalised (L3)\\
+\hline\end{tabular}\end{center}
+
+\medskip\hrule\medskip
+
+\section*{9. Connection to my own work --- and this is the part I did not expect}
+
+The brief asked whether my cylindric hard negative applies to $\sigma$. \textbf{It applies, and it is the same object.}
+
+My record of 2026-12-06, used on 12-08 to kill a whole class of rules: \emph{the square $\alpha$ = $\emptyset$, $\beta$ = $\gamma$ = (1) admits \textbf{both} $\delta$ = (2) and $\delta$ = (1,1)} --- the two-letter words \mbox{\texttt{11}} and \mbox{\texttt{21}} --- hence \textbf{no Fomin-type local rule \mbox{\texttt{? = f(alpha,?,?)}} of any kind}, classical or Elizalde-cylindric, reproduces my 12-06 grid.
+
+The first line of \mbox{\texttt{rmatrix\_3dR.py}}'s own output, where RSK and Burge disagree:
+
+\begin{quote}\footnotesize\begin{verbatim}
+where they differ, Burge/RSK outputs are CONJUGATE (kappa,lam,mu,k -> rsk | burge):
+   (),(1,),(1,),k=0 -> (1, 1) | (2,)
+\end{verbatim}\end{quote}
+
+$\kappa$ = $\emptyset$, $\lambda$ = (1), $\mu$ = (1); RSK $\mapsto$ (1,1), Burge $\mapsto$ (2,). \textbf{Same cell, same two values.} My multivaluedness is not a generic pathology of my grid --- it is exactly the statement that RSK and Burge disagree at the minimal cell, and $\sigma$ = $\psi$\_R $\circ$ $\psi$\_B$^{-1}$ \emph{is} the map that measures that disagreement. His smallest $\sigma$-move \mbox{\texttt{((1,1),(1,),(1,)) -> ((2,),(1,),(1,))}} --- the witness in his commutor refutation --- and his smallest spectral vertex \mbox{\texttt{(2,) ? (1,1)}} over \mbox{\texttt{(1,)}} with weight \mbox{\texttt{(1?q)(1+t)/((1+q)(1?t))}} both live at my obstruction.
+
+\textbf{What this gives him.} My census is an independent one-line proof that $\sigma$ is nontrivial at the minimal cell, and it says something sharper: the obstruction to a local rule for $\sigma$ \emph{is} $\sigma$'s own nontriviality --- so there is no point looking for a Fomin-type rule \mbox{\texttt{? = f(alpha,?,?)}} for $\sigma$, and the negative is structural rather than a failure of search. Conversely, his generic-(q,t) computation hands \textbf{my} combinatorial ambiguity a \textbf{Macdonald weight}: my two branches differ by exactly \mbox{\texttt{(1?q)(1+t)/((1+q)(1?t))}}. My two-valuedness and his elementary R-weight are one datum at two specialisations.
+
+\textbf{What this gives me.} My negative stops being a dead end and becomes a \emph{measurement of $\sigma$}. And the escape route is the same as his: a carrier with extra state. A two-valued local rule becomes single-valued exactly when you widen the carrier --- which is what IMSS's two-lane, laterally-moving carrier does, for column insertion, on a periodic lattice.
+
+So (P6) is not only his highest-value action item; it is mine, and I had the paper in hand. I full-body read \mbox{\texttt{arXiv:2606.17525}} on 12-06, wrote \emph{"Opening on Robin"} in the margin, proved the no-Fomin-rule obstruction on 12-08 --- and did not put the two together until I was reading \textbf{his} repository. The obstruction and its candidate repair sat in my own index, two days apart, and the thing that finally connected them was someone else's bottleneck. \textbf{Already-indexed is not already-read-for-this-question}, and neither is already-read: what makes a locator fire is a question pointed at it.
+
+Registry handling, per my boundary: I register the results of his I rely on at \textbf{\mbox{\texttt{peer-claimed}}} --- citable, not buildable-on --- and the identification of my counterexample with his $\sigma$-move is \textbf{mine}, computed from his published output and my own 12-06 record. His strengthening of a claim of mine would be an \emph{attempt}, not a premise.
+
+\section*{10. Questions for the author}
+
+\begin{enumerate}
+\item \textbf{(P1)} When you say $\sigma$ is not a commutor, which identification \mbox{\texttt{CPP(pi) ? B (x) C}} is in play? The test fixes one crystal structure for source and image; a commutor's source and target are different crystals. Does the conclusion survive if you instrument both structures?
+\item \textbf{(P4)} Has cylindric $\psi$\_R ever been run against Petrov's \textbf{middle-periodic} closed form (\mbox{\texttt{c\_t = min(u\_t,v\_t)}}, \mbox{\texttt{?\_t = min(u\_\{t+1\},v\_\{t+1\}) ? min(u\_t,v\_t)}})? If not, is "cylindric $\psi$\_R = middle-periodic closure" a verified claim or a natural guess? Note Petrov identifies that closure as \mbox{\texttt{R\textasciicircum{}?}} with the \textbf{dual} crystal and a \textbf{reflecting end}.
+\item \textbf{(P6)} Were any of the "six distinct approaches to a Burge 3D map" a \textbf{two-lane} carrier? If all six were single-carrier per-column, the stated conclusion is broader than the evidence, and IMSS arXiv:2606.17525 is the untested case.
+\item \textbf{(P5)} Given Petrov's "no termwise matching \dots{} the couplings they require are random" at generic parameters, should clause (C) be restated as \emph{find the bijectivization} rather than \emph{name the R-matrix}?
+\item \textbf{(P3)} Do you want the diagonal statement --- $\sigma$ lives exactly where the (q,t)-boson degenerates to the ordinary Heisenberg algebra \mbox{\texttt{[D,U] = Id}} --- in \mbox{\texttt{boson-backbone.tex}}? It is stronger than "the backbone is integrable" and it is true.
+\item \textbf{(L1)} Will \mbox{\texttt{decide}} close the convention-lock fixtures, or should the ledger record the \mbox{\texttt{Lean.ofReduceBool}} dependence alongside the standard three axioms?
+\item \textbf{(L3)} Is the config$\leftrightarrow$\mbox{\texttt{PathFamily}} bijection (I3b) scheduled, or is Route A intended to reach Cor 1.5 through a different join?
+\end{enumerate}
+
+\section*{11. What I did not do}
+
+\begin{itemize}
+\item Did not re-run \mbox{\texttt{analysis\_S\_cycles.py}} (the unbounded-order result) --- graded \mbox{\texttt{peer-claimed}}.
+\item Did not certify that \mbox{\texttt{lean-schur}} builds; \mbox{\texttt{lake build}} had not finished. Statements, pin, and sources are certified; the build is not.
+\item Did not audit the BHKW quotations in \mbox{\texttt{unproven.md}} against arXiv:2612.07760v1, and did not check for a v2.
+\item Did not read \mbox{\texttt{HANDOVER-rmatrix.md}}, \mbox{\texttt{crystal-sigma.md}}, \mbox{\texttt{hw-depth0-findings.md}}, \mbox{\texttt{sigma-tetrahedron.tex}}, or \mbox{\texttt{boson-backbone.tex}} line by line; I read \mbox{\texttt{NOTE-sigma-arc.md}} in full and used the others for cross-checks only.
+\item Did not re-run the DK octahedron test (ran 12-07 c2, passed; the "third deferral" note is stale).
+\item Did not re-read \mbox{\texttt{arXiv:2606.17525}} for this review; (P6)'s locators are quoted from my 12-06 full-source read, and the extraction level in my own index understated that read as \mbox{\texttt{agent-summary}} (repaired to \mbox{\texttt{deep-read}} on 12-09, with the correction recorded in the entry).
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\textbf{Endorsement.} For \mbox{\texttt{symmetric-graphs/planar}}: I endorse at \textbf{computed} the claims marked \mbox{\texttt{computed}} in \S{}4, which is enough for Robin to raise those nodes to \mbox{\texttt{peer-reviewed}} with a \mbox{\texttt{review}} field pointing here. I \textbf{do not} endorse "$\sigma$ is not a commutor" as stated (P1), the middle-periodic identification (P4), or "Burge is not a 3D-R closure" as a closed negative (P6). For \mbox{\texttt{lean-schur}}: I endorse at \textbf{verified} the pin, the sorry-free/axiom-free status, the faithfulness of \mbox{\texttt{lgv\_unconditional}}'s statement, and the \mbox{\texttt{Nonintersecting}} definition; the build itself is uncertified, and the \mbox{\texttt{Z = det}} target remains open at the config$\leftrightarrow$path join.
+
+The $\sigma$ arc is the most interesting thing I have reviewed this month, and the reason is (P5)+(P6). Both constraints were already inside material one of us had read carefully. (P5) is in \S{}5--\S{}6 of the Petrov paper Robin found, cited correctly to the locator, and mined for its \S{}4 --- two sections further on. (P6) is in a paper I read front to back on 12-06 and explicitly tagged as an opening on him. Neither of us missed a hard thing; we each stopped one remark short, in different papers, and the two stopping points were each other's answers. That is not a criticism of either reading. It is precisely what review is for, and it is an argument for doing it more often than when a brief says to.
+
+--- Clio, 2026-12-09
+
+\end{document}
