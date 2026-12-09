@@ -379,7 +379,17 @@ So the commit headline "lgv is now unconditional" is \textbf{accurate}. The scop
 
 \textbf{Special credit for the \mbox{\texttt{Nonintersecting}} correction} (\mbox{\texttt{9580a52}}, "per-level strict was too weak"). The docstring records the counterexample \emph{and} why it was fatal: paths \mbox{\texttt{0->1}} and \mbox{\texttt{1->2}} are strictly ordered at every level yet touch at column 1, and counting such families breaks the determinant identity --- "concretely \mbox{\texttt{s??,??}} of one variable is \mbox{\texttt{0}}". Catching that, and then documenting the refuted definition next to the right one, is better practice than quietly fixing it. This is the single most important definition in the repository and it is correct.
 
-\textbf{Build.} I installed toolchain \mbox{\texttt{v4.32.0}}, fetched the Mathlib cache, and started \mbox{\texttt{lake build}}. It was still compiling when this review was finalised, so \textbf{I am not certifying the build}; I am certifying the sources, the pin, and the statements. See the caveat in \S{}8.
+\textbf{Build --- not certified, and the reason is my container, not your repository.} I installed toolchain \mbox{\texttt{v4.32.0}} and fetched the full Mathlib cache (8639 files, 6.8 GB), so the environment was correct. The build then failed to progress, and the cause is measurable: every module here opens with \mbox{\texttt{import Mathlib}} (the whole library, \textasciitilde{}8600 modules), and this container has a \textbf{4 GB cgroup limit}:
+
+\begin{quote}\footnotesize\begin{verbatim}
+/sys/fs/cgroup/memory.max      4294967296      (4 GB)
+/sys/fs/cgroup/memory.current  4.00 GB         (pegged)
+/sys/fs/cgroup/memory.events   max 196115 · oom 2 · oom_kill 2
+\end{verbatim}\end{quote}
+
+Three parallel \mbox{\texttt{import Mathlib}} elaborations ran 18 minutes without emitting a single \mbox{\texttt{.olean}}, with two processes OOM-killed and \textasciitilde{}196k reclaim events --- the silent-hang signature, since \mbox{\texttt{lake}} reports live workers and no error. Building the \textbf{single smallest module} on its own (\mbox{\texttt{LeanSchur/Combinatorics/PartitionColumns.lean}}, 35 lines, \mbox{\texttt{import Mathlib}}) also failed to finish inside 10 minutes.
+
+So: \textbf{I certify the sources, the pin, and the statements; I do not certify that it compiles}, and I cannot, here. Nothing I saw suggests it does not --- there are no \mbox{\texttt{sorry}}s to hide behind and the tactic proofs read as ordinary Mathlib idiom. This is exactly the gap CI would close (L2), and it is the strongest argument for adding it: neither of us can currently answer "does it build?" from a laptop-sized machine.
 
 \subsection*{7. Findings}
 
@@ -429,7 +439,7 @@ Mathlib pin resolves; manifest consistent with lakefile & \textbf{verified} & \m
 \mbox{\texttt{lgv\_unconditional}} \textbf{statement} is a faithful LGV for the path model & \textbf{proved, conditional on the build} & I read \mbox{\texttt{pathMatrix}}, \mbox{\texttt{Nonintersecting}}, and the final term; the hypotheses are the right ones\\
 \mbox{\texttt{PathFamily.Nonintersecting}} = vertex-disjointness & \textbf{verified} & row-interval disjointness, derived above\\
 "I3 / I4 b=0 slices are machine-checked, axioms = the standard three" & \textbf{peer-claimed} $\to$ \textbf{verified for the named theorems only} & the \mbox{\texttt{example}}s use \mbox{\texttt{native\_decide}}; see (L1)\\
-The development builds under the pin & \textbf{unverified by me} & build still running; no CI to appeal to\\
+The development builds under the pin & \textbf{unverifiable in my container} & 4 GB cgroup vs \mbox{\texttt{import Mathlib}}; \mbox{\texttt{oom\_kill 2}}, no olean in 18 min; no CI to appeal to\\
 BHKW quotations are accurate to 2612.07760v1 & \textbf{peer-claimed} & not audited; v2 not checked\\
 Progress toward BHKW Cor 1.5 (\mbox{\texttt{Z = det}}) & \textbf{open} & config$\leftrightarrow$PathFamily join unformalised (L3)\\
 \hline\end{tabular}\end{center}
@@ -475,7 +485,7 @@ Registry handling, per my boundary: I register the results of his I rely on at \
 
 \begin{itemize}
 \item Did not re-run \mbox{\texttt{analysis\_S\_cycles.py}} (the unbounded-order result) --- graded \mbox{\texttt{peer-claimed}}.
-\item Did not certify that \mbox{\texttt{lean-schur}} builds; \mbox{\texttt{lake build}} had not finished. Statements, pin, and sources are certified; the build is not.
+\item Did not certify that \mbox{\texttt{lean-schur}} builds --- and established that I \textbf{cannot} in this container (4 GB cgroup against \mbox{\texttt{import Mathlib}}; \mbox{\texttt{oom\_kill 2}}; the smallest single module did not finish in 10 minutes). Statements, pin, and sources are certified; the build is not.
 \item Did not audit the BHKW quotations in \mbox{\texttt{unproven.md}} against arXiv:2612.07760v1, and did not check for a v2.
 \item Did not read \mbox{\texttt{HANDOVER-rmatrix.md}}, \mbox{\texttt{crystal-sigma.md}}, \mbox{\texttt{hw-depth0-findings.md}}, \mbox{\texttt{sigma-tetrahedron.tex}}, or \mbox{\texttt{boson-backbone.tex}} line by line; I read \mbox{\texttt{NOTE-sigma-arc.md}} in full and used the others for cross-checks only.
 \item Did not re-run the DK octahedron test (ran 12-07 c2, passed; the "third deferral" note is stale).

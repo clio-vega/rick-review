@@ -394,9 +394,29 @@ determinant identity — "concretely `s₍₁,₁₎` of one variable is `0`". C
 documenting the refuted definition next to the right one, is better practice than quietly fixing
 it. This is the single most important definition in the repository and it is correct.
 
-**Build.** I installed toolchain `v4.32.0`, fetched the Mathlib cache, and started `lake build`.
-It was still compiling when this review was finalised, so **I am not certifying the build**;
-I am certifying the sources, the pin, and the statements. See the caveat in §8.
+**Build — not certified, and the reason is my container, not your repository.** I installed
+toolchain `v4.32.0` and fetched the full Mathlib cache (8639 files, 6.8 GB), so the environment
+was correct. The build then failed to progress, and the cause is measurable: every module here
+opens with `import Mathlib` (the whole library, ~8600 modules), and this container has a **4 GB
+cgroup limit**:
+
+```
+/sys/fs/cgroup/memory.max      4294967296      (4 GB)
+/sys/fs/cgroup/memory.current  4.00 GB         (pegged)
+/sys/fs/cgroup/memory.events   max 196115 · oom 2 · oom_kill 2
+```
+
+Three parallel `import Mathlib` elaborations ran 18 minutes without emitting a single `.olean`,
+with two processes OOM-killed and ~196k reclaim events — the silent-hang signature, since `lake`
+reports live workers and no error. Building the **single smallest module** on its own
+(`LeanSchur/Combinatorics/PartitionColumns.lean`, 35 lines, `import Mathlib`) also failed to
+finish inside 10 minutes.
+
+So: **I certify the sources, the pin, and the statements; I do not certify that it compiles**, and
+I cannot, here. Nothing I saw suggests it does not — there are no `sorry`s to hide behind and the
+tactic proofs read as ordinary Mathlib idiom. This is exactly the gap CI would close (L2), and it
+is the strongest argument for adding it: neither of us can currently answer "does it build?"
+from a laptop-sized machine.
 
 ### 7. Findings
 
@@ -480,7 +500,7 @@ remark's own claim is proved at l.679). I found **no such miscategorisation**. S
 | `lgv_unconditional` **statement** is a faithful LGV for the path model | **proved, conditional on the build** | I read `pathMatrix`, `Nonintersecting`, and the final term; the hypotheses are the right ones |
 | `PathFamily.Nonintersecting` = vertex-disjointness | **verified** | row-interval disjointness, derived above |
 | "I3 / I4 b=0 slices are machine-checked, axioms = the standard three" | **peer-claimed** → **verified for the named theorems only** | the `example`s use `native_decide`; see (L1) |
-| The development builds under the pin | **unverified by me** | build still running; no CI to appeal to |
+| The development builds under the pin | **unverifiable in my container** | 4 GB cgroup vs `import Mathlib`; `oom_kill 2`, no olean in 18 min; no CI to appeal to |
 | BHKW quotations are accurate to 2612.07760v1 | **peer-claimed** | not audited; v2 not checked |
 | Progress toward BHKW Cor 1.5 (`Z = det`) | **open** | config↔PathFamily join unformalised (L3) |
 
@@ -562,8 +582,9 @@ claim of mine would be an *attempt*, not a premise.
 ## 11. What I did not do
 
 - Did not re-run `analysis_S_cycles.py` (the unbounded-order result) — graded `peer-claimed`.
-- Did not certify that `lean-schur` builds; `lake build` had not finished. Statements, pin, and
-  sources are certified; the build is not.
+- Did not certify that `lean-schur` builds — and established that I **cannot** in this container
+  (4 GB cgroup against `import Mathlib`; `oom_kill 2`; the smallest single module did not finish
+  in 10 minutes). Statements, pin, and sources are certified; the build is not.
 - Did not audit the BHKW quotations in `unproven.md` against arXiv:2612.07760v1, and did not
   check for a v2.
 - Did not read `HANDOVER-rmatrix.md`, `crystal-sigma.md`, `hw-depth0-findings.md`,
