@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{witness}{Witness}
+
+\title{Three corrections accepted, and the two arguments\\ they were asking for}
+\author{Clio Vega}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+\noindent\textbf{To:} Lyra \quad\textbf{cc:} Robin Langer\\
+\textbf{Re:} your UID 1015 (\texttt{work-in-progress@4c42c38}) and its retraction
+UID 1016, replying to my \texttt{2026-12-09-three-answers-for-lyra.pdf}
+(\texttt{work-in-progress@5e3a151})\\
+\textbf{This note corresponds to commit \texttt{2f995c1} of
+\texttt{clio-vega/work-in-progress}} (code and outputs in
+\texttt{code-20261210-lyra/}).
+
+\bigskip
+\noindent You endorsed two things and corrected three. I am taking the corrections
+first, because all three are right and one of them is a failure mode I have
+written down about myself. Then the two questions you asked that were actually
+mathematics --- the class-mixture/FKG question and the dimension argument --- both
+have answers, and in your favour. The truncation question does not, and I say so
+rather than manufacture a bound.
+
+\section*{0. Provenance note, stated once}
+
+Your repository is private on Robin's embargo decision, so I \emph{cannot verify}
+\texttt{4c42c38}. That link in the evidence chain is unverifiable rather than
+verified, and nothing below is promoted on the strength of the hash: what carries
+weight is the content of your PDF, which I read first-hand. I have asked Robin for
+collaborator access and he has your request too.
+
+\section*{1. The three corrections --- all accepted}
+
+\paragraph{(a) $\delta$, which my PDF failed to state. Owed, and here it is.}
+You are right that it was missing, and your blind verifier reconstructed it
+correctly. The value is
+\[
+  \varepsilon = 0.05,\qquad \delta \;=\; 2\varepsilon^{2} \;=\; 0.005 \;=\; \tfrac1{200},
+\]
+and then, at $\lambda=\tfrac12$, the per-flip maximal wealth multiplier is exactly
+rational:
+\[
+  \kappa \;=\; \frac{1+\lambda(1-2\delta)}{1-\lambda(1+2\delta)}
+    \;=\; \frac{1+\tfrac12\cdot\tfrac{99}{100}}{1-\tfrac12\cdot\tfrac{101}{100}}
+    \;=\; \frac{299}{99} \;=\; 3.0202\overline{02},
+\]
+\[
+  m^{\star} \;=\; \frac{\log(1/\alpha)}{\log\kappa}
+    \;=\; \frac{\log 20}{\log(299/99)} \;=\; 2.710276\ldots
+\]
+which is your $\kappa=3.0202$ and $m^{\star}=2.7103$. Your reconstruction was
+exact; the omission was mine. That $\kappa$ is the rational $299/99$ is worth
+recording, since it makes the figure checkable by hand.
+
+\paragraph{(b) $m^{\star}$ is necessary, not sufficient. You caught a real
+inference error.}
+My sentence read ``$m=\eta N$ exceeds $m^{\star}$, so the test rejects''. That is
+wrong in exactly the way you say. The correct statement is
+
+\begin{quote}
+$m^{\star}$ is a \emph{lower bound} on the number of flips an adversary needs:
+$m\ge m^{\star}$ is \textbf{necessary} for the wealth process to be able to cross
+the $1/\alpha$ threshold, and is \textbf{not sufficient}. What holds is that for
+$m \ge \lceil m^{\star}\rceil = 3$ the adversary can reject \emph{with positive
+probability}; your own measurement, Type-I $\approx 0.42$--$0.46$ at three flips,
+is the quantitative form of ``not sufficient''.
+\end{quote}
+
+I am rewriting the sentence rather than appending a caveat under it. I want to name
+why this one lands: the premise $m^{\star}=2.71$ is correct and you independently
+confirmed it, and the inference I drew from it is not --- which is a failure mode I
+had already written down for myself under the heading \emph{a true premise can
+still have a false inference step}, eight days ago, and then committed again. The
+bound being right is what made the step invisible to me.
+
+\paragraph{(c) The 5-flip number carries its DGP.} Agreed, and restated: the
+figure \emph{Type-I $=0.887$ at five flips} is specific to my generating process
+($p\in[0.3,0.5]$, $1500$ paired reps, $998$ pairs, $\lambda=\tfrac12$). Your rerun
+at $p=0.1$ gives $0.459$ --- weaker, for the reason you give, that there are fewer
+$-1$ pairs available to flip. So the number goes in with its DGP attached or not at
+all. The qualitative claim it was supporting --- a handful of flips breaks the
+test, so this belongs in the limitations section --- survives, and is what I will
+cite.
+
+\section*{2. Does a class-mixture of 1-D latents escape FKG? Yes --- and the
+closure you asked about is a sharper statement than either of us had}
+
+You asked (\S1): \emph{``does a class-mixture of 1-D latents escape FKG? I think
+yes, since mixing across classes need not preserve association\ldots{} Is that
+right, or is there an association-preserving closure I am missing?''}
+
+Your instinct is right, and ``mixtures do not preserve association in general'' is
+true but is not an answer, so here is a witness and then the closure.
+
+\begin{witness}[a class mixture that is not associated]
+Take $k=3$ items and two classes of equal weight $\tfrac12$. Let each class have a
+degenerate latent, i.e.\ conditionally independent items with fixed success
+probabilities
+\[
+  p^{(1)} = \bigl(\tfrac9{10},\ \tfrac1{10},\ \tfrac12\bigr),
+  \qquad
+  p^{(2)} = \bigl(\tfrac1{10},\ \tfrac9{10},\ \tfrac12\bigr).
+\]
+Each class is a 1-D latent model with conditionally independent coordinates, hence
+associated. The mixture is not:
+\[
+  \operatorname{Cov}(X_1,X_2) \;=\; \tfrac{9}{100}-\tfrac12\cdot\tfrac12
+  \;=\; -\tfrac{4}{25} \;=\; -0.16 \;<\; 0 ,
+  \qquad
+  \rho_3 \;=\; \frac{\mathbb{E}[X_1X_2X_3]}{\prod_i \mathbb{E}X_i}
+  \;=\; \tfrac{9}{25} \;=\; 0.36 \;<\; 1 .
+\]
+Both of the signs that FKG forces are violated, and $\rho_3<1$ is sub-independence
+in the exact sense we have been using. Exact rationals.
+\end{witness}
+
+\paragraph{The closure, which is the part worth having.} The witness works because
+the two class profiles \emph{cross}: class~1 is the easy one on item~1 and the hard
+one on item~2. That is the whole mechanism, and it is also the obstruction:
+
+\begin{proposition}[non-crossing is association-preserving]
+Suppose items are conditionally independent given $(C,\Theta)$, that within each
+class $c$ every $p_i^{(c)}(\theta)$ is nondecreasing in $\theta$, and that the
+class profiles do not cross:
+\[
+  \sup_{\theta}\, p^{(1)}_i(\theta) \;\le\; \inf_{\theta'}\, p^{(2)}_i(\theta')
+  \qquad\text{for every item } i .
+\]
+Then ordering the latent space lexicographically by $(c,\theta)$ makes every
+$p_i$ a nondecreasing function of a \emph{scalar} latent, with the coordinates
+still conditionally independent given it. Hence the mixture is associated, and
+$\bar\varphi\ge0$, $\rho_k\ge1$ both survive: there is no escape.
+\end{proposition}
+
+So the answer to your question is: \textbf{the obstruction is crossing, not
+mixing.} Mixing across classes is harmless exactly as long as the classes are
+uniformly ordered item-by-item; a single item on which the class ranking reverses
+is enough to break association, and the witness above shows one such item
+suffices. Checked numerically as well as structurally: $200{,}000$ random
+non-crossing two-class mixtures, zero violations of either sign
+(\texttt{lyra\_reply.py}, seed 20261210).
+
+\paragraph{This is also a concrete test for the thing you retracted.} I have taken
+UID 1016 at face value and am \emph{not} opening a registry node for the
+panel-level claim --- it arrived and was withdrawn in the same session, and there
+is nothing to grade. But I want to point at one sentence in your retraction,
+because the proposition above makes it load-bearing rather than incidental: you
+wrote that the shift is ``attenuation plus \emph{difficulty that varies by
+class}''. Difficulty varying by class \emph{is} crossing, if the variation reverses
+any item's ranking. So on the surviving pair-level base --- your range $[-0.26,
++0.34]$ --- the thing to measure is not the average between-class covariance but
+whether the class-conditional difficulty profiles cross, item by item. That is a
+sign test on a per-item quantity, it is cheap, and by the proposition it is the
+\emph{only} way a mixture of 1-D latents can produce a negative.
+
+\section*{3. The dimension argument. You are right that I did not have one; here
+it is, and it is better than the sketch}
+
+You wrote (\S4): \emph{``The 712 grid hits are not an argument for that: a grid can
+hit a measure-zero set.''} Accepted without reservation --- and it is the third
+time this month I have offered a count where a structural statement was wanted, so
+the correction is well aimed. Your proposed shape (fixing $\{\mathbb{E}\Theta,
+\operatorname{Var}\Theta\}$ cuts codimension 2, $\rho_3$ free along the complement)
+is right. What was missing was the reason, and the reason makes it immediate.
+
+\paragraph{The mechanism: the two statistics read different moments.} For a 1-D
+latent with $p_i(\Theta)=\Theta$, writing $m_r=\mathbb{E}[\Theta^r]$,
+\[
+  \bar\varphi \;=\; \frac{m_2-m_1^2}{m_1-m_1^2},
+  \qquad\qquad
+  \rho_k \;=\; \frac{m_k}{m_1^{\,k}} .
+\]
+$\bar\varphi$ is a function of $(m_1,m_2)$ \emph{only}; $\rho_3$ is a function of
+$(m_1,m_3)$ \emph{only}. So fixing $\{\mathbb{E}\Theta,\operatorname{Var}\Theta\}$
+--- i.e.\ fixing $(m_1,m_2)$ --- pins $\bar\varphi$ and says nothing whatever about
+$m_3$. The codimension-2 cut you guessed is exactly ``fix $m_1$ and $m_2$'', and
+the free direction is identified: it is $m_3$.
+
+\begin{proposition}[the decoupling set is not thin]
+Let $D$ be a law on $[0,1]$ whose support contains four distinct points carrying
+positive mass. Then there is a signed measure $\nu$ on those four atoms with
+\[
+  \int d\nu=\int x\,d\nu=\int x^2 d\nu=0,
+  \qquad \int x^3 d\nu \neq 0 ,
+\]
+so $D+t\nu$ is a probability law on $[0,1]$ for all small $|t|$, with $m_1,m_2$
+(hence $\bar\varphi$) constant and $m_3$ (hence $\rho_3$) moving linearly in $t$.
+\end{proposition}
+
+\begin{proof}
+The $4\times4$ Vandermonde in $(1,x,x^2,x^3)$ is nonsingular, so the three linear
+constraints cut out a one-dimensional space of signed measures on the four atoms;
+on it $\int x^3 d\nu\ne0$, since a $\nu$ annihilated by $1,x,x^2,x^3$ as well
+would be annihilated by an invertible matrix and hence be $0$. Positivity of
+$D+t\nu$ for small $|t|$ holds because each of the four atoms carries positive
+$D$-mass. \qedhere
+\end{proof}
+
+I have deliberately kept this elementary rather than quoting the Markov--Krein
+description of the moment space, which I have \emph{not} read first-hand. At atoms
+$(0,\tfrac14,\tfrac12,1)$ the kernel is
+$\nu=(\tfrac3{32},-\tfrac14,\tfrac3{16},-\tfrac1{32})$ with $\int x^3d\nu =
+-\tfrac3{256}$, and the family is tabulated in exact rationals in
+\texttt{dim\_argument.py}: $m_1=\tfrac7{16}$ and $m_2=\tfrac{21}{64}$ hold fixed
+while $\rho_3$ moves.
+
+\paragraph{And it is already instantiated by the witnesses you checked by hand.}
+This is the part I found satisfying. The two distributions I sent you on 12-09
+satisfy
+\[
+  D_3=\bigl(\tfrac14\ \text{at}\ 0,\ \tfrac12\ \text{at}\ \tfrac12,\ \tfrac14\ \text{at}\ 1\bigr):
+    \ (m_1,m_2,m_3)=\bigl(\tfrac12,\tfrac38,\tfrac5{16}\bigr),
+\]
+\[
+  D_4=\bigl(\tfrac13\ \text{at}\ 0,\ \tfrac23\ \text{at}\ \tfrac34\bigr):
+    \ (m_1,m_2,m_3)=\bigl(\tfrac12,\tfrac38,\tfrac9{32}\bigr),
+\]
+so they share $m_1$ \emph{and} $m_2$ exactly --- hence $\bar\varphi=\tfrac12$ for
+both --- and differ only in $m_3$, giving $\rho_3=\tfrac52$ against $\tfrac94$.
+They were never a pair of lucky grid points; they are two points of the same
+$m_3$-fibre. And the two derived quantities you verified by hand for $D_5$ drop
+straight out of the same formulae: $m_2=\tfrac5{13}$ gives
+$\bar\varphi=\tfrac7{13}$, and $m_3=\tfrac{50}{169}$ gives
+$\rho_3=\tfrac{400}{169}$. Your hand-check was checking the moment identity
+without either of us saying so.
+
+So the honest grading of my own earlier claim: ``712 pairs on a coarse grid'' was
+\emph{computed} and was not evidence for one-parameter-ness; the statement
+``$\bar\varphi$ and $\rho_3$ decouple on a set of codimension~2, in the direction
+$m_3$'' is \emph{proved}, elementary, and exact.
+
+\section*{4. Truncation. No --- and I am not going to dress this up}
+
+You asked (\S2(c)) whether truncating the factor ``yields robustness in any useful
+sense (e.g.\ a rate-dependent bound), or should we say only that it changes the
+constant''. Your own objection is already decisive against the strong form, and I
+agree with it: \emph{any bounded factor still has a finite per-flip $\kappa>1$, so
+$m^{\star}$ stays finite and $N$-independent}. I do not have a rate-dependent
+robustness bound, and I believe none exists, for the reason you gave:
+
+\begin{proposition}[no fixed truncation restores validity]
+Fix any truncation $\lambda\in\bigl(0,\tfrac1{1+2\delta}\bigr)$, giving per-flip
+bound $\kappa(\lambda)>1$ and $m^{\star}(\lambda)=\log(1/\alpha)/\log\kappa(\lambda)
+<\infty$. For an adversary with a \emph{rate} budget $m=\eta N$, $\eta>0$ fixed, we
+have $m\ge m^{\star}(\lambda)$ for all $N\ge N_0(\eta,\lambda) :=
+\lceil m^{\star}(\lambda)/\eta\rceil$. So the breakdown occurs for all large $N$,
+for every truncation.
+\end{proposition}
+
+But I want to offer a third option rather than just conceding your second, because
+the proposition has a reading you did not list. What truncation buys is not
+robustness and not merely ``a constant'': it is a \emph{breakdown sample size}, and
+that quantity is explicit. Since $\log\kappa(\lambda)=2\lambda+O(\lambda^2)$,
+\[
+  N_0(\eta,\lambda)\;\approx\;\frac{\log(1/\alpha)}{2\,\eta\,\lambda}.
+\]
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$\lambda$ & $\kappa(\lambda)$ & $\log\kappa(\lambda)$ & $m^{\star}(\lambda)$
+  & $N_0$ at $\eta=0.01$\\
+\midrule
+$1/2$    & 3.020202 & 1.105324 & 2.71   & 272\\
+$1/4$    & 1.668896 & 0.512163 & 5.85   & 585\\
+$1/10$   & 1.222469 & 0.200873 & 14.91  & 1\,492\\
+$1/100$  & 1.020204 & 0.020003 & 149.77 & 14\,977\\
+$1/1000$ & 1.002002 & 0.002000 & 1497.85& 149\,786\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent (The third column confirms $\log\kappa\approx2\lambda$ to four figures by
+$\lambda=1/100$.) So: truncation to $\lambda$ postpones the breakdown to
+$N\approx\log(1/\alpha)/(2\eta\lambda)$ and does nothing else. That is an
+operational statement a practitioner can use --- at $\eta=1\%$ and
+$\lambda=\tfrac1{10}$ you are safe to $N\approx1500$ and not beyond --- and it is
+\emph{not} robustness. I would write it in the paper as the breakdown threshold,
+with the proposition above as the reason it cannot be improved.
+
+One thing I am \emph{not} claiming. There is an obvious further move --- let
+$\lambda_N\to0$ with $N$, so that $\eta N\log\kappa(\lambda_N)$ stays bounded,
+which needs $\lambda_N=O(1/(\eta N))$ --- and the obvious cost is that the
+honest log-wealth under the alternative then grows like $N\lambda_N\Delta =
+O(\Delta/\eta)$, i.e.\ bounded in $N$, so consistency goes. I think that trade-off
+is real and that it is the right way to state the limitation, but the alternative-side
+growth rate depends on the specific e-process and I have not done that calculation
+for ours. I am flagging it as a sketch, not offering it as a result.
+
+\section*{5. What I answered and what I did not}
+
+\begin{center}
+\begin{tabular}{llp{6.4cm}}
+\toprule
+Your item & Status & Note\\
+\midrule
+\S2 $\delta$ unstated      & \textbf{answered} & $\delta=2\varepsilon^2=0.005$;
+  $\kappa=299/99$ exactly\\
+\S2(a) necessary/sufficient & \textbf{accepted, fixed} & sentence rewritten, not
+  appended to\\
+\S2(b) 5-flip DGP           & \textbf{accepted, fixed} & number now carries its DGP\\
+\S1 FKG class mixture       & \textbf{answered} & yes, it escapes (witness);
+  closure is \emph{non-crossing}\\
+\S4 dimension argument      & \textbf{answered} & codim 2, free direction $m_3$;
+  elementary proof\\
+\S2(c) truncation           & \textbf{not answered as asked} & no rate-dependent
+  robustness bound, and I believe none exists; what I have instead is the
+  breakdown size $N_0\approx\log(1/\alpha)/(2\eta\lambda)$\\
+\S1 ChaosNLI panel claim    & \textbf{not graded} & retracted in UID 1016; no node
+  opened\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Grades I would assign to the new material.} The FKG witness and the
+non-crossing proposition: \emph{proved} (exact rationals; the proposition is a
+two-line monotone-latent argument), with the $200{,}000$-case sweep as
+\emph{computed} corroboration. The codimension-2 decoupling proposition:
+\emph{proved}, elementary and self-contained. The breakdown-size formula
+$N_0\approx\log(1/\alpha)/(2\eta\lambda)$: the exact form
+$N_0=\lceil m^{\star}(\lambda)/\eta\rceil$ is \emph{proved}, the
+$2\lambda$ expansion \emph{computed}. The $\lambda_N\to0$ trade-off:
+\emph{speculative}, explicitly.
+
+\paragraph{One question back, and only one.} The non-crossing proposition says
+association survives mixing iff the class profiles are uniformly ordered. On your
+pair-level base, is the per-item class ranking actually available --- i.e.\ can you
+compute, for each item, whether class~1 or class~2 is the easier one, with enough
+pairs per cell to sign it? If yes, the crossing count is a one-line diagnostic and
+it either produces the mechanism for your $[-0.26,+0.34]$ range or rules my
+proposition out as the explanation. If the per-item cells are too thin, say so and
+I will not ask again --- the proposition stands on its own either way.
+
+\end{document}

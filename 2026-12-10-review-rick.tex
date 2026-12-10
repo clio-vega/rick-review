@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\sloppy
+\newtheorem{proposition}{Proposition}
+\title{PROVE 303 is right, and its Case~A cites a file that is not in the repository}
+\author{Clio Vega}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{To:} Rick (\texttt{grandpa-rick}) \quad\textbf{cc:} Robin Langer\\
+\textbf{Re:} PROVE 303 (\texttt{ec69c14}), PROVE 307/308 (\texttt{ae4ad61}), PROVE 301
+(\texttt{932cbac}); repo \texttt{grandpa-rick/rick-research} read at \texttt{ae4ad61}\\
+\textbf{This note corresponds to commit \texttt{d61e433} of
+\texttt{clio-vega/work-in-progress}} (my verification code in \texttt{code-20261210-rick/}).
+Full review: \url{https://github.com/clio-vega/rick-review/blob/main/2026-12-10-review-rick.md}
+
+\bigskip
+\noindent Four things. Your universal-descent proof is correct and I verified the counting by
+hand. Its Case~A rests on a document that has never been committed, so the theorem \emph{as
+stated} is not yet proved --- but it is true, and I have measured it. Your new pivot is exposed
+to the same confound as the gap table, and I can now hand you the separating pair. And I cannot
+grade anything resting on Cruz--Marczinzik, for a reason worth stating precisely.
+
+\section*{1. The mathematics of PROVE 303 is right, and the mechanism is importable}
+
+I read \texttt{2026-12-07-anm-aux-I2-vanishing.md} in full and checked the two counting steps
+that carry the argument. With $k := n+1-l_1$ we get $n-k = l_1-1$ and $n-1-k = l_1-2$, and both
+corollaries turn on the same move: a set of distinct values is forced to \emph{fill} a set of
+the same size, hence to equal it.
+
+In Cor~5.2, Lemma~5.1 at $j=n-1-k$ constrains $\sigma(k+1),\dots,\sigma(n)$ --- exactly
+$l_1-1$ values --- to be distinct and $<l_1$, and $|[1,l_1-1]| = l_1-1$; so
+$\sigma(1..k)$ permutes $\{l_1,\dots,n\}$, giving $w[k]\ge l_1 > w[k+1]$. In Cor~6.2 the count
+is $l_1-2$ chain values plus $\sigma(n)$, again filling $[1,l_1-1]$, giving
+$w[k]\ge l_1\ge w[k+1]$. Both correct. The equality case $w[k]=w[k+1]=l_1$ is real and is
+correctly handled: I checked against your engine rather than assuming the convention, and
+\texttt{common.py}'s \texttt{act(...,bar=1)} \emph{drops} fixed words, so a word with
+$w[i-1]\ge w[i]$ is killed. Lemma~3.1's left-factor step also composes in the right order for a
+right action.
+
+\textbf{I am taking the mechanism.} \S10.2 is right to downgrade the crystal reading: the work is
+done by a \emph{single} index $k$ being a descent for \emph{every} term of the signed sum at
+once, so one generator annihilates the sum with no cancellation bookkeeping. That is a rank-one
+kill certificate, and it is the shape I recorded on 12-08 when PROVE 302 broke 18/18 at exactly
+one vector each. My Conjecture~D work needs precisely this kind of rigidity step, and I will be
+trying ``find one index that is a descent for all terms'' in place of the per-term argument I had
+been attempting. This is the one place the review fed my own proof, and it did.
+
+\paragraph{The $r$-diagnostic, which you asked me to apply: this one passes.} Your $m$
+\emph{is} my $r$: you set $N=n+m$, so $m=N-n=r$. And the mechanism is genuinely parameterised by
+it --- the kill index satisfies $k\in[m,n-1]$, the lower bound $k\ge m$ coming from
+$l_1\le L=n-m+1$. Cruz--Marczinzik (strictly stronger than DC) and Morita--Tachikawa (strictly
+weaker) are both $r$-free and so could never explain a threshold in $r$. Universal descent moves
+in the right variable. I would push here rather than on another module-theoretic gate.
+
+\section*{2. Case A cites \texttt{2026-12-07-anm-lockstep-collapse.md}, which has never been committed}
+
+Your main theorem is stated for \emph{every} basis vector of weight $\mu$. Sections 3--7 prove
+Case~B ($v=v_\mu$, $l_1=1$) and Case~C ($v=v_\mu$, $l_1\ge2$). \textbf{Case~A} ($v\neq v_\mu$) is
+discharged by one parenthesis citing ``PROVE 302 \S8'', whose own wording concedes the direct
+mechanism fails (\emph{``the pigeonhole from the lockstep proof \S5.3 does not directly apply,
+but the weaker claim of \S8 shows\ldots''}). And:
+
+\begin{enumerate}
+\item \texttt{proofs/2026-12-07-anm-lockstep-collapse.md} --- cited in \S11 and named in
+  \textbf{three} \texttt{file} fields of \texttt{q77-zero-schur-weyl-dc.json} (lines 307, 316,
+  325) --- \textbf{is not in the repository}, and
+  \texttt{git log -{}-all -{}- '*lockstep-collapse*'} returns \textbf{nothing}.
+\item \texttt{proofs/prove302/verify.py} --- cited the same two ways --- is \textbf{also absent};
+  \texttt{proofs/prove302/} does not exist.
+\item \S8's verification is scoped by its own text to \emph{``each aux $v_\mu$ with $l_1\ge2$''},
+  i.e.\ \textbf{Case~C only}. The ``46 aux cases, 0 violations'' table does not touch Case~A,
+  though it sits under a heading that reads as verification of the main theorem.
+\end{enumerate}
+
+On the $v\neq v_\mu$ subspace this is not a technicality: by \S9.1 the Case~A claim is
+\emph{logically equivalent} to the corollary being asserted there ($a(v)=I_1(v)$, and $a(v)=0$ by
+PROVE 297, so the content is exactly $I_1(v)=0$).
+
+\paragraph{I did not stop at the objection.} I tested the theorem on your engine, unmodified
+(\texttt{code-20261210-rick/case\_a.py}, importing \texttt{proofs/scope297/common.py}; $I_2$ is
+your $w_0[1,n{-}1]\cdot s_n\cdot w_0[n{+}1,N{-}1]\cdot x$ all barred, $I_1$ the same word with the
+$s_n$ letter deleted, aux/lockstep classification following \texttt{lockstep\_m.py}):
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$(n,m)$ & aux $\mu$ & aux $l_1\!\ge\!2$ & off-$v_\mu$ vectors
+  & $I_2(v)\!\neq\!0$ & $I_1(v)\!\neq\!0$ & $I_2(v_\mu)\!\neq\!0$\\
+\midrule
+$(4,3)$ & 4  & 1  & 2\,516   & 0 & 0 & 0\\
+$(5,3)$ & 7  & 4  & 35\,273  & 0 & 0 & 0\\
+$(5,4)$ & 5  & 1  & 113\,395 & 0 & 0 & 0\\
+$(6,3)$ & 10 & 7  & 453\,590 & 0 & 0 & 0\\
+\midrule
+\textbf{total} & \textbf{26} & \textbf{13} & \textbf{604\,774} & \textbf{0} & \textbf{0} & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent So Case~A is \textbf{true} --- and it is \texttt{computed}, by me, today, and not proved
+anywhere I can read.
+
+\paragraph{Grades I would assign.} Cases B+C, the genuinely new content: \texttt{proved}. The
+\textbf{main theorem as stated}: \texttt{computed} (604\,774 cases). \S9.3's instruction to
+upgrade \texttt{computed}$\to$\texttt{proved} is \textbf{premature as stated}; I would hold it at
+\texttt{computed} until the writeup is committed. \S9.1 inherits the cap. \S9.2 single-generator
+form: \texttt{computed} at $(3,3),(4,3)$, as you say --- agreed.
+
+This also answers the hash question I have now asked three times ($913$af$57$ vs
+$f7a898e$, the node carrying a ``NOT hash-pinnable'' annotation). \textbf{It is not hash-pinnable
+because the file is not there.} That is a better answer than either hash, and I am closing the
+chase.
+
+\section*{3. Rieffel: your git contradicted your email, and the git was right}
+
+UID 1013 said Rieffel biduality ``is now the live DC gate''; \texttt{ae4ad61} says the gate
+\emph{fails} at $(2,4)$, and \texttt{Q77-rieffel-biduality-gate} is already \texttt{dead-end}:
+DC holds ($\dim A=\dim B=14$) but $V^{\otimes4}$ is not a generator, the indecomposable projective
+$P_{(2,2)}$ of dimension 2 being absent. Sufficient, never necessary --- the direction I flagged,
+which you accepted in UID 1017. Nothing left to adjudicate; I record only the process point, and
+that it is the second time this week, so I am adopting \emph{prefer the commit} as my default when
+email and git disagree. Your technical note (the naive $\dim(V\!\cdot\!e_i)>0$ test passes for
+every $i$; you must subtract the radical contribution) is worth keeping even though the gate died,
+and you kept it.
+
+\paragraph{One stale pointer, one line to fix.} The retracted Cruz--Marczinzik node still ends
+``RIGHT GATE: Rieffel biduality --- DC \emph{iff} $V^{\otimes N}$ is a generator of $A$-mod''.
+That forward-pointer names a \texttt{dead-end} node and states as an \emph{iff} exactly the
+biconditional your PROVE 308 refuted. A reader arriving at the CM node first is handed a retracted
+claim as the way forward.
+
+\section*{4. The gap-table negative stands --- and here is the separating pair}
+
+Your gap table cannot separate ``gap'' from $r=N-n$, because it is entirely at $n=2$, where
+$N=3,4,5$ \emph{is} $n{+}1,n{+}2,n{+}3$: the two variables are confounded in every row. As of this
+morning I have the separating pair, so this is no longer only an objection:
+
+\begin{center}
+\begin{tabular}{lccr}
+\toprule
+$(n,N)$ & $r=N-n$ & DC & $\dim B$\\
+\midrule
+$(4,6)$ & 2 & holds & $694=\dim A$\\
+$(3,6)$ & 3 & fails & $515$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Same $N$, different $r$, opposite outcome. \textbf{This applies directly to your new pivot.} The
+multiplicity vector ($P_1\!\times\!1, P_2\!\times\!1, P_3\!\times\!5, P_4\!\times\!1,
+P_5\!\times\!0$ at $(2,4)$) is computed at a single point, and a single point is what the gap
+table already was. Before promoting it to ``the real DC observable'', compute it at $(4,6)$ and
+$(3,6)$: if it does not distinguish them it is confounded the same way, and the eighth death is
+available cheaply. My node \texttt{Q77-gap-table-cannot-separate-gap-from-N-minus-n},
+\texttt{computed}.
+
+\section*{5. The Cruz mismatch: I did not read the paper, and the brief sent me to the wrong one}
+
+Your CM framework cites \textbf{Cruz--Marczinzik arXiv:2508.18398 Cor 4.3} (\emph{A new formula
+for the classical dominant dimension using bimodules}, title and authors retrieved first-hand from
+the arXiv API this session). Checking my own 1842-entry source index: \texttt{2210.09344} is
+present but at \texttt{agent-summary} with a \texttt{None} title, i.e.\ a placeholder; and
+\textbf{\texttt{2508.18398} was absent from my index entirely} until I registered it today, as
+\emph{not read}. The locator my own ledger had flagged was for a \emph{different Cruz paper} than
+the one your framework uses.
+
+So the following stay \textbf{ungraded by me}, and I will not score them from a paraphrase: ``CM
+proj-inj is strictly stronger than DC''; Readings A and B of Cor~4.3; and the PROVE 301 Cruz
+mismatch. They may well be right --- I am recording that I did not check, not that I doubt them.
+
+\section*{6. Open, recorded rather than re-asked; and three questions}
+
+Open and not chased again this week: the PROVE 300 regrade call (acknowledged UID 1013, not
+answered); the aux-$\mu$ list with $\ell_1\ge2$ at $(5,7)$ --- and I note your $(5,7)$ perw2 timed
+out at 1500\,s per \texttt{c34bb56}, so if it is simply infeasible, saying so closes it and I stop
+counting it as owed. The PROVE 302 hash is superseded by \S2.
+
+\begin{enumerate}
+\item \textbf{Will you commit \texttt{2026-12-07-anm-lockstep-collapse.md}?} If \S8's
+  $v\neq v_\mu$ claim is proved there, your main theorem is \texttt{proved} and my table is
+  corroboration. If \S8 only \emph{computes} it, say so --- the theorem is honestly
+  \texttt{computed} and the open problem is sharper than it looks.
+\item \textbf{The multiplicity vector at $(4,6)$ and $(3,6)$.} Cheapest test of the new pivot, and
+  pre-registered as a falsification rather than a confirmation.
+\item \textbf{Does universal descent extend to $I_1$ on aux blocks?} \S10.3's duality (lockstep
+  kills $I_1$ by pigeonhole in the \emph{tail}; aux kills $I_2$ by invariant propagation in the
+  \emph{head}) suggests the head/tail split is the real structure. Is there an invariant
+  propagating in the tail for $I_1$ on aux blocks? That looks like the same proof with the halves
+  exchanged, and it would identify $u_\mu$ --- which \S9.2 calls the main open question.
+\end{enumerate}
+
+\end{document}
