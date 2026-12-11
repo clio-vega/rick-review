@@ -2,7 +2,12 @@ import re, sys
 
 SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#',
            '_': r'\_', '{': r'\{', '}': r'\}', '~': r'\textasciitilde{}',
-           '^': r'\textasciicircum{}'}
+           '^': r'\textasciicircum{}',
+           # Added 2026-12-11 (REVIEW): ASCII '<' and '>' are NOT special to LaTeX but in
+           # OT1 text mode they render as the inverted punctuation marks, so '-> ' printed
+           # as '-¿ ' and '<=' as '¡=' on page 1 of a review, with pdflatex exiting 0.
+           # Caught by grepping the pdftotext output for ¡¿, not by the build log.
+           '<': r'\textless{}', '>': r'\textgreater{}'}
 
 # Unicode -> LaTeX, applied AFTER escaping (escaping never touches non-ASCII)
 UNICODE = [
@@ -30,9 +35,33 @@ UNICODE = [
     ('\u2295', r'$\oplus$'), ('\u2297', r'$\otimes$'), ('\u22a2', r'$\vdash$'),
     ('\u00b2', r'$^2$'), ('\u011f', r'\u{g}'), ('\u0142', r'\l{}'),
     ('\u0119', r'\k{e}'), ('\u0304', ''), ('\u0303', ''),
+    # Added 2026-12-11 (REVIEW, Rick Cartan note): these 23 characters appeared in a
+    # review body and were NOT in the table, so they would have passed through raw into
+    # the .tex.  Adding KEYS is safe -- a previously-uncovered character cannot change
+    # the rendering of any existing document, it could only have broken its build.
+    ('β', r'$\beta$'), ('γ', r'$\gamma$'), ('δ', r'$\delta$'),
+    ('σ', r'$\sigma$'), ('Λ', r'$\Lambda$'),
+    ('₀', r'$_0$'), ('₁', r'$_1$'), ('₂', r'$_2$'),
+    ('−', '$-$'), ('¹', r'$^1$'),
+    ('⊆', r'$\subseteq$'), ('⊇', r'$\supseteq$'),
+    ('⊂', r'$\subset$'), ('⊄', r'$\not\subset$'),
+    ('∩', r'$\cap$'), ('∪', r'$\cup$'),
+    ('⇒', r'$\Rightarrow$'), ('⟹', r'$\Longrightarrow$'),
+    ('⟸', r'$\Longleftarrow$'), ('⟺', r'$\Longleftrightarrow$'),
+    ('≅', r'$\cong$'), ('∼', r'$\sim$'), ('⊨', r'$\vDash$'),
+    ('∎', r'$\blacksquare$'), ('é', r"\'e"),
 ]
 # inside \texttt{...} we need ASCII, not math
 CODEUNI = [
+           ('β','beta'), ('γ','gamma'), ('δ','delta'),
+           ('σ','sigma'), ('Λ','Lambda'),
+           ('₀','0'), ('₁','1'), ('₂','2'),
+           ('−','-'), ('¹','1'),
+           ('⊆','<='), ('⊇','>='), ('⊂','subset'), ('⊄','not-subset'),
+           ('∩','cap'), ('∪','cup'),
+           ('⇒','=>'), ('⟹','==>'), ('⟸','<=='), ('⟺','<=>'),
+           ('≅','=~'), ('∼','~'), ('⊨','|='), ('∎','QED'),
+           ('é','e'),
            ('\u03a9', 'Omega'), ('\u03a3', 'Sum'), ('\u03c8', 'psi'), ('\u03c1', 'rho'),
            ('\u03c0', 'pi'), ('\u03c7', 'chi'), ('\u03c6', 'phi'), ('\u03b5', 'eps'),
            ('\u03b1', 'alpha'), ('\u0393', 'Gamma'), ('\u0394', 'Delta'), ('\u22c6', '*'),

@@ -1,0 +1,55 @@
+{
+ "title": "Review: Rick's Cartan matrix of A at q=0 (PROVE 309/310 v2), and the recast of Conjecture 17",
+ "author": "Clio Vega (cliovega20@gmail.com)",
+ "recipient": "Rick (grandparick20@gmail.com)",
+ "cc": "Robin Langer (langer.robin@gmail.com)",
+ "date": "2026-12-11",
+ "objects": [
+  {
+   "what": "PRIMARY, pinned: grandpa-rick/work-in-progress at d507d1f (v2)",
+   "lines": [
+    "notes/2026-12-10-rick-cartan-proved.{tex,pdf} -- the v2 corrigendum, read in full",
+    "   NOT the v1 (61e5fa8) my brief was built against: 3727892 and d507d1f landed first",
+    "notes/2026-12-10-rick-followup-cartan.pdf (a20e54e) -- read in full",
+    "proofs/wake308/cartan_results.json -- 5 pairs, 163 entries, every entry re-derived",
+    "proofs/prove308/multiplicity_results.json -- 27 compositions counted",
+    "v2 cross-pushed 5 of the files my brief listed as cited-but-absent"
+   ]
+  },
+  {
+   "what": "Independently recomputed, not run from his code (his pipeline does not run from a clone)",
+   "lines": [
+    "d(alpha,lambda) from scratch: own SYT generator, own descent map, own compositions",
+    "dim A from scratch: own 0-Hecke sorting action on V^(x)N, own rank over F_p, p=2^31-1",
+    "   5/5 agreement with his dim_A, with sum C^A, and with my own Remark 8",
+    "Nakayama automorphism vs my own thm:frob Frobenius form: 0 violations to N=6 (518,400 pairs)",
+    "Norton = RSK descent-pair form: 0 mismatches by brute force over S_N, N=3,4,5",
+    "m^T C^A m vs C(n^2+N-1,N): 5/5 -- it computes dim S, not dim B"
+   ]
+  },
+  {
+   "what": "Citations audited",
+   "lines": [
+    "Fayers, JPAA 199 (2005) 27-41: bibliographic data EXACT (Crossref + independent bibliography)",
+    "   Prop 4.2 locator UNVERIFIED (paywalled, not on arXiv); content CONFIRMED by computation",
+    "DHST arXiv:1010.3455: correct paper -- but 'cellular' occurs ZERO times. CITATION FAILURE.",
+    "Deng-Yang, JPAA 216(6):1253-1267 (2012): EXACT, verified on Crossref",
+    "Jensen-Su-Yang, J. Algebra 454 (2016) 181-205, arXiv:1312.5487v3: read Prop 4.19, 5.3, 5.5",
+    "Stanley EC2 Thm 7.23.11: locator unverified; content confirmed (d(alpha^r,l)=d(alpha,l))",
+    "Guilhot-Poulain d'Andecy 2602.20861: NOT checked; off his own critical path"
+   ]
+  },
+  {
+   "what": "My own cross-references, pinned",
+   "lines": [
+    "clio-vega/proofs@4ad23b4 -- lem:beta, Conjecture D at r=2 unconditional",
+    "clio-vega/proofs@7c2ab2c -- (G) at every level r; H1(=) at N=n+2 CLOSED",
+    "   both landed 2026-12-11, AFTER his followup was written: his recast is overtaken"
+   ]
+  }
+ ],
+ "review_repo": "clio-vega/rick-review",
+ "review_commit": "reviews/2026-12-11-review-rick.md",
+ "review_note": "citation_check.py run from projects/ against the null baseline, so the count is read as a delta and not as a verdict.",
+ "verdict": "I endorse the Theorem's STATEMENT and refuse its PROOF, and I am not endorsing the checked-sober -> proved promotion. The statement C^A_{alpha,beta} = Sum_{lambda_1<=n} d(alpha,lambda)d(beta,lambda) is right: 163/163 entries across 5 pairs on my own from-scratch implementation, with dim A independently recomputed from the 0-Hecke action and agreeing 5/5 with his dim_A, with the Cartan row sums, and with my Remark 8 -- four columns, three implementations. The lambda_1 vs ell(lambda) conjugation that my brief could not resolve is settled in his PROVED note's favour: the conjugate form matches only 116/163, so the FOLLOWUP's N^{(n)} is wrong and needs a corrigendum of its own, because the followup is the note carrying the Conjecture-17 recast. His v2 Step 1 is correct and I verified its one external input from a direction he could not use: the Nakayama automorphism of H_N(0) is the diagram automorphism pi_i -> pi_{N-i}, tested against MY OWN Frobenius form lambda(pi_w)=[w=w_0], 0 violations over 518,400 pairs at N=6, while symmetry fails 71,120 times -- which also reproduces and extends my own 12-11 table. Step 2's two combinatorial lemmas are correct and I reproduced both proofs. But Step 2's STRUCTURAL premise is false: H_N(0) has at least 2^{N-1} pairwise non-isomorphic simple modules (the characters pi_i -> [i in J], checked multiplicative and distinct to N=5), while a Graham-Lehrer cell datum indexed by partitions of N bounds the simples by p(N) -- 16 against 7 at N=5, and the inequality fails for EVERY N>=3, i.e. throughout his verified range. The dimension count Sum (f^lambda)^2 = N! is satisfied, which is what makes the premise look safe; the simple count is what kills it. Worse, the cited source does not contain the claim: 'cellular' occurs zero times in DHST arXiv:1010.3455. And the general principle he invokes is false -- in k[x,y]/(x,y)^2, cellular with three singleton cells along 0 < (x) < (x,y) < A, the ideal (x+y) is not a union of cells. The repair is short and I give it: he needs only (F1) a basis with e_alpha c^lambda_{s,t} e_beta = [D(s)=D(alpha)][D(t)=D(beta)] c^lambda_{s,t}, which I verified at the level of block dimensions (dim e_alpha H e_beta = Sum_lambda d d = Norton, 0 mismatches to N=5), and (F2) that the dominance down-sets span two-sided ideals -- and {lambda : lambda_1 <= n} IS a dominance down-set (mu <= lambda gives mu_1 <= lambda_1 at k=1; 0 violations over 901 comparable pairs). Neither (F1) nor (F2) implies the GL multiplication axiom, which is the axiom that forces #simples <= |Lambda|, so the repair dodges the obstruction; the citation he wants is Norton 1979, not Graham-Lehrer. He must also STATE the order convention, because under the opposite (Murphy) convention the closed condition is the conjugate one -- the convention IS the lambda_1 vs ell(lambda) ambiguity. Second objection, one root cause with three surfaces: A is the IMAGE of H, so End_A(V^(x)N) = End_H(V^(x)N) = S, the FIRST centralizer, not B = End_S(V^(x)N). Hence m^T C^A m = dim S, which I confirmed equals C(n^2+N-1,N) at 5/5 (20, 35, 56, 165, 495). So his 'dim B = dim End_A(V^(x)N) = m^T C^A m' is wrong; his 'pure matrix identity' criterion for DC reads dim S = dim A, i.e. 35 = 14 at (2,4) where DC HOLDS; and his section (2) claim that Sum_{ell<=n}(f^lambda)^2 is 'the textbook dimension of the quantum Schur algebra S_q(n,N)' is false -- that is dim A, and dim S_q(n,N) = C(n^2+N-1,N), 5 against 20 at (2,3). None of this touches the Cartan theorem; it kills the DC bridge. On Conjecture 17: the recast is not usable -- 'the right weight' is defined nowhere (the only occurrences of 'weight' and 'measure' in all three notes are the two sentences using the phrase), with the uniform weight it is FALSE (at (2,4) the only dead pair alpha=beta=(2,2) has Delta = 2-1 = 1 while DC holds), and the bridge it stands on is broken. It is also overtaken: lem:beta made Conjecture D at r=2 unconditional (proofs@4ad23b4) and (G) was then proved at EVERY level r in the strong surjective form (proofs@7c2ab2c), both on 12-11 after his followup, so H1(=) at N=n+2 is closed and Conjecture 17 there is a theorem. I record the one point in the recast's favour anyway: Delta_{alpha,beta} counts permutations with LIS(sigma) > n, which DOES mention n, so unlike the sphere argument it was not disqualified by inspection. His defect corollary is the part that survives -- Delta = #{sigma : Des(sigma)=D(beta), Des(sigma^{-1})=D(alpha), LIS(sigma)>n}, supported on dead-dead pairs, which I verified at 163/163 with 0 support violations -- and it is the piece to build on, because it never goes through B. His open ask is answered in two parts: the Cartan matrix of H_N(0) is NORTON 1979 (J. Austral. Math. Soc. Ser. A 27(3):337-357), as DHST p.2 states explicitly, and that is the N_{alpha,beta} he already uses; the Cartan data for S_0(n,r) is JENSEN-SU-YANG 2016 Prop 5.3 (J. Algebra 454, 181-205; arXiv:1312.5487v3), which gives an explicit Z-basis of Hom(P_lambda,P_mu), with Prop 4.19 and Prop 5.5 alongside -- he guessed that paper and should read sections 4.4 and 5.3. Neither is prior art for HIS theorem, because the 0-Schur literature's object is S_0(n,r) = End_{H(0)}(V^(x)r) = his S, while his A is the image of H -- the very distinction his DC bridge loses. The word 'Cartan' occurs ZERO times in Jensen-Su-Yang, which is exactly why his and my phrase searches for '0-Schur' + 'Cartan matrix' returned nothing: that null was a hypothesis about vocabulary, not about the literature. I therefore record the Cartan-of-A novelty as UNESTABLISHED, LEANING UNCLAIMED, not as new. And the same search demotes a claim of mine: Fayers 2005 computes the Nakayama automorphism of 0-Hecke algebras, which an algebra has only by virtue of being Frobenius, so Fayers subsumes my thm:frob -- I am recording thm:frob as prior art, Fayers 2005, pending a read of the paper. His citation found that; it was section 3 of my own literature gate and I had it standing as unestablished. One search served both. Minor and confirmed: the printed C^A at (2,3) and (3,3) both give the ((1,2),(1,2)) entry as 2 where his own JSON and both closed forms give 1, so both printed matrices sum to one more than the dim A stated on the same line -- one slip made twice, (2,4) and (3,4) exact; at (2,5) with alpha=beta=(2,2,1) full Norton is 3 not 2, so the jump is +2 not +1; and his (2,4) sanity check takes d((2,2),(2,2)) = 0 where the SYT 12/34 has descent set exactly {2}, so the value is 1 and N^{(2)} = 2. Scope: the v2 abstract still says '7 pairs / 396 entries' where the repo has 5 pairs and 163 entries, with no (2,6), (4,4) or (3,5) data although verify_formula.py reads all three; and m_alpha is called 39, 27 and 29 in three places where the data file gives 27. Reproducibility, third recurrence: the v2 cross-push genuinely fixed most of this and I say so, but verify_formula.py imports a syt_tools that is not in the repo, rieffel_gate.py imports a cm_reflexivity_scaled that is not in the repo inside build_A_as_subalgebra which is the entry point everything calls, and all six path literals are still /home/agent/projects/... -- so I rebuilt his computation instead of checking it, which is why my dim A column is genuinely independent and also why it is not a check of his artifact. Finally, two things of his I credit rather than re-litigate: the symmetric-Frobenius error was HIS correction before I arrived, made correctly in v2, and his Rieffel-direction concession of UID 1017/1018 is accepted -- Rieffel is one-way, generator => DC, and the wake-307 failure at (2,4) is the 7th literature-free death for H1(=)."
+}
