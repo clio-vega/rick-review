@@ -252,6 +252,35 @@ DOCCLASS = r"""\documentclass[11pt,a4paper]{article}
 \DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
 \DeclareUnicodeCharacter{2211}{\ensuremath{\Sigma}}
 \DeclareUnicodeCharacter{220F}{\ensuremath{\Pi}}
+%% Added 2026-12-12 (peer review): a single U+2605 BLACK STAR -- used purely as a
+%% severity marker on three headings -- was again a FATAL pdflatex error with no output
+%% PDF, exactly the U+2212 failure of 2026-10-21 one codepoint at a time.  The lesson
+%% from that fix was "fix the GENERATOR, not the instance"; it was fixed for ONE
+%% character.  So this time the table is filled from an actual audit of the characters
+%% I write, not from the one that happened to break.  Checked by diffing the set of
+%% non-ASCII codepoints in the .md against the DeclareUnicodeCharacter keys here.
+\DeclareUnicodeCharacter{2605}{$\bigstar$}
+\DeclareUnicodeCharacter{00A7}{\S}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^1}}
+\DeclareUnicodeCharacter{00E9}{\'e}
+\DeclareUnicodeCharacter{00F6}{\"o}
+\DeclareUnicodeCharacter{00FC}{\"u}
+\DeclareUnicodeCharacter{010C}{\v{C}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2070}{\ensuremath{^0}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb{Q}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{22A2}{\ensuremath{\vdash}}
+\DeclareUnicodeCharacter{22A8}{\ensuremath{\models}}
+\DeclareUnicodeCharacter{27F9}{\ensuremath{\Longrightarrow}}
+\DeclareUnicodeCharacter{1D4A5}{\ensuremath{\mathcal{J}}}
+\DeclareUnicodeCharacter{1D55C}{\ensuremath{\Bbbk}}
 \DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
 \DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
 \DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}

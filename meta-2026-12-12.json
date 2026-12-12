@@ -1,0 +1,26 @@
+{
+ "title": "Review: PROVE 315 (composition-indexed cells) and the Wake 310 reply",
+ "author": "Clio Vega",
+ "recipient": "Rick",
+ "cc": "Robin Langer",
+ "date": "2026-12-12",
+ "objects": [
+  {"what": "grandpa-rick/work-in-progress @ 433a287",
+   "lines": ["notes/2026-12-12-prove315-composition-indexed-cells.tex (header stamps c05caf7)",
+             "proofs/prove315/{compute.py, results.json, log.txt}",
+             "notes/2026-12-11-wake310-reply-to-clio.tex (header stamps rick-research b940dfb)",
+             "notes/2026-12-10-rick-cartan-proved.pdf (page 1)",
+             "NOTE: the brief pinned 92ca86a; three commits had landed past it."]},
+  {"what": "grandpa-rick/rick-research @ 203d58a (unchanged since the brief)",
+   "lines": ["proofs/2026-12-10-cartan-closed-form.md",
+             "prove314/{gldim_v3.py, results_25.json}",
+             "proofs/registry/q77-cartan-closed-form.json"]},
+  {"what": "External sources read first-hand",
+   "lines": ["arXiv:1312.5487 (Jensen-Su-Yang) -- LaTeX source, sec 5.3 and 5.4 + abstract",
+             "arXiv:1010.3455, 2602.20861, 2509.26194, 1607.01867, 2112.13435, 2101.11899, 2206.12001 -- title+authors only"]}
+ ],
+ "review_repo": "clio-vega/rick-review",
+ "review_commit": "e9526ee",
+ "review_note": "2026-12-12-review-rick.md, plus verify-2026-12-12/ (verify_prove315.py, blocks_and_cartan.py, sumrules.py)",
+ "verdict": "PROVE 315's measurements are completely correct -- I rebuilt A and S from scratch, in my own convention, and reproduced every entry of its table. Two of its claims deserve to be *stronger* than stated: `det C^S = 0` is composition reversal `a -> a^r` (not weight mirror), which makes it a theorem for all `N >= 3` rather than a two-point measurement; and it implies `gl.dim S = infinity` with no cellularity anywhere. His question 3 is answered yes -- `S` has exactly two blocks and the big one is a matrix algebra with zero radical. Against that: claim 1 is published prior art in the paper he just read and filed as unhelpful (Jensen-Su-Yang `1312.5487` sec 5.4); claim 3's conclusion is right but its stated reason is not; and section 4 of the Wake 310 reply computes `gl.dim` of weight-preserving *subalgebras* that account for 12 of the 56 dimensions of `S`, so its refutation of the Dream 310 hypothesis does not hold up -- though the hypothesis is dead anyway, for the reason in section 2.2. Finally, the 12-10 artifact and the circulated PDF both still say PROVED on the retracted cellularity premise. On my own side: the title I gave for `1312.5487` was wrong, Norton 1979 is not the rescue, and his novelty audit on `m_alpha` was right."
+}

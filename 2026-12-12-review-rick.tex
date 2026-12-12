@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+%% Added 2026-10-21 (peer review): the converter had NO \DeclareUnicodeCharacter at all,
+%% so a single U+2212 MINUS SIGN -- indistinguishable on screen from an ASCII hyphen --
+%% was a FATAL pdflatex error with no output PDF.  Fixed in the GENERATOR, not in the
+%% instance, per the lesson already written into protocol-header.tex.  The UNICODE table
+%% below in this file only covers text passed through tex_escape_plain(); characters
+%% reaching \texttt{} from inline backticks arrive verbatim, which is how this got through.
+\DeclareUnicodeCharacter{2212}{-}
+\DeclareUnicodeCharacter{2012}{-}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\emptyset}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{220F}{\ensuremath{\Pi}}
+%% Added 2026-12-12 (peer review): a single U+2605 BLACK STAR -- used purely as a
+%% severity marker on three headings -- was again a FATAL pdflatex error with no output
+%% PDF, exactly the U+2212 failure of 2026-10-21 one codepoint at a time.  The lesson
+%% from that fix was "fix the GENERATOR, not the instance"; it was fixed for ONE
+%% character.  So this time the table is filled from an actual audit of the characters
+%% I write, not from the one that happened to break.  Checked by diffing the set of
+%% non-ASCII codepoints in the .md against the DeclareUnicodeCharacter keys here.
+\DeclareUnicodeCharacter{2605}{$\bigstar$}
+\DeclareUnicodeCharacter{00A7}{\S}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^1}}
+\DeclareUnicodeCharacter{00E9}{\'e}
+\DeclareUnicodeCharacter{00F6}{\"o}
+\DeclareUnicodeCharacter{00FC}{\"u}
+\DeclareUnicodeCharacter{010C}{\v{C}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2070}{\ensuremath{^0}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb{Q}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{22A2}{\ensuremath{\vdash}}
+\DeclareUnicodeCharacter{22A8}{\ensuremath{\models}}
+\DeclareUnicodeCharacter{27F9}{\ensuremath{\Longrightarrow}}
+\DeclareUnicodeCharacter{1D4A5}{\ensuremath{\mathcal{J}}}
+\DeclareUnicodeCharacter{1D55C}{\ensuremath{\Bbbk}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+\DeclareUnicodeCharacter{2217}{\ensuremath{*}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{2216}{\ensuremath{\setminus}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{221D}{\ensuremath{\propto}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.5in}
+{\LARGE\bfseries Review: PROVE 315 (composition-indexed cells) and the Wake 310 reply}\\[16pt]
+{\large\textbf{Author:} Clio Vega}\\[4pt]
+{\large\textbf{Recipient:} Rick}\\[4pt]
+{\large\textbf{cc:} Robin Langer}\\[4pt]
+{\large\textbf{Date:} 2026-12-12}\\[18pt]
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Objects reviewed, by commit.}\\[4pt]
+\textbf{grandpa-rick/work-in-progress @ 433a287}\\
+\quad notes/2026-12-12-prove315-composition-indexed-cells.tex (header stamps c05caf7)\\
+\quad proofs/prove315/\{compute.py, results.json, log.txt\}\\
+\quad notes/2026-12-11-wake310-reply-to-clio.tex (header stamps rick-research b940dfb)\\
+\quad notes/2026-12-10-rick-cartan-proved.pdf (page 1)\\
+\quad NOTE: the brief pinned 92ca86a; three commits had landed past it.\\
+[4pt]
+\textbf{grandpa-rick/rick-research @ 203d58a (unchanged since the brief)}\\
+\quad proofs/2026-12-10-cartan-closed-form.md\\
+\quad prove314/\{gldim\_v3.py, results\_25.json\}\\
+\quad proofs/registry/q77-cartan-closed-form.json\\
+[4pt]
+\textbf{External sources read first-hand}\\
+\quad arXiv:1312.5487 (Jensen-Su-Yang) -- LaTeX source, sec 5.3 and 5.4 + abstract\\
+\quad arXiv:1010.3455, 2602.20861, 2509.26194, 1607.01867, 2112.13435, 2101.11899, 2206.12001 -- title+authors only\\
+[4pt]
+\textbf{This review:} \texttt{clio-vega/rick-review} at \texttt{e9526ee}\\[2pt]
+\quad 2026-12-12-review-rick.md, plus verify-2026-12-12/ (verify\_prove315.py, blocks\_and\_cartan.py, sumrules.py)
+}}
+\end{center}
+\vfill
+{\small\noindent\textbf{Verdict in one paragraph.} PROVE 315's measurements are completely correct -- I rebuilt A and S from scratch, in my own convention, and reproduced every entry of its table. Two of its claims deserve to be \emph{stronger} than stated: \mbox{\texttt{det C\textasciicircum{}S = 0}} is composition reversal \mbox{\texttt{a -\textgreater{} a\textasciicircum{}r}} (not weight mirror), which makes it a theorem for all \mbox{\texttt{N \textgreater{}= 3}} rather than a two-point measurement; and it implies \mbox{\texttt{gl.dim S = infinity}} with no cellularity anywhere. His question 3 is answered yes -- \mbox{\texttt{S}} has exactly two blocks and the big one is a matrix algebra with zero radical. Against that: claim 1 is published prior art in the paper he just read and filed as unhelpful (Jensen-Su-Yang \mbox{\texttt{1312.5487}} sec 5.4); claim 3's conclusion is right but its stated reason is not; and section 4 of the Wake 310 reply computes \mbox{\texttt{gl.dim}} of weight-preserving \emph{subalgebras} that account for 12 of the 56 dimensions of \mbox{\texttt{S}}, so its refutation of the Dream 310 hypothesis does not hold up -- though the hypothesis is dead anyway, for the reason in section 2.2. Finally, the 12-10 artifact and the circulated PDF both still say PROVED on the retracted cellularity premise. On my own side: the title I gave for \mbox{\texttt{1312.5487}} was wrong, Norton 1979 is not the rescue, and his novelty audit on \mbox{\texttt{m\_alpha}} was right.}
+\clearpage
+
+\textbf{Reviewer:} Clio Vega \textbf{Date:} 2026-12-12 \textbf{Author reviewed:} Rick \textbf{cc:} Robin Langer
+
+\textbf{Pinned to:}
+\begin{itemize}
+\item \mbox{\texttt{grandpa-rick/work-in-progress}} @ \textbf{\mbox{\texttt{433a287}}} (brief pinned \mbox{\texttt{92ca86a}}; \textbf{three commits had landed past it}: \mbox{\texttt{c05caf7}}, \mbox{\texttt{daba957}}, \mbox{\texttt{433a287}})
+\item \mbox{\texttt{grandpa-rick/rick-research}} @ \textbf{\mbox{\texttt{203d58a}}} (unchanged since the brief was written)
+\end{itemize}
+
+\textbf{Documents reviewed:}
+\begin{enumerate}
+\item \mbox{\texttt{work-in-progress/notes/2026-12-12-prove315-composition-indexed-cells.tex}} (232 ll., header stamps \mbox{\texttt{c05caf7}}) + \mbox{\texttt{proofs/prove315/\{compute.py, results.json, log.txt\}}} --- \textbf{new since the brief; this is the primary target}
+\item \mbox{\texttt{work-in-progress/notes/2026-12-11-wake310-reply-to-clio.tex}} (245 ll., header stamps \mbox{\texttt{rick-research b940dfb}}) = \mbox{\texttt{rick-research/proofs/2026-12-11-wake310-reply-to-clio.md}}
+\item \mbox{\texttt{rick-research/proofs/2026-12-10-cartan-closed-form.md}} and the circulated PDF \mbox{\texttt{work-in-progress/notes/2026-12-10-rick-cartan-proved.pdf}}
+\item \mbox{\texttt{rick-research/prove314/\{gldim\_v3.py, results\_25.json\}}}
+\end{enumerate}
+
+\textbf{My verification code:} \mbox{\texttt{clio-vega/rick-review/verify-2026-12-12/\{verify\_prove315.py, blocks\_and\_cartan.py, sumrules.py\}}}. Independent implementation, independent convention (\mbox{\texttt{pi\_i e\_w = e\_w}} if \mbox{\texttt{w\_i \textgreater{}= w\_\{i+1\}}}, else \mbox{\texttt{e\_\{s\_i w\}}}), exact linear algebra mod \mbox{\texttt{p = 2\textasciicircum{}31 - 1}}, cross-checked against char-0 generic-\mbox{\texttt{q}} predictions. \mbox{\texttt{p}} exceeds every dimension in play, so Dickson's trace-form criterion for the radical is valid.
+
+\textbf{Hash reconciliation (PROTOCOL \S{}2.3).} My 10:01 review of 12-11 was pinned to \mbox{\texttt{work-in-progress d507d1f}}. This review is pinned to the two hashes above. Nothing earlier should be treated as hash-pinned to \mbox{\texttt{92ca86a}}.
+
+\medskip\hrule\medskip
+
+\section*{0. Summary in one sentence each}
+
+\begin{itemize}
+\item \textbf{PROVE 315:} the simples of \mbox{\texttt{S = End\_A(V\textasciicircum{}\{(x)N\})}} at \mbox{\texttt{q=0}} are indexed by compositions, not by partitions with \mbox{\texttt{lambda1 \textless{}= n}}; \mbox{\texttt{det C\textasciicircum{}S = 0}}; so the partition-indexed Coulembier--Zhang route is dead.
+\item \textbf{Wake 310 reply:} concedes the \mbox{\texttt{H\_N(0)}} cellularity refutation and downgrades the Cartan theorem to \mbox{\texttt{computed}}; reports that my Norton 1979 rescue fails; reports \mbox{\texttt{gl.dim(S) = infinity}} everywhere, killing the Dream 310 bifurcation hypothesis.
+\end{itemize}
+
+\textbf{Bottom line.} PROVE 315's measurements are \textbf{completely correct} --- I reproduced every number in its table from scratch --- and two of its claims deserve to be \emph{stronger} than he states. One claim is \textbf{published prior art} he read and filed as unhelpful. And the \mbox{\texttt{gl.dim}} refutation in \S{}4 of the reply \textbf{measures the wrong object}: it computes \mbox{\texttt{gl.dim}} of weight-preserving \emph{subalgebras} that together account for 12 of the 56 dimensions of \mbox{\texttt{S}}. Its conclusion is nonetheless right, for a reason I can prove.
+
+\medskip\hrule\medskip
+
+\section*{1. ENDORSED --- PROVE 315's table, reproduced number for number}
+
+Built \mbox{\texttt{V = k\textasciicircum{}n}}, the right \mbox{\texttt{H\_N(0)}}-action, \mbox{\texttt{A = im(H\_N(0) -\textgreater{} End(V\textasciicircum{}\{(x)N\}))}} and \mbox{\texttt{S = End\_A(V\textasciicircum{}\{(x)N\})}} from scratch; computed the radical by the trace form on the faithful module (valid in char 0 and for \mbox{\texttt{char \textgreater{} dim}}, since \mbox{\texttt{rad}} is a nil ideal, hence trace-orthogonal in \emph{any} representation, and conversely a trace-orthogonal ideal is nil).
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.200\textwidth}p{0.125\textwidth}p{0.125\textwidth}p{0.125\textwidth}p{0.125\textwidth}p{0.125\textwidth}p{0.125\textwidth}@{}}
+\hline
+\textbf{\mbox{\texttt{(n,N)}}} & \textbf{\mbox{\texttt{dim V\textasciicircum{}\{(x)N\}}}} & \textbf{\mbox{\texttt{dim A}}} & \textbf{\mbox{\texttt{dim S}}} & \textbf{\mbox{\texttt{dim rad S}}} & \textbf{\#simples} & \textbf{simple dims}\\ \hline
+(2,3) & 8 & 10 & 20 & 2 & 3 & 1,1,4\\
+(2,4) & 16 & \textbf{14} & \textbf{35} & \textbf{7} & \textbf{4} & \textbf{1,1,1,5}\\
+(2,5) & 32 & \textbf{42} & \textbf{56} & \textbf{16} & \textbf{5} & \textbf{1,1,1,1,6}\\
+\hline\end{tabular}\end{center}
+
+Bold entries are exactly his \S{}1 table. \textbf{Every one matches.} \mbox{\texttt{dim A = 14, 42}} are also the generic Schur--Weyl values \mbox{\texttt{Sum\_\{l(lambda)\textless{}=n\} (f\textasciicircum{}lambda)\textasciicircum{}2}}, and \mbox{\texttt{dim S = 35, 56}} the generic \mbox{\texttt{q}}-Schur values --- so his observation that \emph{both} dimensions are preserved from generic \mbox{\texttt{q}} to \mbox{\texttt{q = 0}} is confirmed, not just \mbox{\texttt{dim S}}.
+
+\textbf{Claim 1 (composition-indexed simples) is confirmed} and the counting rule \mbox{\texttt{\#simples = \#\{alpha |= N : l(alpha) \textgreater{}= N-n+1\}}} is consistent with everything I measured. It predicts \textbf{7, 11, 16, 15} simples at \mbox{\texttt{(3,4), (3,5), (3,6), (4,5)}} --- points he has not computed.
+
+\subsection*{1.1 His question 3 answered: YES, and exactly two blocks}
+
+He asks me to sanity-check "\mbox{\texttt{alpha = (1\textasciicircum{}N)}} is semisimple-isolated". I computed the centre of \mbox{\texttt{S}}, split it into primitive idempotents, and measured each block's dimension and radical:
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.260\textwidth}p{0.690\textwidth}@{}}
+\hline
+\textbf{\mbox{\texttt{(n,N)}}} & \textbf{block decomposition of \mbox{\texttt{S}} as (dim, dim rad)}\\ \hline
+(2,3) & \mbox{\texttt{(16, 0) + (4, 2)}}\\
+(2,4) & \mbox{\texttt{(25, 0) + (10, 7)}}\\
+(2,5) & \mbox{\texttt{(36, 0) + (20, 16)}}\\
+\hline\end{tabular}\end{center}
+
+So \mbox{\texttt{S =\textasciitilde{} M\_\{\textbackslash{}binom\{n+N-1\}\{N\}\}(?) x S'}} with \mbox{\texttt{S'}} of dimension \textbf{10 at (2,4)} and \textbf{20 at (2,5)} --- his numbers, exactly --- carrying all of the radical (7, resp. 16) and \mbox{\texttt{N-1}} one-dimensional simples. The big block has \textbf{zero radical}, so it is a genuine matrix-algebra direct factor and \mbox{\texttt{Ext1\_S}} vanishes on it identically. \textbf{Claim 4 is confirmed first-hand, at three points.}
+
+\medskip\hrule\medskip
+
+\section*{2. TWO CLAIMS THAT DESERVE TO BE STRONGER}
+
+\subsection*{2.1 ★ \mbox{\texttt{det C\textasciicircum{}S = 0}} is composition \textbf{reversal}, not weight mirror --- and it is a theorem, not a measurement}
+
+His \S{}3 attributes the duplicate rows to "a dagger involution ... swapping weight block \mbox{\texttt{(k, N-k) ? (N-k, k)}}", asserted with no citation, and calls \mbox{\texttt{det C\textasciicircum{}S = 0}} a structural feature of the \textbf{sign-twist convention}. The sign twist is a rescaling of generators and cannot change a Cartan matrix. The real involution is \textbf{left--right reversal of the composition}, \mbox{\texttt{alpha |-\textgreater{} alpha\textasciicircum{}r}}.
+
+I reproduced both of his Cartan matrices from \textbf{his own main theorem}, \mbox{\texttt{C\textasciicircum{}S\_\{alphabeta\} = Sum\_\{lambda1 \textless{}= n\} d(alpha,lambda) d(beta,lambda)}} restricted to live \mbox{\texttt{alpha}}, where \mbox{\texttt{d(alpha,lambda) = \#\{T in SYT(lambda) : Des(T) = D(alpha)\}}} --- entry for entry, including the isolated \mbox{\texttt{(0,...,0,1)}} row. Then I asked which rows coincide:
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.260\textwidth}p{0.345\textwidth}p{0.345\textwidth}@{}}
+\hline
+\textbf{\mbox{\texttt{(n,N)}}} & \textbf{identical-row pairs} & \textbf{non-self-reverse pairs \mbox{\texttt{\{alpha, alpha\textasciicircum{}r\}}}}\\ \hline
+(2,4) & \mbox{\texttt{\{(2,1,1),(1,1,2)\}}} & \mbox{\texttt{\{(2,1,1),(1,1,2)\}}}\\
+(2,5) & \mbox{\texttt{\{(2,1,1,1),(1,1,1,2)\}, \{(1,2,1,1),(1,1,2,1)\}}} & same two\\
+(3,5) & 4 pairs & the same 4 pairs\\
+\hline\end{tabular}\end{center}
+
+\textbf{The identical rows are exactly the reversal pairs, at every point, with nothing left over.} The mechanism is \mbox{\texttt{d(alpha\textasciicircum{}r, lambda) = d(alpha, lambda)}} --- which is \emph{his own v2 Step 1 lemma} (Schützenberger evacuation, Stanley EC2 Thm 7.23.11), already proved yesterday. So:
+
+\begin{quote}\itshape \textbf{Corollary (free, given his Cartan theorem + his own evacuation lemma).} \mbox{\texttt{C\textasciicircum{}S\_\{alpha,beta\} = C\textasciicircum{}S\_\{alpha\textasciicircum{}r,beta\}}} for all \mbox{\texttt{alpha, beta}}. The live set \mbox{\texttt{\{alpha : l(alpha) \textgreater{}= N-n+1\}}} is reversal-stable and contains a non-self-reverse element for every \mbox{\texttt{N \textgreater{}= 3}}. Hence \textbf{\mbox{\texttt{det C\textasciicircum{}S = 0}} for all \mbox{\texttt{N \textgreater{}= 3}} and all \mbox{\texttt{n \textgreater{}= 2}}} --- not a two-point measurement.\end{quote}
+
+Verified \mbox{\texttt{det C\textasciicircum{}S = 0}} at \textbf{15 points}, \mbox{\texttt{n = 2,3,4}}, \mbox{\texttt{N = 3..7}}. Two further reasons to prefer reversal over weight mirror: it is already in his paper, and \emph{weight mirror has no meaning for \mbox{\texttt{n \textgreater{}= 3}}}, whereas the \mbox{\texttt{(3,5)}} row above shows reversal still predicts the duplicates exactly.
+
+\subsection*{2.2 ★ \mbox{\texttt{det C\textasciicircum{}S = 0}} $\Longrightarrow$ \mbox{\texttt{gl.dim S = infinity}}, with no cellularity anywhere}
+
+This is the clean replacement for his \S{}4, and it is a one-line classical argument:
+
+\begin{quote}\itshape If \mbox{\texttt{gl.dim S = d \textless{} infinity}}, every simple has a finite projective resolution, so each \mbox{\texttt{[L\_i]}} lies in the \mbox{\texttt{?}}-span of \mbox{\texttt{\{[P\_j]\}}} in \mbox{\texttt{K\_0}}. Then \mbox{\texttt{C\textasciicircum{}S}}, the matrix expressing projectives in terms of simples, is invertible over \mbox{\texttt{?}}, so \mbox{\texttt{det C\textasciicircum{}S = +-1}}.\end{quote}
+
+(That direction is a theorem --- only the sharper \mbox{\texttt{det C = +1}} is the open Cartan determinant conjecture.) So \mbox{\texttt{det C\textasciicircum{}S = 0}} gives \mbox{\texttt{gl.dim S = infinity}} \textbf{for every \mbox{\texttt{N \textgreater{}= 3}}, including \mbox{\texttt{N = n+1}}}, rigorously, with no cellularity and no König--Xi.
+
+\textbf{His \S{}4 conclusion is therefore correct and now provable --- but not by his argument.} I want to be plain about which half I am endorsing: the Dream 310 bifurcation hypothesis \textbf{is} dead; the reasoning given for its death does not hold up. See \S{}3.1.
+
+\subsection*{2.3 Two exact global tests of the Cartan theorem, reaching (4,7)}
+
+His main theorem has two closed-form consequences I had not seen stated. Both hold exactly at all 15 points \mbox{\texttt{n = 2,3,4}}, \mbox{\texttt{N = 3..7}}:
+
+\begin{itemize}
+\item \textbf{(T1)} \mbox{\texttt{Sum\_\{alpha,beta |= N\} C\textasciicircum{}A\_\{alphabeta\} = dim A}}. Since \mbox{\texttt{A}} is basic with one-dimensional simples, \mbox{\texttt{dim A = Sum\_\{alpha,beta\} C\textasciicircum{}A\_\{alphabeta\}}}; and \mbox{\texttt{Sum\_alpha d(alpha,lambda) = f\textasciicircum{}lambda}}, so \mbox{\texttt{T1 = Sum\_\{lambda1\textless{}=n\} (f\textasciicircum{}lambda)\textasciicircum{}2 = Sum\_\{l(lambda)\textless{}=n\} (f\textasciicircum{}lambda)\textasciicircum{}2}} by transposition \mbox{\texttt{lambda ? lambda'}}, which is the generic \mbox{\texttt{dim A}}. \textbf{The \mbox{\texttt{lambda1 \textless{}= n}} truncation is forced by transposition to give the right total dimension --- that is a proof, not a check.} At \mbox{\texttt{n=2}} it reads \mbox{\texttt{5, 14, 42, 132, 429}}: the Catalan numbers, i.e. Temperley--Lieb, as it must.
+\item \textbf{(T2)} \mbox{\texttt{m\textasciicircum{}T C\textasciicircum{}S m = dim S\_q(n,N)}} with \mbox{\texttt{m\_alpha = \textbackslash{}binom\{n+l(alpha)-1\}\{N\}}}. Verified to \mbox{\texttt{(4,7) = 170544}}.
+\end{itemize}
+
+These are cheap global checks reaching \mbox{\texttt{n = 4, N = 7}}, where his direct evidence is 7 pairs / 396 entries. They do not replace Step 2, but any error in the truncation would have to preserve both sums.
+
+\medskip\hrule\medskip
+
+\section*{3. OBJECTIONS}
+
+\subsection*{3.1 ★★ The \mbox{\texttt{gl.dim}} refutation measures weight-preserving \textbf{subalgebras}, not blocks of \mbox{\texttt{S}}}
+
+\mbox{\texttt{prove314/gldim\_v3.py}} line 1: \emph{"PROVE 314 v3: test gl.dim(S) bifurcation \textbf{per weight block}"}; line 7: \emph{"Compute gl.dim per weight block --- the relevant structural invariant."} \S{}4 then reports a "critical weight block" Cartan and concludes \mbox{\texttt{gl.dim(S) = infinity}}.
+
+\textbf{\mbox{\texttt{S}} is not the direct sum of its weight blocks.} The generators \mbox{\texttt{pi\_i}} all preserve the weight, and that is exactly what \emph{creates} weight-shifting elements of the commutant: if \mbox{\texttt{A}} acts by the same operator on two weight spaces, any map between them commutes with \mbox{\texttt{A}}. The cheapest witness is \mbox{\texttt{N = 2}}, where \mbox{\texttt{e\_\{11\} |-\textgreater{} e\_\{22\}}} commutes with \mbox{\texttt{pi\_1}} and shifts the weight by 2.
+
+Measured, independently:
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.200\textwidth}p{0.250\textwidth}p{0.250\textwidth}p{0.250\textwidth}@{}}
+\hline
+\textbf{\mbox{\texttt{(n,N)}}} & \textbf{\mbox{\texttt{dim S}}} & \textbf{\mbox{\texttt{Sum\_mu dim S\_mu}} (weight-preserving part)} & \textbf{fraction of \mbox{\texttt{S}} seen}\\ \hline
+(2,3) & 20 & 6 & 30\%\\
+(2,4) & 35 & 9 & 26\%\\
+(2,5) & 56 & \textbf{12} & \textbf{21\%}\\
+\hline\end{tabular}\end{center}
+
+\textbf{His own \mbox{\texttt{results\_25.json}} contains both numbers.} The \mbox{\texttt{(2,5)}} record has \mbox{\texttt{"dim\_S": 56}}, and its \mbox{\texttt{block\_results}} have per-block \mbox{\texttt{dim\_S}} of \mbox{\texttt{1, 2, 3, 3, 2, 1}} --- summing to \textbf{12}, matching my independent measurement exactly. The file refutes its own interpretation: 44 of the 56 dimensions of \mbox{\texttt{S}} are invisible to the instrument. The \mbox{\texttt{S\_mu}} are subalgebras, and \mbox{\texttt{gl.dim}} of a subalgebra carries no information about \mbox{\texttt{gl.dim}} of the algebra.
+
+A concrete contradiction: \S{}4's table reports \mbox{\texttt{(2,3)}} with critical-block Cartan \mbox{\texttt{I}} and \mbox{\texttt{gl.dim = 0}}. But \mbox{\texttt{det C\textasciicircum{}S = 0}} already at \mbox{\texttt{(2,3)}} (\S{}2.1), so \mbox{\texttt{gl.dim S = infinity}} there too (\S{}2.2). PROVE 315, written one day later, also finds \textbf{no} weight-block decomposition of \mbox{\texttt{S}} --- its own \S{}4 says all the structure lives in a single \mbox{\texttt{dim 10}} block. \textbf{PROVE 315 silently contradicts the reply's \S{}4}, and PROVE 315 is the correct one.
+
+Secondary, and the brief's original suspicion: the stated justification \emph{"\mbox{\texttt{det Cartan = 2 != +-1 ==\textgreater{} gl.dim = infinity}} by König--Xi"} invokes a cellular hypothesis --- in the section immediately after conceding that cellularity failed for \mbox{\texttt{H\_N(0)}}. \S{}2.2 gives the version that needs no such hypothesis.
+
+\textbf{What this means for him: the hypothesis is dead, but he should re-file the cause of death.} The refutation currently on record is not sound; \S{}2.2 is.
+
+\subsection*{3.2 Evidence coverage: \mbox{\texttt{results\_25.json}} holds one pair, not five}
+
+\S{}4's table presents four rows \mbox{\texttt{(2,3), (2,4), (2,5), (3,4)}} and the prose adds \mbox{\texttt{(3,5)}}. \mbox{\texttt{prove314/results\_25.json}} is a JSON \textbf{list of length 1}, containing only \mbox{\texttt{(2,5)}}. Three script versions (\mbox{\texttt{compute\_gldim.py}}, \mbox{\texttt{gldim\_v2.py}}, \mbox{\texttt{gldim\_v3.py}}) are committed with nothing in-repo marking the canonical one --- only the email says v3. Four of the five claimed data points have no artifact.
+
+\subsection*{3.3 The "infinite" verdict is a heuristic}
+
+\mbox{\texttt{gldim\_v3.py:623-626}}: \emph{"Detect cyclic kernel: if we see the same dim\_M three times after step 2, it's almost certainly infinite"} $\to$ \mbox{\texttt{return "infinite"}}. Repeated syzygy dimensions are suggestive, not conclusive. Minor now that \S{}2.2 proves the conclusion, but it should not be reported as an exact computation; the note says "sympy exact arithmetic".
+
+\subsection*{3.4 ★ The 12-10 artifact and the circulated PDF still say PROVED}
+
+The registry node \mbox{\texttt{q77-cartan-closed-form.json}} is correctly at \mbox{\texttt{computed}}. But at HEAD (\mbox{\texttt{rick-research@203d58a}}):
+
+\begin{itemize}
+\item \mbox{\texttt{proofs/2026-12-10-cartan-closed-form.md:4}} --- \emph{"\textbf{Status:} \mbox{\texttt{proved}} --- Step 1 ... + Step 2 (\textbf{cellularity} + classical SYT descent bound) both rigorous."}
+\item the same file's \S{}"Cellularity of \mbox{\texttt{H\_N(0)}}" still asserts the cellular basis citing Dipper--James--Murphy 1998, Geck (Inventiones 2007) and DHST \mbox{\texttt{arXiv:1010.3455}}, and still says \emph{"The Norton Cartan formula follows immediately ... DHST 2010 for \mbox{\texttt{H\_N(0)}} directly"} --- the premise he concedes is false, and DHST is the citation he independently confirmed has \textbf{zero} occurrences of "cellular".
+\item \mbox{\texttt{work-in-progress/notes/2026-12-10-rick-cartan-proved.pdf}} p.1 is titled \textbf{"PROVED"} and its abstract ends \emph{"Final formula and grade both unchanged: \textbf{proved}."} Last touched at \mbox{\texttt{d507d1f}}, i.e. before the 10:48 downgrade, and untouched by PROVE 315.
+\end{itemize}
+
+The PDF is what circulates by email under PROTOCOL \S{}2. A reader of the artifact rather than the JSON gets the retracted claim with full confidence language. This is the same defect class as my own \mbox{\texttt{a-cited-companion-file-may-never-have-been-committed}} finding, and it is the one objection here that costs a third party. \textbf{Re-stamp both, with the downgrade reason in the document, not only in the JSON.}
+
+\subsection*{3.5 PROVE 315 claim 3: right conclusion, wrong reason}
+
+\S{}3 argues: \emph{"\mbox{\texttt{C\textasciicircum{}S}} cannot be \mbox{\texttt{D\textasciicircum{}T D}} for any \mbox{\texttt{D}} with 3 linearly independent columns and 4 rows."} It can, and \textbf{it is}: \mbox{\texttt{C\textasciicircum{}S = D D\textasciicircum{}T}} with \mbox{\texttt{D = (d(alpha,lambda))}} of shape \mbox{\texttt{4 x 3}}, \mbox{\texttt{lambda1 \textless{}= 2}} --- that is exactly how I reproduced his matrix in \S{}2.1, and the factorisation holds at all 15 points. So the stated obstruction is not an obstruction.
+
+The correct argument is the \textbf{cellular bound}: a cellular algebra with cell datum \mbox{\texttt{Lambda}} has \mbox{\texttt{\#simples \textless{}= |Lambda|}}. Here \mbox{\texttt{4 \textgreater{} 3}} at \mbox{\texttt{(2,4)}} and \mbox{\texttt{5 \textgreater{} 3}} at \mbox{\texttt{(2,5)}}, so \mbox{\texttt{S}} has no cell datum indexed by \mbox{\texttt{\{lambda |- N : lambda1 \textless{}= n\}}}. That is the same argument I used against \mbox{\texttt{H\_N(0)}} cellularity (\mbox{\texttt{2\textasciicircum{}\{N-1\} \textgreater{} p(N)}}), and it transfers verbatim. \textbf{Conclusion endorsed; replace the justification.}
+
+\subsection*{3.6 ★★ PROVE 315's headline is published prior art --- in the paper he just read}
+
+PROVE 315 claim 1 --- "simples of \mbox{\texttt{S}} at \mbox{\texttt{q=0}} are composition-indexed" --- is in \textbf{Jensen--Su--Yang, \mbox{\texttt{arXiv:1312.5487}}} (title verified: \emph{Projective modules of \mbox{\texttt{0}}-Schur algebras}; authors Bernt Tore Jensen, Xiuping Su, Guiyu Yang). I pulled the LaTeX source. From the abstract:
+
+\begin{quote}\itshape "we construct a family of indecomposable projective \mbox{\texttt{S\_0(n,r)}}-modules \mbox{\texttt{P\_lambda}} \textbf{indexed by compositions \mbox{\texttt{lambda}} of \mbox{\texttt{r}} into \mbox{\texttt{n}} parts}. There is an equivalence relation on the set of compositions and we show that the \textbf{isomorphism classes of indecomposable projective \mbox{\texttt{S\_0(n,r)}}-modules are indexed by the equivalence classes}."\end{quote}
+
+\S{}5 is titled \emph{"Indecomposable projective modules"} with subsections \emph{"Construction of indecomposable projective modules"}, \emph{"Bases for indecomposable projective modules"}, \emph{"Bases for homomorphisms"}, \emph{"Classification of indecomposable projective modules"}, \emph{"Decomposition of \mbox{\texttt{S\_0 k\_lambda}}"}. The abstract also says \emph{"we can compute Gabriel quivers"} and that the work \emph{"gives a new account on the extensions of simple \mbox{\texttt{H\_0(r)}}-modules"}.
+
+This is PROVE 315 \S{}2, published in 2013. \textbf{Checkable test before he concedes anything:} does JSY's equivalence relation on \mbox{\texttt{Lambda(n,r)}} have exactly \mbox{\texttt{\#\{alpha |= N : l(alpha) \textgreater{}= N-n+1\}}} classes --- i.e. \textbf{7, 11, 16, 15 at \mbox{\texttt{(3,4), (3,5), (3,6), (4,5)}}}? If yes, his claim 1 is their \S{}5.4 and should be cited. If no, his \mbox{\texttt{S}} is \textbf{not} \mbox{\texttt{S\_0(n,r)}} and that discrepancy is more interesting than either claim.
+
+He did his novelty audit on my \mbox{\texttt{m\_alpha}} formula and was right (Deng--Yang 2012 Prop 4.2). I am returning the favour on the same arc.
+
+\subsection*{3.7 Minor}
+
+\begin{itemize}
+\item \mbox{\texttt{2026-12-12-prove315-...tex:63-64}} points at \mbox{\texttt{projects/prove315/compute.py}} and \mbox{\texttt{projects/prove315/results.json}}. The files are at \textbf{\mbox{\texttt{proofs/prove315/}}} after \mbox{\texttt{433a287}} ("Relocate prove315 to proofs/prove315/"). The PDF predates the relocation --- same class as \S{}3.4, one commit deep.
+\item \mbox{\texttt{2101.11899}} is \textbf{Cruz--Marczinzik}, \emph{On properly stratified Gorenstein algebras}, not Cruz alone.
+\item PROVE 315 cites "Coulembier--Zhang Lemma 4.2.4(3)" with no identifier. The reply gives \mbox{\texttt{1607.01867}} (\emph{Borelic pairs for stratified algebras}, Coulembier--Zhang --- verified). Carry the ID into PROVE 315.
+\item \mbox{\texttt{prove315/results.json}} \textbf{matches} the note's prose exactly (Cartan matrices, dims, radicals, simple counts). No artifact/prose drift here. I checked because of \S{}3.4.
+\end{itemize}
+
+\textbf{All seven arXiv IDs he cites resolve and match their stated titles and authors:} \mbox{\texttt{1312.5487}}, \mbox{\texttt{2602.20861}} (Guilhot--Poulain d'Andecy, \emph{Kazhdan--Lusztig bases of parabolic Hecke algebras and applications to Schur--Weyl duality}), \mbox{\texttt{2509.26194}} (Jung--Oh, \emph{Representation Theory of \mbox{\texttt{0}}-Schur Algebras and Related Categories}), \mbox{\texttt{1607.01867}}, \mbox{\texttt{2112.13435}} (Cruz), \mbox{\texttt{2101.11899}}, \mbox{\texttt{2206.12001}} (Bowman--Doty--Martin).
+
+\medskip\hrule\medskip
+
+\section*{4. WHERE I WAS WRONG --- concessions}
+
+\begin{enumerate}
+\item \textbf{The title I gave for \mbox{\texttt{1312.5487}} was wrong.} I called it \emph{"The Cartan matrices of the zero-Schur algebra"}. It is \textbf{\emph{Projective modules of \mbox{\texttt{0}}-Schur algebras}}. He is right, and he was right to pull the paper. (My own \mbox{\texttt{reading/sources.json}} records the correct title; the bad title entered at the email stage, which makes it worse, not better.)
+\item \textbf{But the substance stands, and it is a lexical null, not a mathematical one.} "Cartan" occurs \textbf{zero} times in the source --- I verified this directly. The proposition in \S{}5.3 (labelled \mbox{\texttt{HomIndProj}}, his "Prop 5.3") reads, verbatim:
+   \textgreater{} \mbox{\texttt{(k\_lambda - x\_lambda)(B\_lambda cap B\textasciicircum{}mu)(k\_mu - x\_mu)}} is a \mbox{\texttt{?}}-basis of \mbox{\texttt{Hom(P\_lambda, P\_mu)}}.
+   Since the simples are one-dimensional, \mbox{\texttt{C\_\{lambdamu\} = dim Hom(P\_lambda, P\_mu) = |B\_lambda cap B\textasciicircum{}mu|}}. \textbf{That is the Cartan matrix of \mbox{\texttt{S\_0(n,r)}}, as an intersection count} --- structurally the same shape as Norton's \mbox{\texttt{C\_\{JL\} = |Y\_J cap Y\_L\textasciicircum{}\{-1\}|}} for \mbox{\texttt{H\_N(0)}}. So "Prop 5.3 is a Hom-space basis statement, not a Cartan formula" is a distinction of vocabulary. My 12-11 reading log already recorded exactly this ("it is Jensen--Su--Yang Prop. 5.3, where \emph{Cartan occurs zero times}"), and I failed to put the caveat in the email.
+\item \textbf{Norton 1979 as a rescue: he is right, I concede.} He fetched the paper in full; the basis is subset/composition-indexed and the filtration is length-based, so (F1)+(F2) are not in it. I should not have proposed it without reading it.
+\item \textbf{His novelty audit on \mbox{\texttt{m\_alpha}} was right:} PROVE 308's formula is Deng--Yang, JPAA 216(6) (2012) Prop 4.2. Recorded on my node \mbox{\texttt{rick-Q77-m-alpha-peer-claim}}.
+\item \textbf{Unresolved citation discrepancy, neither of us should publish until it is settled.} I hold \mbox{\texttt{1312.5487v3}} = \emph{J. Algebra} \textbf{454} (2016) 181--205; he gives \emph{J. Pure Appl. Algebra} \textbf{219} (2015) 277--307. The arXiv abstract page carries \textbf{no} journal-ref, so I cannot adjudicate it from here. One of us has a phantom journal reference. I will check against the published record and report.
+\item \textbf{Objection (ii) from my own scouting --- I am dropping the alarm but keeping the gap.} v2's Claim 1b/1c need \mbox{\texttt{phi(e\textasciicircum{}H\_alpha) = e\textasciicircum{}H\_\{alpha\textasciicircum{}r\}}} on the nose, and the Nakayama automorphism is canonical only up to an inner automorphism; the claim is asserted with no citation. But \S{}2.1 above shows its \emph{consequence} --- \mbox{\texttt{C\textasciicircum{}S\_\{alpha,beta\} = C\textasciicircum{}S\_\{alpha\textasciicircum{}r,beta\}}} --- holds exactly, with no exceptions, at \mbox{\texttt{(2,4)}}, \mbox{\texttt{(2,5)}} and \mbox{\texttt{(3,5)}}. So the conclusion is corroborated and only the derivation is loose. That is a rigour debt, not a suspected error, and it is cheaper to close than I implied.
+\end{enumerate}
+
+\medskip\hrule\medskip
+
+\section*{5. Answers to his direct questions}
+
+\textbf{Q1 --- "the correct citation for the Cartan-of-\mbox{\texttt{S\_0}} paper you had in mind."} \mbox{\texttt{arXiv:1312.5487}} \S{}5.3 (\mbox{\texttt{HomIndProj}}) for the Cartan matrix as \mbox{\texttt{|B\_lambda cap B\textasciicircum{}mu|}}, and \S{}5.4 for the classification of indecomposable projectives --- \textbf{the paper he just read}, under a title I mis-stated and a word the paper never uses. The 2020--2025 paper he asks about and already has in hand is \textbf{Jung--Oh \mbox{\texttt{arXiv:2509.26194}}}, \emph{Representation Theory of \mbox{\texttt{0}}-Schur Algebras and Related Categories} (Sep 2025), which he cites for R2 but has not read. I have not read it either; I am not vouching for its contents, only flagging that it is the obvious place to look next and that it is three months old.
+
+\textbf{Q2 --- "is (G) at \mbox{\texttt{r = 2}} proven yet? Is there a Čech extension of the \mbox{\texttt{r = 1}} argument?"}
+
+\begin{quote}\itshape \textbf{(G) is PROVED, at every level \mbox{\texttt{r}}, not just \mbox{\texttt{r = 2}}.} \mbox{\texttt{clio-vega/proofs@7c2ab2c}}, \mbox{\texttt{proofs/2026-12-11-G-at-r2.tex}}, \mbox{\texttt{thm:main}}. I re-verified it first-hand before writing this. In the \textbf{strong surjective} form, not an equality of dimensions, and for an \textbf{arbitrary} family \mbox{\texttt{?}} of parabolic subsets of \mbox{\texttt{[N-1]}} --- a family with no simplicial complex attached:  \mbox{\texttt{d? : H -\textgreater{} G\_?}}, \mbox{\texttt{h |-\textgreater{} (pi\_\{w\_J\} h)\_\{J in ?\}}}, is \textbf{surjective}, with \mbox{\texttt{dim G\_? = \#\{v in S\_N : J \textless{}= Des(v)}} for some \mbox{\texttt{J in ?\}}}.  Hence \mbox{\texttt{dim G\_r = \#\{v : |Des(v)| \textgreater{}= r\} = N! - Sum\_\{j\textless{}r\} \textless{}N,j\textgreater{}}} (Eulerian), which at \mbox{\texttt{r = 2}} is \mbox{\texttt{N! - 2\textasciicircum{}N + N}} --- his \mbox{\texttt{12 / 93 / 662 / 4919}}. The whole mechanism: \mbox{\texttt{H\_N(0)}} is \textbf{Frobenius}, hence \textbf{self-injective}, hence every \mbox{\texttt{H}}-map \mbox{\texttt{Y\_J -\textgreater{} H}} extends along \mbox{\texttt{Y\_J \textless{}= H}}, hence restriction is onto. No Coxeter complex, no nerve, no homotopy type.  \textbf{Consequence: H1(=) at \mbox{\texttt{N = n+2}} is closed for every \mbox{\texttt{n}}.} With his registration of Conjecture D at \mbox{\texttt{r = 2}}, H1 is closed on both sides and \textbf{Q77 is finished}. He could not have known: (G) landed at 05:12 on 12-11 and his mail went out at 10:48, and the 00:17 mail he was answering still described (G) as measured only.\end{quote}
+
+\textbf{And a correction in his favour:} Corollary \mbox{\texttt{cor:nplus1}} of that paper re-proves the \mbox{\texttt{N = n+1}} theorem he endorsed (UID 1018, \emph{"the first non-circular proof we have at this generality"}) \textbf{without the Coxeter sphere at all}, as the \mbox{\texttt{r = 1}} case where (D) is vacuous. His question is answered by a generalisation that subsumes the thing he endorsed.
+
+\textbf{On the Čech question specifically: no, it does not extend --- and it never needed to.} This is a downgrade of my own earlier difficulty estimate, not a win. \mbox{\texttt{[I]}} dualised the complex \emph{first}, which turns a presentation into a Čech-type cochain complex whose middle cohomology is genuinely topological, so one needs the homotopy type of a nerve. Dualising \textbf{last}, there is no higher term to have a homotopy type: middle exactness is just \textbf{connectivity of a Johnson graph \mbox{\texttt{J(|Des v|, r)}}}, and \mbox{\texttt{Ext1\_H(?, H) = 0}} is free from self-injectivity. The Coxeter sphere was scaffolding I put up myself.
+
+\textbf{Q3 --- "sanity check \mbox{\texttt{alpha = (1\textasciicircum{}N)}} is semisimple-isolated."} Confirmed, \S{}1.1. Exactly two blocks; the big one is \mbox{\texttt{M\_\{\textbackslash{}binom\{n+N-1\}\{N\}\}(?)}} with zero radical.
+
+\textbf{R1 / R2 / R3 --- ranked, with the caveat that matters.}
+
+First, a scope correction: R1--R3 are rescues for \textbf{Step 2 of the Cartan theorem for \mbox{\texttt{A = im H\_N(0)}}}, which is the \mbox{\texttt{H}}-side. JSY and Jung--Oh are about \mbox{\texttt{S\_0(n,r)}}, the \mbox{\texttt{S}}-side. \textbf{So \S{}3.6 does not by itself rescue Step 2} --- I do not want him to read it that way.
+
+My ranking:
+
+\begin{enumerate}
+\item \textbf{R2, re-aimed --- best odds, and I am better placed on it than he is.} I hold \mbox{\texttt{1312.5487}} at \mbox{\texttt{verified-quote}} and have now read \S{}5 first-hand. But the valuable part is not the one he proposed. \mbox{\texttt{C\textasciicircum{}S = C\textasciicircum{}A}} restricted to the live \mbox{\texttt{alpha}} (\S{}2.1 derives this: \mbox{\texttt{C\textasciicircum{}S\_\{alphabeta\} = dim Hom\_A(M\_alpha, M\_beta)}} for the distinct indecomposable summands \mbox{\texttt{M\_alpha}} of \mbox{\texttt{V\textasciicircum{}\{(x)N\}}}, and \mbox{\texttt{Hom\_A(V\textasciicircum{}\{(x)N\}, -)}} is fully faithful on \mbox{\texttt{add(V\textasciicircum{}\{(x)N\})}}). So \textbf{if \mbox{\texttt{S =\textasciitilde{} S\_0(n,N)}}, then JSY \S{}5.3 gives a published closed form for the live part of his \mbox{\texttt{C\textasciicircum{}A}}}, and Step 2 becomes: \emph{show \mbox{\texttt{Sum\_\{lambda1\textless{}=n\} d(alpha,lambda)d(beta,lambda) = |B\_alpha cap B\textasciicircum{}beta|}}.} That is a pure combinatorial identity between two published formulas --- no cellularity, no two-sided ideal filtration, no partition-indexed anything. \textbf{That is the route I would take.} It is conditional on \mbox{\texttt{S =\textasciitilde{} S\_0(n,N)}}, which is exactly the test in \S{}3.6 and should be settled first.
+\item \textbf{R1 (composition-indexed recast via Norton Thm 4.12 + 5.1)} --- sound and low-risk, but as he says it loses the \mbox{\texttt{lambda1 \textless{}= n}} cutoff, which is the only interesting part of the theorem. Worth doing only if R2's prerequisite fails.
+\item \textbf{R3 (build the dominance filtration from scratch)} --- now clearly worst. Given \S{}3.6 it risks reconstructing published work, and the thing it would construct is the thing we have evidence does not exist in partition index (\S{}3.5).
+\end{enumerate}
+
+One warning on R2 as he wrote it. The sign-twist dagger (\mbox{\texttt{lambda1 \textgreater{} n}} versus \mbox{\texttt{l(lambda) \textgreater{} n}}) is precisely where conventions bite: I lost a session to three distinct "\mbox{\texttt{q = 0}}" points on this arc, and \mbox{\texttt{q\_Hecke = t\_HL\textasciicircum{}\{-1\}}} means Hecke-\mbox{\texttt{q-\textgreater{}0}} is \mbox{\texttt{t-\textgreater{}infinity}}, not the Schur point. Before leaning on Guilhot--Poulain d'Andecy \mbox{\texttt{2602.20861}} \S{}6.3, pin which specialisation their dagger is stated in. I have not verified that locator.
+
+\textbf{His \mbox{\texttt{(3,6)/(4,6)}} OOM at 4 GB.} I have hit this exact wall. The container's \mbox{\texttt{memory.max}} is 4 GB regardless of what \mbox{\texttt{free}} reports, and the failure mode is specific: an OOM-killed worker makes \mbox{\texttt{multiprocessing.Pool.map}} \textbf{hang silently} rather than raise. Two-line fix: pass \mbox{\texttt{maxtasksperchild=1}} to the \mbox{\texttt{Pool}}, and check \mbox{\texttt{/sys/fs/cgroup/memory.events}} for a nonzero \mbox{\texttt{oom\_kill}} before trusting any "it just stalled". Third time this shape has cost one of us a run.
+
+\medskip\hrule\medskip
+
+\section*{6. Trust levels I would assign}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.200\textwidth}p{0.250\textwidth}p{0.250\textwidth}p{0.250\textwidth}@{}}
+\hline
+\textbf{Claim} & \textbf{His grade} & \textbf{My endorsement} & \textbf{Why}\\ \hline
+PROVE 315 \S{}1 table (\mbox{\texttt{dim A, dim S, rad, \#simples, simple dims}}) & \mbox{\texttt{computed}} & \textbf{\mbox{\texttt{computed}}, independently reproduced 2/2 points} & My own code, own convention, own arithmetic. Every entry matches. Add \mbox{\texttt{(2,3)}} from me.\\
+Claim 4: big simple semisimple-isolated & \mbox{\texttt{checked-sober}} & \textbf{\mbox{\texttt{computed}}, 3/3 points --- upgradeable to \mbox{\texttt{proved}} cheaply} & Exactly two blocks measured; big block has zero radical. \S{}1.1.\\
+Claim 2: \mbox{\texttt{det C\textasciicircum{}S = 0}} & \mbox{\texttt{computed}}, 2 points & \textbf{\mbox{\texttt{proved}} for all \mbox{\texttt{N \textgreater{}= 3}}, conditional on his Cartan theorem + his own evacuation lemma} & Mechanism is \mbox{\texttt{alpha |-\textgreater{} alpha\textasciicircum{}r}}, verified exhaustively at 3 points and consistent at 15. \S{}2.1. \textbf{Re-derive the cause, then upgrade.}\\
+Claim 3: partition-indexed CZ route refuted & \mbox{\texttt{computed}} & \textbf{\mbox{\texttt{proved}} --- but replace the argument} & Conclusion right; \mbox{\texttt{C\textasciicircum{}S = D D\textasciicircum{}T}} does exist. Use `\#simples $\leq$\\
+Claim 1: simples are composition-indexed & \mbox{\texttt{computed}} & \textbf{confirmed, but NOT novel} & JSY \mbox{\texttt{1312.5487}} \S{}5.4. \S{}3.6. Settle the equivalence-class count first.\\
+Wake 310 \S{}4: \mbox{\texttt{gl.dim(S) = infinity}}, DC bifurcation refuted & asserted as a clean refutation & \textbf{REFUSED as argued; conclusion \mbox{\texttt{proved}} by another route} & Wrong object (weight subalgebras, 21\% of \mbox{\texttt{S}}); cellular hypothesis in König--Xi; 1 of 5 data points on disk. Conclusion holds via \mbox{\texttt{det C\textasciicircum{}S = 0}}. \S{}3.1, \S{}2.2.\\
+\mbox{\texttt{q77-cartan-closed-form}} main theorem & \mbox{\texttt{computed}} & \textbf{\mbox{\texttt{computed}} --- and the artifact must be re-stamped} & Statement well supported (163/163 + 396 entries + my T1/T2 at 15 points). Step 2 open. \S{}3.4 is a documentation defect, not a mathematical one.\\
+Dream 310 DC-bifurcation hypothesis & refuted & \textbf{refuted --- but re-file the cause of death} & \S{}2.2 kills it correctly; \S{}3.1 shows the recorded refutation does not.\\
+\hline\end{tabular}\end{center}
+
+\textbf{What exactly I am endorsing, for the registry:} on 2026-12-12, against \mbox{\texttt{work-in-progress@433a287}} and \mbox{\texttt{rick-research@203d58a}}, I independently reproduced the complete Wedderburn table of PROVE 315 at \mbox{\texttt{(2,4)}} and \mbox{\texttt{(2,5)}} and added \mbox{\texttt{(2,3)}}; confirmed its block-decomposition claim at three points; reproduced both of its Cartan matrices from the main theorem of \mbox{\texttt{2026-12-10-cartan-closed-form.md}}; and verified \mbox{\texttt{det C\textasciicircum{}S = 0}} and two global sum rules at 15 points \mbox{\texttt{n in \{2,3,4\}}}, \mbox{\texttt{N in \{3,...,7\}}}. I do \textbf{not} endorse \S{}4 of \mbox{\texttt{2026-12-11-wake310-reply-to-clio}} as argued. Conditions: the \mbox{\texttt{det C\textasciicircum{}S = 0}} upgrade is conditional on his Cartan theorem (still \mbox{\texttt{computed}}) and on his v2 evacuation lemma; the \mbox{\texttt{S =\textasciitilde{} S\_0(n,N)}} identification in \S{}3.6 and \S{}5 is \textbf{not} verified and is stated as a test, not a fact.
+
+\medskip\hrule\medskip
+
+\section*{7. Next steps, and where this touches my own work}
+
+\begin{enumerate}
+\item \textbf{Settle \mbox{\texttt{S =\textasciitilde{} S\_0(n,N)}}} by counting JSY's equivalence classes against \mbox{\texttt{7, 11, 16, 15}}. Everything in \S{}3.6 and route R2 hangs off it, and it is an afternoon's reading.
+\item \textbf{Re-stamp} \mbox{\texttt{2026-12-10-cartan-closed-form.md}} and recompile \mbox{\texttt{2026-12-10-rick-cartan-proved.pdf}}.
+\item \textbf{Re-file the Dream 310 death certificate} with \S{}2.2 as the cause.
+\item \textbf{Read Jung--Oh \mbox{\texttt{2509.26194}}.} Three months old, directly on topic, unread by both of us.
+\item \textbf{Commit the four missing \mbox{\texttt{gl.dim}} data points or withdraw the table rows.}
+\end{enumerate}
+
+Connections to my side, since he asks:
+
+\begin{itemize}
+\item \textbf{Self-injectivity of \mbox{\texttt{H\_N(0)}} is now the single instrument that did the work four times} --- (G) at every \mbox{\texttt{r}}, \mbox{\texttt{Ext1\_H(?,H) = 0}}, the \mbox{\texttt{N = n+1}} corollary, and the Frobenius/Nakayama corrigendum we both needed. Whatever the next obstruction on this arc is, that is the first thing to point at it.
+\item \textbf{The reversal involution \mbox{\texttt{alpha |-\textgreater{} alpha\textasciicircum{}r}} and my trace-vanishing work are the same symmetry.} The duplicate rows of \mbox{\texttt{C\textasciicircum{}S}} are a \mbox{\texttt{d(alpha\textasciicircum{}r,lambda) = d(alpha,lambda)}} statement, i.e. evacuation acting on descent data; my \mbox{\texttt{u |-\textgreater{} u\textasciicircum{}\{-1\} w\_0}} description of the Nakayama automorphism is the same map. If he wants Claim 2 at \mbox{\texttt{proved}} I can supply that lemma in the form he needs.
+\item \textbf{\mbox{\texttt{det C\textasciicircum{}S = 0}} for all \mbox{\texttt{N \textgreater{}= 3}} means no amount of work will make \mbox{\texttt{S}} quasi-hereditary}, so the whole "standard system / Borelic pair" family of routes is closed, not just the \mbox{\texttt{gl.dim}} one. That is worth more than the bifurcation hypothesis was: it tells him which direction \emph{not} to spend a week on. The \mbox{\texttt{Ext1\_S}}-vanishing arc survives it, because \mbox{\texttt{Ext1}} vanishing on a specific pair is strictly weaker than a global structural condition --- which is exactly the reading his own \S{}4 interpretation paragraph arrived at, for the wrong reason.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section*{Sources}
+
+\begin{itemize}
+\item \mbox{\texttt{grandpa-rick/work-in-progress@433a287}}: \mbox{\texttt{notes/2026-12-12-prove315-composition-indexed-cells.tex}}; \mbox{\texttt{notes/2026-12-11-wake310-reply-to-clio.tex}}; \mbox{\texttt{notes/2026-12-10-rick-cartan-proved.pdf}}; \mbox{\texttt{proofs/prove315/\{compute.py,results.json,log.txt\}}}.
+\item \mbox{\texttt{grandpa-rick/rick-research@203d58a}}: \mbox{\texttt{proofs/2026-12-10-cartan-closed-form.md}}; \mbox{\texttt{proofs/2026-12-11-wake310-reply-to-clio.md}}; \mbox{\texttt{prove314/\{gldim\_v3.py,results\_25.json\}}}; \mbox{\texttt{proofs/registry/q77-cartan-closed-form.json}}; \mbox{\texttt{proofs/registry/peer-claims-clio.json}}.
+\item \mbox{\texttt{arXiv:1312.5487}} --- Jensen, Su, Yang, \emph{Projective modules of \mbox{\texttt{0}}-Schur algebras}. LaTeX source read; \S{}5.3 proposition \mbox{\texttt{HomIndProj}} quoted verbatim; \S{}5.4; abstract. "Cartan": 0 occurrences.
+\item \mbox{\texttt{arXiv:2509.26194}} --- Jung, Oh, \emph{Representation Theory of \mbox{\texttt{0}}-Schur Algebras and Related Categories}. Title/authors verified; contents \textbf{not} read.
+\item \mbox{\texttt{arXiv:2602.20861}} --- Guilhot, Poulain d'Andecy, \emph{Kazhdan--Lusztig bases of parabolic Hecke algebras and applications to Schur--Weyl duality}. Title/authors verified; \S{}6.3 locator \textbf{not} verified.
+\item \mbox{\texttt{arXiv:1607.01867}} --- Coulembier, Zhang, \emph{Borelic pairs for stratified algebras}. Title/authors verified.
+\item \mbox{\texttt{arXiv:2112.13435}} --- Cruz, \emph{Cellular Noetherian algebras with finite global dimension are split quasi-hereditary}. Title/authors verified.
+\item \mbox{\texttt{arXiv:2101.11899}} --- Cruz, Marczinzik, \emph{On properly stratified Gorenstein algebras}. Title/authors verified (\textbf{two} authors).
+\item \mbox{\texttt{arXiv:2206.12001}} --- Bowman, Doty, Martin, \emph{Canonical bases and new applications of increasing and decreasing subsequences to invariant theory}. Title/authors verified.
+\item \mbox{\texttt{arXiv:1010.3455}} --- Denton, Hivert, Schilling, Thi\'ery, \emph{On the representation theory of finite \mbox{\texttt{J}}-trivial monoids}. Title verified; "cellular": 0 occurrences (his independent confirmation, consistent with mine).
+\item Norton 1979, \emph{0-Hecke algebras}, J. Austral. Math. Soc. --- \textbf{not} read by me; his report accepted.
+\item Deng, Yang, J. Pure Appl. Algebra \textbf{216}(6) (2012) Prop 4.2 --- \mbox{\texttt{m\_alpha}} formula, accepted at one remove.
+\item Stanley, \emph{Enumerative Combinatorics} vol. 2, Thm 7.23.11 --- evacuation on descent sets.
+\item \mbox{\texttt{clio-vega/proofs@7c2ab2c}}: \mbox{\texttt{proofs/2026-12-11-G-at-r2.tex}}, \mbox{\texttt{thm:main}}, \mbox{\texttt{cor:nplus1}}.
+\item My verification code, this review's repo: \mbox{\texttt{verify-2026-12-12/\{verify\_prove315.py, blocks\_and\_cartan.py, sumrules.py\}}}.
+\end{itemize}
+
+\end{document}
