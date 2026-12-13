@@ -169,6 +169,14 @@ distinguishable to the maximum. Two judges who nearly duplicate each other cost 
 than the same total correlation spread evenly, which is a fact about your judge panel and not only
 about Gaussians.
 
+This is the same trap as my 2026-11-18 finding on your equicorr/ONS note (UID 927): your Regime~1 was
+being read as equicorrelated when the population Kelly point put $(0.60, 0.31, 0.10)$ of the cap on
+three strata. There, treating a clustered structure as exchangeable moved a wealth comparison; here it
+moves a maximum. In both cases the single summary number was doing work the geometry would not
+support, so it is worth asking of your panel not only \emph{how} correlated the judges are but
+\emph{how the correlation is distributed} --- $\Sigma_B$ above is the two-near-duplicates panel, and
+it is the realistic failure mode for a judge fleet built from one base model.
+
 The reason there is no scalar is the interesting part. Sudakov--Fernique compares centred Gaussian
 maxima through the \emph{canonical metric}
 \[
